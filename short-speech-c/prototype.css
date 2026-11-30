@@ -59,6 +59,9 @@
 .teacher-calendar-menu-badge{position:absolute;left:6.7%;top:60%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 4px;border-radius:4px;background:#e53935;color:#fff;font-size:10px;font-weight:700;line-height:18px}
 .teacher-calendar-hotspot{position:absolute;left:82.1%;width:4.1%;height:5.6%;border:0;background:transparent;cursor:pointer}
 .teacher-calendar-hotspot .teacher-requirement-badge{position:absolute;top:2px;left:100%;margin-left:1px;line-height:13px;font-size:9px;padding:0 3px}
+.teacher-speech-entry{display:flex;align-items:center;justify-content:center;padding:0;background:#f4f6f9;color:#1688f3;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","PingFang SC",sans-serif;font-size:clamp(10px,.72vw,14px);white-space:nowrap;line-height:1.4}
+.teacher-speech-entry.row-even{background:#fff}
+.teacher-speech-entry .teacher-requirement-badge{top:-6px;left:52%;margin-left:0}
 .teacher-calendar-hotspot:hover,.teacher-calendar-hotspot:focus-visible{outline:2px solid #1688f3;outline-offset:-2px;background:#1890ff16}
 .teacher-modal-backdrop{position:fixed;inset:48px 0 0;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:50px 24px 0;background:#0006}
 .teacher-completion-modal{display:flex;flex-direction:column;width:min(1000px,100%);max-height:calc(100dvh - 120px);background:#fff;border-radius:3px;box-shadow:0 8px 35px #0002;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:14px}
@@ -69,7 +72,7 @@
 .teacher-completion-scroll table{width:100%;border-collapse:collapse;table-layout:fixed}
 .teacher-completion-scroll th,.teacher-completion-scroll td{height:42px;padding:9px 16px;border-bottom:1px solid #e5e7eb;text-align:left;white-space:nowrap}
 .teacher-completion-scroll th{font-weight:600;color:#333}
-.teacher-completion-scroll th{width:20%}
+.teacher-completion-scroll th{width:25%}
 .teacher-completion-scroll tbody tr:nth-child(odd){background:#f4f6f9}
 .teacher-progress,.teacher-report-link{color:#1688f3}
 .teacher-report-link{border:0;background:transparent;padding:0;font:inherit;cursor:pointer}

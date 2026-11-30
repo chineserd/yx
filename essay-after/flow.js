@@ -85,7 +85,7 @@ function showPreviewView() {
   document.querySelectorAll('[data-preview-stage]').forEach(link=>link.removeAttribute('aria-current'));
   activeRoute = resolved || view;
   const titles = { prd: 'PRD', 'flow-diagram': '流程圖' };
-  document.title = `作文寫後指導｜${titles[view] || '歷史參考'}`;
+  document.title = `作文寫後指導｜${titles[view] || (view.startsWith('student-') ? '學生端展示（寫前指導原型）' : '歷史參考')}`;
   window.dispatchEvent(new CustomEvent('previewview', { detail: view }));
   if (view === 'student-web' && /^[1-4]$/.test(section || '')) history.replaceState(null, '', '#/student');
   const target = section && document.getElementById(section);

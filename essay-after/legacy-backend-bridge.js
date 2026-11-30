@@ -15,6 +15,8 @@
     <nav class="preview-nav legacy-preview-nav" aria-label="需求预览导航">
       <span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">作文寫後指導</span></span>
       <a class="current" href="#/backend" data-view-link="backend">後台</a>
+      <a href="student-preview.html#/student-learning" data-view-link="student-tablet">學生-啟達平板端</a>
+      <a href="student-preview.html#/student" data-view-link="student-web">學生-啟達網頁端</a>
       <a href="student-preview.html#/prd" data-view-link="prd">PRD</a>
       <a href="student-preview.html#/flow-diagram" data-view-link="flow-diagram">流程圖</a>
       <a class="history-link" href="${galleryHome}">歷史需求彙總頁</a>

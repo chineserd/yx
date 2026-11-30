@@ -527,11 +527,11 @@ function historyProjectFor(item) {
 async function load() {
   const res = await fetch("menu-config.json", { cache: "no-cache" });
   config = await res.json();
-  const order = ['ready-development', 'in-review', 'pending-review', 'iteration-history'];
+  const order = ['ready-development', 'ready-for-development', 'in-review', 'iteration-history', 'pending-review'];
   const rank = g => order.includes(g.id) ? order.indexOf(g.id) : order.length;
   config.groups = config.groups.map(g => ({ ...g, expanded: g.expanded === true }))
     .sort((a, b) => rank(a) - rank(b));
-  config.groups.forEach(g => { if (['ready-development', 'pending-review'].includes(g.id)) g.categoryOrder = categoryOrder(g.items); });
+  config.groups.forEach(g => { if (['ready-development', 'ready-for-development', 'pending-review'].includes(g.id)) g.categoryOrder = categoryOrder(g.items); });
   render();
   window.dispatchEvent(new CustomEvent("prototype-config", {detail:config}));
 }
@@ -566,7 +566,7 @@ function matchesFilter(item) {
 
 function renderGroupItems(group) {
   if (!group.items.length) return `<p class="req-subtitle">暂无原型</p>`;
-  if (['ready-development', 'pending-review'].includes(group.id)) {
+  if (['ready-development', 'ready-for-development', 'pending-review'].includes(group.id)) {
     const categories = group.categoryOrder || categoryOrder(group.items);
     return `<div class="category-grid">${categories.map(name => {
       const items = group.items.filter(item => businessCategory(item) === name);
@@ -629,7 +629,7 @@ function renderTimeline() {
   const matchedGroups = config.groups
     .map(g => ({ ...g, items: g.items.filter(item => matchesFilter(item) &&
       (g.id !== 'iteration-history' || historyProject === 'all' || historyProjectFor(item) === historyProject)).sort(
-      ['ready-development', 'pending-review'].includes(g.id) ? folderNameFirst : newestFirst
+      ['ready-development', 'ready-for-development', 'pending-review'].includes(g.id) ? folderNameFirst : newestFirst
     ) }))
     .filter(g => !g.hidden && (g.items.length > 0 || (g.showEmpty && !searchQuery)));
 

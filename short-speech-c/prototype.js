@@ -46,6 +46,7 @@ let preview='admin';
 let adminPage='courseware';
 let adminMenuExpanded={research:true,rating:true};
 let teacherPage='calendar',teacherRecordId=1,teacherLesson=10;
+const teacherSpeechExamples={10:1,23:4};
 let selectedRecordId=1;
 let recordsPageNumber=1;
 let listTab='files';
@@ -162,26 +163,29 @@ function renderTeacher(){
   if(teacherPage==='calendar'||teacherPage==='completion'){
     const names=['阿豪','王柏謙','林芷晴','張家朗','黃穎詩','陳子軒','李文晴','何梓樂','周美欣','林志豪','張慧敏','王佳怡','陳偉俊','黃嘉欣','劉卓然'];
     const completionRows=names.map((name,index)=>{
-      const record=studentRecords[index];
-      const speech=record?.status==='已完成'&&record.score!==null?'<button type="button" class="teacher-report-link" data-action="teacher-open-record" data-id="'+record.id+'">查看報告</button>' :'<span class="teacher-incomplete">'+(record?.status==='已完成'?'已完成':'未完成')+'</span>';
-      return '<tr><td>'+esc(name)+'</td><td><span class="teacher-progress">'+(index===0?'100%':'0%')+'</span></td><td><span class="teacher-progress">'+(index===0?'100%':'0%')+'</span></td><td>'+(index===0?'2026-11-23 23:04':'--')+'</td><td>'+speech+'</td></tr>';
+      const firstLessonRecord=teacherLesson===10&&index===0;
+      return '<tr><td>'+esc(name)+'</td><td><span class="teacher-progress">'+(firstLessonRecord?'100%':'0%')+'</span></td><td><span class="teacher-progress">'+(firstLessonRecord?'100%':'0%')+'</span></td><td>'+(firstLessonRecord?'2026-11-23 23:04':'--')+'</td></tr>';
     }).join('');
-    const hotspots=Array.from({length:7},(_,i)=>'<button type="button" class="teacher-calendar-hotspot" style="top:'+(47.3+i*7.35)+'%" data-action="teacher-open-completion" data-lesson="'+[10,23,16,14,13,11,7][i]+'" aria-label="查看第'+[10,23,16,14,13,11,7][i]+'講預習進度">'+(i===0?'<span class="teacher-requirement-badge" aria-hidden="true">需求</span>':'')+'</button>').join('');
-    const modal=teacherPage==='completion'?'<div class="teacher-modal-backdrop" data-action="teacher-close-completion"><section class="teacher-completion-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-completion-title"><header><strong id="teacher-completion-title">第 '+teacherLesson+' 講完成詳情</strong><button type="button" data-action="teacher-close-completion" aria-label="關閉">×</button></header><div class="teacher-completion-scroll"><table><thead><tr><th>學生姓名</th><th>錄播課完成率</th><th>作業完成率</th><th>最後查看錄播時間</th><th>個人短講<span class="teacher-requirement-badge">需求</span></th></tr></thead><tbody>'+completionRows+'</tbody></table></div><footer><button type="button" data-action="teacher-close-completion">關 閉</button></footer></section></div>':'';
-    teacherPanel.innerHTML='<div class="teacher-calendar"><div class="teacher-calendar-image"><img src="./assets/teacher-calendar-reference.png" alt="教師端課表日曆，顯示課次、上課老師與預習進度"><span class="teacher-calendar-menu-badge" aria-label="課表日曆需求">需求</span>'+hotspots+'</div>'+modal+'</div>';
+    const hotspots=Array.from({length:7},(_,i)=>{
+      const lesson=[10,23,16,14,13,11,7][i];
+      const speechEntry=Object.hasOwn(teacherSpeechExamples,lesson);
+      return '<button type="button" class="teacher-calendar-hotspot'+(speechEntry?' teacher-speech-entry'+(i===1?' row-even':''):'')+'" style="top:'+(47.3+i*7.35)+'%" data-action="'+(speechEntry?'teacher-open-speech-report':'teacher-open-completion')+'" data-lesson="'+lesson+'" aria-label="查看第'+lesson+'講'+(speechEntry?'個人短講報告':'預習進度')+'">'+(speechEntry?'個人短講':'')+(i===0?'<span class="teacher-requirement-badge" aria-hidden="true">需求</span>':'')+'</button>';
+    }).join('');
+    const modal=teacherPage==='completion'?'<div class="teacher-modal-backdrop" data-action="teacher-close-completion"><section class="teacher-completion-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-completion-title"><header><strong id="teacher-completion-title">第 '+teacherLesson+' 講完成詳情</strong><button type="button" data-action="teacher-close-completion" aria-label="關閉">×</button></header><div class="teacher-completion-scroll"><table><thead><tr><th>學生姓名</th><th>錄播課完成率</th><th>作業完成率</th><th>最後查看錄播時間</th></tr></thead><tbody>'+completionRows+'</tbody></table></div><footer><button type="button" data-action="teacher-close-completion">關 閉</button></footer></section></div>':'';
+    teacherPanel.innerHTML='<div class="teacher-calendar"><div class="teacher-calendar-image"><img src="./assets/teacher-calendar-reference.png" alt="教師端課表日曆，顯示課次及操作入口"><span class="teacher-calendar-menu-badge" aria-label="課表日曆需求">需求</span>'+hotspots+'</div>'+modal+'</div>';
     return;
   }
 }
 teacherPanel.addEventListener('click',event=>{
   const button=event.target.closest('[data-action]');if(!button)return;
-  if(button.dataset.action==='teacher-back'){teacherPage='completion';renderTeacher();return;}
-  if(button.dataset.action==='teacher-open-completion'){teacherLesson=Number(button.dataset.lesson)||10;teacherPage='completion';renderTeacher();return;}
-  if(button.dataset.action==='teacher-close-completion'){if(event.target.closest('.teacher-completion-modal')&&!button.closest('button'))return;teacherPage='calendar';renderTeacher();return;}
-  if(button.dataset.action==='teacher-open-record'){
-    const record=studentRecords.find(row=>row.id===Number(button.dataset.id));
+  if(button.dataset.action==='teacher-back'){teacherPage='calendar';renderTeacher();return;}
+  if(button.dataset.action==='teacher-open-speech-report'){
+    const record=studentRecords.find(row=>row.id===teacherSpeechExamples[button.dataset.lesson]);
     if(record?.status==='已完成'&&record.score!==null){teacherRecordId=record.id;teacherPage='report';renderTeacher();}
     return;
   }
+  if(button.dataset.action==='teacher-open-completion'){teacherLesson=Number(button.dataset.lesson)||10;teacherPage='completion';renderTeacher();return;}
+  if(button.dataset.action==='teacher-close-completion'){if(event.target.closest('.teacher-completion-modal')&&!button.closest('button'))return;teacherPage='calendar';renderTeacher();return;}
   if(button.dataset.action==='record-play'){
     const audio=teacherPanel.querySelector('#record-audio');
     if(audio.paused){audio.play();button.textContent='Ⅱ';}else{audio.pause();button.textContent='▷';}
@@ -203,7 +207,7 @@ function renderFlow(){
     ]}
   ];
   const cards=stages.map((stage,index)=>'<section class="flow-stage '+stage.tone+'"><h2><span class="flow-number">'+(index+1)+'</span>'+stage.title+'</h2><div class="flow-stage-steps">'+stage.steps.map((step,i)=>'<div class="flow-box"><h3 class="'+(step[2]==='new'?'flow-new':'')+'">'+step[0]+'</h3><p class="'+(step[2]==='new'?'flow-new':'flow-old')+'">'+step[1]+'</p></div>'+(i<stage.steps.length-1?'<div class="flow-down" aria-hidden="true">↓</div>':'')).join('')+'</div></section>'+(index<stages.length-1?'<div class="flow-between" aria-hidden="true">→</div>':'')).join('');
-  const branches='<div class="flow-branch-label">報告完成後 ↓</div><div class="flow-result-branches"><section class="flow-branch"><h3>學生端</h3><p class="flow-new">查看最高分報告 → 再次練習</p></section><section class="flow-branch"><h3>後台獨立入口</h3><p class="flow-new">個人短講報告列表 → 查看本次記錄</p></section><section class="flow-branch"><h3>教師相關後台</h3><p class="flow-new">課表日曆 → 預習進度 → 查看學生報告</p></section></div>';
+  const branches='<div class="flow-branch-label">報告完成後 ↓</div><div class="flow-result-branches"><section class="flow-branch"><h3>學生端</h3><p class="flow-new">查看最高分報告 → 再次練習</p></section><section class="flow-branch"><h3>後台獨立入口</h3><p class="flow-new">個人短講報告列表 → 查看本次記錄</p></section><section class="flow-branch"><h3>教師相關後台</h3><p class="flow-new">課表日曆 → 點擊個人短講 → 對應學生報告</p></section></div>';
   const studentSteps=[
     ['进入个人短讲','课程练习新增短讲入口和状态。','new'],
     ['听题目语音','沿用现有页面','old'],
