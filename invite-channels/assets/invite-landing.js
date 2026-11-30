@@ -2,7 +2,7 @@
  const params=new URLSearchParams(location.search);let sourceId=Number(params.get('p'))||1;
  const inviter=/^[A-Za-z0-9_-]{1,40}$/.test(params.get('i')||'')?params.get('i'):'HKC108625';
  function source(){return PosterContent.read().find(p=>p.id===sourceId)||PosterContent.read()[0]}
- function update(name){document.querySelectorAll('.app-preview-nav [data-goto]').forEach(b=>{if((name==='landing'||name==='lead-whatsapp'||name==='lead-success'? 'landing':'share')===b.dataset.goto)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.getElementById('leadSource').textContent='來自好友分享 · '+source().title;}
+ function update(name){const current=name==='landing'||name==='lead-whatsapp'||name==='lead-success'?'landing':name==='invitations'?'invitations':'share';document.querySelectorAll('.app-preview-nav [data-goto]').forEach(b=>{if(current===b.dataset.goto)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.getElementById('leadSource').textContent='來自好友分享 · '+source().title;}
  let countdownTimer=null;
  function stopCountdown(){clearInterval(countdownTimer);countdownTimer=null;}
  function startCountdown(){
