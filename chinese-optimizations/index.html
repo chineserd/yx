@@ -19,7 +19,7 @@
 <body>
   <nav class="preview-nav" aria-label="原型導航">
     <div class="prototype-name"><small>需求名稱</small><strong>中文科－優化匯總</strong></div>
-    <a class="preview-tab current" id="backend-port" href="#report-prompt" aria-current="page">後台</a>
+    <a class="preview-tab current" id="backend-port" href="#landscape-import" aria-current="page">後台</a>
     <a class="preview-tab" id="student-port" href="#idea-selection">學生端</a>
     <a class="history-link" href="../">歷史需求彙總頁</a>
   </nav>
@@ -29,19 +29,19 @@
       <div class="side-title">功能優化</div>
       <nav id="point-menu" aria-label="功能優化點">
         <ol>
-          <li><a href="#report-prompt" class="point-link active" data-point="report-prompt" aria-current="page"><span class="point-number">01</span><span class="point-label">任務管理－作文報告－導出報告題幹</span></a></li>
-          <li><a href="#topic-year" class="point-link" data-point="topic-year"><span class="point-number">02</span><span class="point-label">作文題庫－題目年份</span></a></li>
-          <li><a href="#exam-library" class="point-link" data-point="exam-library"><span class="point-number">03</span><span class="point-label">作文題庫－公開考試題庫</span></a></li>
-          <li><a href="#topic-entry" class="point-link" data-point="topic-entry"><span class="point-number">04</span><span class="point-label">發佈任務－字數要求</span></a></li>
-          <li><a href="#landscape-import" class="point-link" data-point="landscape-import"><span class="point-number">05</span><span class="point-label">任務管理－批量上傳－橫圖提醒與旋轉</span></a></li>
+          <li><a href="#landscape-import" class="point-link active" data-point="landscape-import" aria-current="page"><span class="point-number">01</span><span class="point-label">任務管理－批量上傳－橫圖提醒與旋轉</span></a></li>
+          <li><a href="#report-prompt" class="point-link" data-point="report-prompt"><span class="point-number">02</span><span class="point-label">任務管理－作文報告－導出報告題幹</span></a></li>
+          <li><a href="#topic-year" class="point-link" data-point="topic-year"><span class="point-number">03</span><span class="point-label">作文題庫－題目年份</span></a></li>
+          <li><a href="#exam-library" class="point-link" data-point="exam-library"><span class="point-number">04</span><span class="point-label">作文題庫－公開考試題庫</span></a></li>
+          <li><a href="#topic-entry" class="point-link" data-point="topic-entry"><span class="point-number">05</span><span class="point-label">發佈任務－字數要求</span></a></li>
           <li><a href="#bulk-export" class="point-link" data-point="bulk-export"><span class="point-number">06</span><span class="point-label">任務管理－導出作文－大量報告導出</span></a></li>
-          <li><a href="#menu-themes" class="point-link" data-point="menu-themes"><span class="point-number">07</span><span class="point-label">後台選單主題</span></a></li>
-          <li><a href="#idea-selection" class="point-link" data-point="idea-selection"><span class="point-number">08</span><span class="point-label">寫作指導－中心思想勾選</span></a></li>
+          <li><a href="#idea-selection" class="point-link" data-point="idea-selection"><span class="point-number">07</span><span class="point-label">寫作指導－中心思想勾選</span></a></li>
+          <li><a href="#menu-themes" class="point-link" data-point="menu-themes"><span class="point-number">08</span><span class="point-label">後台選單主題</span></a></li>
         </ol>
       </nav>
     </aside>
 
-    <main id="report-prompt" class="content" data-point-page tabindex="-1">
+    <main id="report-prompt" class="content" data-point-page tabindex="-1" hidden>
       <div class="breadcrumb">中文科 <span>/</span> 功能優化 <span>/</span> 任務管理－作文報告－導出報告題幹</div>
       <div class="page-heading"><div><h1>導出報告題幹</h1></div><button id="print-report" class="primary-button" type="button">導出報告</button></div>
 
@@ -105,15 +105,16 @@
       <div id="topic-picker" class="picker-overlay" role="dialog" aria-modal="true" aria-labelledby="picker-heading" hidden><div class="picker-panel"><div class="picker-header"><h2 id="picker-heading">選擇作文題目</h2><button id="close-topic-picker" type="button" aria-label="關閉">×</button></div><div class="picker-bank"></div><div class="picker-actions"><button id="cancel-topic-picker" type="button">取消</button><button id="confirm-topic-picker" type="button" disabled>選用題目</button></div></div></div>
     </main>
 
-    <main id="landscape-import" class="content" data-point-page tabindex="-1" hidden>
+    <main id="landscape-import" class="content" data-point-page tabindex="-1">
       <div class="breadcrumb">中文科 <span>/</span> 功能優化 <span>/</span> 任務管理－批量上傳－橫圖提醒與旋轉</div>
       <div class="page-heading"><div><h1>批量導入作文</h1></div></div>
+      <div class="import-scenarios" role="group" aria-label="原型情境切換"><span>預覽情境</span><button type="button" data-import-scenario="images" aria-pressed="true">多張圖片｜3 張橫圖、4 張直圖</button><button type="button" data-import-scenario="pdf" aria-pressed="false">PDF｜4 頁混合方向</button></div>
       <section class="import-shell" aria-label="批量導入作文">
         <div class="import-head"><div><h2>批量導入作文 <button type="button" class="demand-badge demand-card-trigger import-demand-trigger" aria-label="查看橫圖提醒與旋轉需求說明">需求</button></h2><p>導入文件後，系統會自動識別學生並整理文件。</p></div><div class="import-steps"><span class="active">1　導入文件</span><span>→</span><span>2　核查並提交</span></div></div>
-        <div id="import-dropzone" class="import-dropzone" role="button" tabindex="0" aria-label="選擇作文圖片"><span class="upload-icon">↥</span><strong>拖放作文文件到這裏，或點擊選擇</strong><small>支援 JPG、JPEG、PNG；每張圖片可個別調整方向。</small><input id="import-files" type="file" accept="image/jpeg,image/png" multiple hidden></div>
+        <div id="import-dropzone" class="import-dropzone" role="button" tabindex="0" aria-label="選擇作文文件"><span class="upload-icon">↥</span><strong>拖放作文文件到這裏，或點擊選擇</strong><small>支援 PDF、JPG、JPEG、PNG；PDF 逐頁預覽，可個別旋轉及核對方向。</small><input id="import-files" type="file" accept="application/pdf,.pdf,image/jpeg,image/png" multiple hidden></div>
         <div id="import-warning" class="import-warning" role="alert" hidden><span class="demand-badge">需求</span><span id="import-warning-text"></span></div>
         <div class="import-summary"><span id="import-count"></span><span id="import-size"></span></div>
-        <div id="import-grid" class="import-grid"></div>
+        <div id="import-grid" class="import-groups"></div>
         <div id="import-review" class="import-review" hidden></div>
         <div class="import-actions"><span id="import-action-note"></span><button id="import-submit" type="button" disabled>導入並識別</button></div>
       </section>
@@ -234,7 +235,7 @@
   <script src="./demand-cards.js"></script>
   <script src="./bank.js"></script>
   <script src="./word-count.js"></script>
-  <script src="./import.js"></script>
+  <script type="module" src="./import.js"></script>
   <script src="./export.js"></script>
   <script src="./themes.js"></script>
   <script src="./idea-selection.js"></script>

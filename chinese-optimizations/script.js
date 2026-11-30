@@ -30,4 +30,4 @@ document.querySelector('#point-menu').addEventListener('click', event => {
   if (link) selectPoint(link.dataset.point);
 });
 window.addEventListener('hashchange', () => selectPoint(location.hash.slice(1)));
-selectPoint(location.hash.slice(1) || 'report-prompt');
+selectPoint(location.hash.slice(1) || 'landscape-import');
