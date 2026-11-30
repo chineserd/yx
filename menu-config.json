@@ -57,7 +57,7 @@
   "groups": [
     {
       "id": "ready-development",
-      "title": "01 可开发",
+      "title": "01 开发中",
       "subtitle": "",
       "color": "blue",
       "items": [
@@ -66,7 +66,7 @@
           "status": "in-progress",
           "title": "个人短讲-C 端-高级模式(中文路 app)",
           "folderName": "个人短讲-C 端-高级模式(中文路 app)",
-          "localSource": "01 可开发/中文路/个人短讲-C 端-高级模式(中文路 app)",
+          "localSource": "01 开发中/中文路/个人短讲-C 端-高级模式(中文路 app)",
           "previewUrl": "./short-speech-c/",
           "updatedAt": "2026-11-26",
           "createdAt": "2026-11-23",
@@ -77,7 +77,7 @@
           "status": "in-progress",
           "title": "考点管理(后台中文路+后台普通话科+app)",
           "folderName": "考点管理(后台中文路+后台普通话科+app)",
-          "localSource": "01 可开发/中文路/考点管理(后台中文路+后台普通话科+app)",
+          "localSource": "01 开发中/中文路/考点管理(后台中文路+后台普通话科+app)",
           "previewUrl": "./2026.09/%E8%80%83%E7%82%B9%E7%AE%A1%E7%90%86/",
           "businessCategory": "中文路",
           "updatedAt": "2026-11-27",
@@ -88,7 +88,7 @@
           "status": "in-progress",
           "title": "课后学习报告（正式报告）",
           "folderName": "课后学习报告（正式报告）",
-          "localSource": "01 可开发/中文路/课后学习报告（正式报告）",
+          "localSource": "01 开发中/中文路/课后学习报告（正式报告）",
           "previewUrl": "./learning-report/",
           "updatedAt": "2026-11-23",
           "createdAt": "2026-09-16",
@@ -99,8 +99,17 @@
       "showEmpty": true
     },
     {
+      "id": "ready-for-development",
+      "title": "02 可开发",
+      "subtitle": "",
+      "color": "blue",
+      "items": [],
+      "expanded": true,
+      "showEmpty": true
+    },
+    {
       "id": "in-review",
-      "title": "02 评审中",
+      "title": "03 评审中",
       "subtitle": "",
       "expanded": true,
       "color": "green",
@@ -111,7 +120,7 @@
           "status": "in-progress",
           "title": "个人短讲-普通话科",
           "folderName": "个人短讲-普通话科",
-          "localSource": "02 评审中/个人短讲-普通话科",
+          "localSource": "03 评审中/个人短讲-普通话科",
           "previewUrl": "./short-talk/",
           "updatedAt": "2026-11-30",
           "createdAt": "2026-10-13",
@@ -122,7 +131,7 @@
           "status": "in-progress",
           "title": "中文科-优化汇总",
           "folderName": "中文科-优化汇总",
-          "localSource": "02 评审中/中文科-优化汇总",
+          "localSource": "03 评审中/中文科-优化汇总",
           "previewUrl": "./chinese-optimizations/",
           "updatedAt": "2026-11-30",
           "createdAt": "2026-11-26",
@@ -133,7 +142,7 @@
           "status": "in-progress",
           "title": "分享邀请与渠道统计",
           "folderName": "分享邀请与渠道统计",
-          "localSource": "02 评审中/分享邀请与渠道统计",
+          "localSource": "03 评审中/分享邀请与渠道统计",
           "previewUrl": "./invite-channels/",
           "businessCategory": "中文路",
           "updatedAt": "2026-11-30",
@@ -144,107 +153,11 @@
           "status": "in-progress",
           "title": "满意度调查",
           "folderName": "满意度调查",
-          "localSource": "02 评审中/满意度调查",
+          "localSource": "03 评审中/满意度调查",
           "previewUrl": "./satisfaction/",
           "updatedAt": "2026-11-30",
           "createdAt": "2026-10-27",
           "businessCategory": "中文路"
-        }
-      ]
-    },
-    {
-      "id": "pending-review",
-      "title": "03待评审",
-      "subtitle": "",
-      "expanded": true,
-      "color": "green",
-      "showEmpty": true,
-      "items": [
-        {
-          "id": "LOCAL-a75acdc450c6",
-          "status": "in-progress",
-          "title": "（个人）作文综合报告",
-          "folderName": "（个人）作文综合报告",
-          "localSource": "03待评审/中文科/（个人）作文综合报告",
-          "previewUrl": "./writing-summary/",
-          "businessCategory": "中文科",
-          "updatedAt": "2026-11-23",
-          "createdAt": "2026-10-23"
-        },
-        {
-          "id": "LOCAL-ffcbc3195da4",
-          "status": "in-progress",
-          "title": "分享赠课-人工审核与添加赠课",
-          "folderName": "分享赠课-人工审核与添加赠课",
-          "localSource": "03待评审/中文路/分享赠课-人工审核与添加赠课",
-          "previewUrl": "./gift-audit/",
-          "businessCategory": "中文路",
-          "updatedAt": "2026-11-24",
-          "createdAt": "2026-11-23"
-        },
-        {
-          "id": "LOCAL-watch-video-20261123",
-          "status": "in-progress",
-          "title": "观看视频",
-          "folderName": "观看视频",
-          "localSource": "03待评审/中文路/观看视频",
-          "previewUrl": "./watch-video/",
-          "businessCategory": "中文路",
-          "updatedAt": "2026-11-23",
-          "createdAt": "2026-11-23"
-        },
-        {
-          "id": "LOCAL-8a99c8a5b6eb",
-          "status": "in-progress",
-          "title": "作文-写后指导",
-          "folderName": "作文-写后指导",
-          "localSource": "03待评审/作文-写后指导",
-          "previewUrl": "./essay-after/",
-          "businessCategory": "中文科",
-          "updatedAt": "2026-11-24",
-          "createdAt": "2026-09-03"
-        },
-        {
-          "id": "LOCAL-6cf4d2104cf6",
-          "status": "in-progress",
-          "title": "每月新增素材标识",
-          "folderName": "每月新增素材标识",
-          "localSource": "03待评审/普通话科/每月新增素材标识",
-          "previewUrl": "./new-material/",
-          "businessCategory": "普通话科",
-          "updatedAt": "2026-11-24",
-          "createdAt": "2026-10-22"
-        },
-        {
-          "id": "REQ-LISTENING-PAPER-LIBRARY",
-          "title": "聆聽與拼音-試卷庫 區分 公共和校本庫",
-          "folderName": "聆聽與拼音-試卷庫 區分 公共和校本庫",
-          "createdAt": "2026-10-12",
-          "updatedAt": "2026-11-23",
-          "status": "review",
-          "previewUrl": "./2026.10/lingting-pinyin-shijuanku/",
-          "localSource": "03待评审/普通话科/聆聽與拼音-試卷庫 區分 公共和校本庫",
-          "businessCategory": "普通话科"
-        },
-        {
-          "id": "REQ-CHINESE-REPORT",
-          "title": "班级作文报告（班级报告+ 课堂点评）",
-          "folderName": "班级作文报告（班级报告+ 课堂点评）",
-          "status": "in-progress",
-          "previewUrl": "./class-report/",
-          "updatedAt": "2026-11-23",
-          "requirementBindings": [
-            {
-              "names": [
-                "班级作文点评",
-                "班級作文點評"
-              ],
-              "backend": "#/tasks"
-            }
-          ],
-          "localSource": "03待评审/班级作文报告（班级报告+ 课堂点评）",
-          "createdAt": "2026-10-08",
-          "businessCategory": "中文科"
         }
       ]
     },
@@ -399,6 +312,102 @@
       ],
       "expanded": false,
       "showEmpty": true
+    },
+    {
+      "id": "pending-review",
+      "title": "05待评审",
+      "subtitle": "",
+      "expanded": true,
+      "color": "green",
+      "showEmpty": true,
+      "items": [
+        {
+          "id": "LOCAL-a75acdc450c6",
+          "status": "in-progress",
+          "title": "（个人）作文综合报告",
+          "folderName": "（个人）作文综合报告",
+          "localSource": "05待评审/中文科/（个人）作文综合报告",
+          "previewUrl": "./writing-summary/",
+          "businessCategory": "中文科",
+          "updatedAt": "2026-11-23",
+          "createdAt": "2026-10-23"
+        },
+        {
+          "id": "LOCAL-ffcbc3195da4",
+          "status": "in-progress",
+          "title": "分享赠课-人工审核与添加赠课",
+          "folderName": "分享赠课-人工审核与添加赠课",
+          "localSource": "05待评审/中文路/分享赠课-人工审核与添加赠课",
+          "previewUrl": "./gift-audit/",
+          "businessCategory": "中文路",
+          "updatedAt": "2026-11-24",
+          "createdAt": "2026-11-23"
+        },
+        {
+          "id": "LOCAL-watch-video-20261123",
+          "status": "in-progress",
+          "title": "观看视频",
+          "folderName": "观看视频",
+          "localSource": "05待评审/中文路/观看视频",
+          "previewUrl": "./watch-video/",
+          "businessCategory": "中文路",
+          "updatedAt": "2026-11-23",
+          "createdAt": "2026-11-23"
+        },
+        {
+          "id": "LOCAL-8a99c8a5b6eb",
+          "status": "in-progress",
+          "title": "作文-写后指导",
+          "folderName": "作文-写后指导",
+          "localSource": "05待评审/作文-写后指导",
+          "previewUrl": "./essay-after/",
+          "businessCategory": "中文科",
+          "updatedAt": "2026-11-24",
+          "createdAt": "2026-09-03"
+        },
+        {
+          "id": "LOCAL-6cf4d2104cf6",
+          "status": "in-progress",
+          "title": "每月新增素材标识",
+          "folderName": "每月新增素材标识",
+          "localSource": "05待评审/普通话科/每月新增素材标识",
+          "previewUrl": "./new-material/",
+          "businessCategory": "普通话科",
+          "updatedAt": "2026-11-24",
+          "createdAt": "2026-10-22"
+        },
+        {
+          "id": "REQ-LISTENING-PAPER-LIBRARY",
+          "title": "聆聽與拼音-試卷庫 區分 公共和校本庫",
+          "folderName": "聆聽與拼音-試卷庫 區分 公共和校本庫",
+          "createdAt": "2026-10-12",
+          "updatedAt": "2026-11-23",
+          "status": "review",
+          "previewUrl": "./2026.10/lingting-pinyin-shijuanku/",
+          "localSource": "05待评审/普通话科/聆聽與拼音-試卷庫 區分 公共和校本庫",
+          "businessCategory": "普通话科"
+        },
+        {
+          "id": "REQ-CHINESE-REPORT",
+          "title": "班级作文报告（班级报告+ 课堂点评）",
+          "folderName": "班级作文报告（班级报告+ 课堂点评）",
+          "status": "in-progress",
+          "previewUrl": "./class-report/",
+          "updatedAt": "2026-11-23",
+          "requirementBindings": [
+            {
+              "names": [
+                "班级作文点评",
+                "班級作文點評"
+              ],
+              "backend": "#/tasks"
+            }
+          ],
+          "localSource": "05待评审/班级作文报告（班级报告+ 课堂点评）",
+          "createdAt": "2026-10-08",
+          "businessCategory": "中文科"
+        }
+      ]
     },
     {
       "id": "pending-business-confirmation",
