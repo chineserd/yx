@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta name="robots" content="noindex, nofollow">
-  <meta charset="utf-8">
+<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>分享邀请与渠道统计</title>
   <style>
@@ -225,7 +225,7 @@
     .dev-link:hover { border-color:var(--blue); color:#0b63c7; background:#eef7ff; }
     .dev-note { margin:0; color:#697589; font-size:12px; line-height:1.5; }
   </style>
-  <link rel="stylesheet" href="assets/invitations.css">
+  <link rel="stylesheet" href="assets/invitations.css?v=20261130-demo">
 <link rel="stylesheet" href="assets/gift-stats.css?v=20261030-period">
 <link rel="stylesheet" href="assets/review-nav.css?v=20261029-red"><style>#posterModal .modal{max-height:calc(100vh - 80px);display:flex;flex-direction:column}#posterModal .form-body{overflow-y:auto;min-height:0}#posterModal .modal>header,#posterModal .modal>footer{flex-shrink:0}</style><style>[data-panel="stats"] > .stats-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}</style><style>
 #posterModal .form-body{align-items:start;gap:20px;padding:20px}
@@ -296,24 +296,24 @@
           <footer class="pagination"><span>总记录数: 4</span><button type="button">上一页</button><button class="active" type="button">1</button><button type="button">下一页</button><select aria-label="每页条数"><option>10 条/页</option></select></footer>
         </section>
         <section class="panel invite-admin" data-panel="invitations">
-          <div class="invite-admin-title"><h2>邀请明细</h2><p>查看邀请关系、内容来源与邀请时间</p></div>
-          <form id="inviteFilters" class="invite-filters"><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><label>被邀请人<input name="invitee" placeholder="姓名 / 用户编号"></label><label>内容来源<select name="source"><option value="">全部海报</option><option>暑假中文陪学</option><option>趣味中文启蒙</option></select></label><label>分享渠道<select name="channel"><option value="">全部渠道</option><option>WhatsApp</option><option>Facebook</option><option>朋友圈</option><option>Instagram</option><option>未知</option></select></label><label>邀请开始日期<input name="start" type="date"></label><label>邀请结束日期<input name="end" type="date"></label><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button></form>
+          <div class="invite-admin-title"><h2>邀请明细</h2><p>查看邀请关系、分享渠道与邀请时间</p></div>
+          <form id="inviteFilters" class="invite-filters"><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><label>被邀请人<input name="invitee" placeholder="姓名 / 用户编号"></label><label>分享渠道<select name="channel"><option value="">全部渠道</option><option>WhatsApp</option><option>Facebook</option><option>朋友圈</option><option>Instagram</option><option>保存</option><option>未知</option></select></label><label>邀请开始日期<input name="start" type="date"></label><label>邀请结束日期<input name="end" type="date"></label><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button></form>
           <p id="inviteFilterError" role="alert"></p><div id="adminInviteSummary" class="invite-admin-summary"></div>
-          <div class="invite-table-wrap"><table aria-label="邀请明细表格"><thead><tr><th>邀请人</th><th>被邀请人</th><th>内容来源</th><th>分享渠道</th><th>邀请时间</th><th>操作</th></tr></thead><tbody id="adminInviteList"></tbody></table></div><p id="inviteCount"></p>
+          <div class="invite-table-wrap"><table aria-label="邀请明细表格"><thead><tr><th>邀请人</th><th>被邀请人</th><th>分享渠道</th><th>邀请时间</th><th>操作</th></tr></thead><tbody id="adminInviteList"></tbody></table></div><p id="inviteCount"></p>
         </section>
         <section class="panel gift-stats" data-panel="channels">
 <div id="channelCards" class="stats-cards" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:10px"></div>
 <form id="channelFilters" class="stats-filters" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 0">
 <label>开始日期<input type="date" name="start" required></label><label>结束日期<input type="date" name="end" required></label><label>分享渠道<select name="channel"><option value="">全部渠道</option><option>Facebook</option><option>Instagram</option><option>朋友圈</option><option>WhatsApp</option><option>保存</option></select></label>
-<label>海报<select name="poster"><option value="">全部海报</option></select></label><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><div class="stats-actions" style="grid-column:auto"><button type="submit" class="primary">查询</button><button type="reset" class="secondary">重置为当周</button></div></form>
+<label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><div class="stats-actions" style="grid-column:auto"><button type="submit" class="primary">查询</button><button type="reset" class="secondary">重置为当周</button></div></form>
 <p id="channelError" role="alert" style="color:#d92d20"></p><p class="stats-scope">按统计区间内访客标识去重；扫码进入指扫码后成功打开落地页。跨渠道访客汇总去重，分渠道人数不可直接相加。转发沿用原始渠道归属。“保存”统计保存海报后扫码进入的访问及登记，不代表点击保存的次数。</p>
-<div class="stats-table-wrap"><table aria-label="渠道统计"><thead><tr><th>分享渠道</th><th>访问次数</th><th>访问人数</th><th>扫码进入人数</th><th>链接进入人数</th><th>登记人数</th><th>登记转化率</th><th>操作</th></tr></thead><tbody id="channelRows"></tbody></table></div></section><section class="panel gift-stats" data-panel="registrations"><form id="leadFilters" class="stats-filters" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 0 16px"><label>登记人<input name="person" placeholder="姓名 / 联系号码"></label><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><label>线索管理状态<select name="status" aria-label="线索管理状态"><option value="">全部</option><option>新线索</option><option>跟进中</option><option>释放线索</option><option>无效</option><option>已报名</option><option>已试堂</option><option>静默</option></select></label><div class="stats-actions" style="grid-column:auto;align-items:center"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button></div></form><p id="leadListCount" class="stats-scope"></p><div class="stats-table-wrap"><table aria-label="扫码登记列表"><thead><tr><th>登记人</th><th>联系号码</th><th>孩子年龄</th><th>学习需求</th><th>邀请人</th><th>海报来源</th><th>登记时间</th><th>线索管理状态</th><th>备注</th><th>操作</th></tr></thead><tbody id="leadRows"></tbody></table></div></section>
+<div class="stats-table-wrap"><table aria-label="渠道统计"><thead><tr><th>分享渠道</th><th>访问次数</th><th>访问人数</th><th>扫码进入人数</th><th>链接进入人数</th><th>登记人数</th><th>登记转化率</th><th>操作</th></tr></thead><tbody id="channelRows"></tbody></table></div></section><section class="panel gift-stats" data-panel="registrations"><form id="leadFilters" class="stats-filters" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 0 16px"><label>登记人<input name="person" placeholder="姓名 / 联系号码"></label><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><label>线索管理状态<select name="status" aria-label="线索管理状态"><option value="">全部</option><option>新线索</option><option>跟进中</option><option>释放线索</option><option>无效</option><option>已报名</option><option>已试堂</option><option>静默</option></select></label><div class="stats-actions" style="grid-column:auto;align-items:center"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button></div></form><p id="leadListCount" class="stats-scope"></p><div class="stats-table-wrap"><table aria-label="扫码登记列表"><thead><tr><th>登记人</th><th>联系号码</th><th>孩子年龄</th><th>学习需求</th><th>邀请人</th><th>登记时间</th><th>线索管理状态 <span class="sync-badge">同步</span></th><th>备注</th><th>操作</th></tr></thead><tbody id="leadRows"></tbody></table></div></section>
 <section class="panel gift-stats" data-panel="invite-stats">
 <div class="stats-cards" id="invStatsCards" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
 <form id="invStatsFilters" class="stats-filters">
 <label>统计时间<select name="period"><option value="month">本月</option><option value="week">本周</option><option value="custom">自定义</option></select></label><label>开始日期<input name="start" type="date" required value="2026-10-01"></label><label>结束日期<input name="end" type="date" required value="2026-10-29"></label>
 <label>邀请人<input name="owner" placeholder="姓名 / 用户编号"></label><label>所属学管<select name="manager"><option value="">全部学管</option><option>彭芬兰</option><option>牛圆圆</option></select></label><label>所属顾问<select name="advisor"><option value="">全部顾问</option><option>卢行飞</option><option>黄俊</option></select></label>
-<label>内容来源<select name="source"><option value="">全部海报</option><option>暑假中文陪学</option><option>趣味中文启蒙</option></select></label><label>分享渠道<select name="channel"><option value="">全部渠道</option><option>WhatsApp</option><option>Facebook</option><option>朋友圈</option><option>Instagram</option><option>未知</option></select></label>
+<label>分享渠道<select name="channel"><option value="">全部渠道</option><option>WhatsApp</option><option>Facebook</option><option>朋友圈</option><option>Instagram</option><option>保存</option><option>未知</option></select></label>
 <div class="stats-actions"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button><button class="secondary" type="button" id="invStatsExport">导出</button></div></form>
 <p id="invStatsError" role="alert" style="color:#d23b36"></p><p id="invStatsScope" class="stats-scope"></p>
 <div class="inv-results-heading"><h2 style="font-size:16px">邀请人成果</h2><label>排序 <select id="invStatsSort"><option value="count">邀请新用户数：从多到少</option><option value="recent">最近邀请时间：从新到旧</option></select></label></div>
@@ -992,9 +992,10 @@
     renderTable();
     applyDevStateFromUrl();
   </script>
-  <script src="assets/invitations.js"></script>
+  <script src="assets/lead-store.js?v=20261130-demo"></script>
+  <script src="assets/invitations.js?v=20261130-demo"></script>
 
-<script src="assets/invite-stats.js?v=20261029-3"></script>
-<script src="assets/review-nav.js"></script><script src="assets/poster-copy-admin.js"></script><script src="assets/lead-store.js?v=20261030-lead-status"></script><script src="assets/lead-admin.js?v=20261030-lead-status"></script>
-<style>[data-panel="registrations"] td{font-size:13px;max-width:190px;overflow-wrap:anywhere;color:#263d57!important}[data-panel="registrations"] th{white-space:nowrap}#leadFollowInfo dl{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:14px}#leadFollowInfo dd{margin:0;overflow-wrap:anywhere}#leadFollowDialog{max-height:85vh;overflow:auto;width:620px}#leadFollowDialog::backdrop{background:#12223888}</style><dialog id="channelDetails" class="invite-dialog" style="width:850px;max-width:90vw"><header><h2 id="channelDetailsTitle">渠道登记明细</h2><button id="closeChannelDetails" type="button" aria-label="关闭渠道登记明细">×</button></header><div id="channelDetailsBody" style="padding:20px;max-height:65vh;overflow:auto"></div></dialog><script src="assets/channel-stats.js?v=20261030-lead-status"></script><link rel="stylesheet" href="assets/crm.css"><script src="assets/crm.js"></script></body>
+<script src="assets/invite-stats.js?v=20261130-demo"></script>
+<script src="assets/review-nav.js"></script><script src="assets/poster-copy-admin.js"></script><script src="assets/lead-admin.js?v=20261130-demo"></script>
+<style>[data-panel="registrations"] td{font-size:13px;max-width:190px;overflow-wrap:anywhere;color:#263d57!important}[data-panel="registrations"] th{white-space:nowrap}#leadFollowInfo dl{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:14px}#leadFollowInfo dd{margin:0;overflow-wrap:anywhere}#leadFollowDialog{max-height:85vh;overflow:auto;width:620px}#leadFollowDialog::backdrop{background:#12223888}</style><dialog id="channelDetails" class="invite-dialog" style="width:850px;max-width:90vw"><header><h2 id="channelDetailsTitle">渠道登记明细</h2><button id="closeChannelDetails" type="button" aria-label="关闭渠道登记明细">×</button></header><div id="channelDetailsBody" style="padding:20px;max-height:65vh;overflow:auto"></div></dialog><script src="assets/channel-stats.js?v=20261130-demo"></script><link rel="stylesheet" href="assets/crm.css"><script src="assets/crm.js"></script></body>
 </html>

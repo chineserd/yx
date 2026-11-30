@@ -17,3 +17,7 @@
 [data-screen="invitations"] .invite-summary{display:grid;grid-template-columns:max-content max-content;justify-content:start;align-items:center;gap:10px 12px}
 [data-screen="invitations"] .invite-summary>strong{margin:0;font-size:32px;line-height:1.2;white-space:nowrap}
 [data-screen="invitations"] .invite-summary>p{grid-column:1/-1;line-height:1.6}
+
+.sync-badge{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:4px;background:#e6f4ff;border:1px solid #91caff;color:#1677ff;font-size:11px;font-weight:700;line-height:16px;vertical-align:middle;white-space:nowrap}
+
+.channel-detail-scope{margin:0 0 12px;color:#66758a;font-size:12px}.channel-detail-table{width:100%;min-width:1050px;border-collapse:collapse}.channel-detail-table th,.channel-detail-table td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;min-width:90px}.channel-detail-table th{background:#f5f8ff;white-space:nowrap}.channel-detail-table td{overflow-wrap:anywhere}
