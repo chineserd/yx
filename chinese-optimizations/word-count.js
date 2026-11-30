@@ -52,5 +52,5 @@
     else if (event.key === 'Escape') setOpen(false);
   });
   document.addEventListener('pointerdown', event => { if (!event.target.closest('.word-count-combo')) setOpen(false); });
-  window.wordCountValue = () => valid() ? `${normalize(input.value)}字以上` : null;
+  window.wordCountValue = () => valid() ? `${normalize(input.value)}字或以上` : null;
 })();

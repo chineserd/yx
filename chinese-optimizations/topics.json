@@ -376,5 +376,41 @@
     "writingGenre": "論說文",
     "category": "觀點與態度",
     "library": "公共庫"
+  },
+  {
+    "id": "school-2026-01",
+    "year": "2026",
+    "displayTitle": "試以「一次難忘的班級服務」為題，記述你與同學合作的經過和體會。",
+    "questionForm": "直接命題",
+    "writingGenre": "記敘抒情",
+    "category": "經歷和感悟",
+    "library": "校本庫"
+  },
+  {
+    "id": "school-no-year-01",
+    "year": "",
+    "displayTitle": "試以「校園裏的一個角落」為題，寫作文章一篇，描寫這個地方及它對你的意義。",
+    "questionForm": "直接命題",
+    "writingGenre": "記敘抒情",
+    "category": "經歷和感悟",
+    "library": "校本庫"
+  },
+  {
+    "id": "school-no-year-02",
+    "year": "",
+    "displayTitle": "有人認為，遇到困難時應先獨立嘗試；也有人認為，及早尋求協助更有效。試談談你的看法。",
+    "questionForm": "觀點評論",
+    "writingGenre": "論說文",
+    "category": "觀點與態度",
+    "library": "校本庫"
+  },
+  {
+    "id": "school-no-year-03",
+    "year": "",
+    "displayTitle": "「那一天，我重新認識了身邊的人。」試以這句話為開首，續寫一篇文章。",
+    "questionForm": "續寫命題",
+    "writingGenre": "記敘抒情",
+    "category": "經歷和感悟",
+    "library": "校本庫"
   }
 ]

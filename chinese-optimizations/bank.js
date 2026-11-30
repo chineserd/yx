@@ -1,4 +1,7 @@
 const html = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const yearValue = topic => String(topic.year ?? '').trim();
+const yearText = topic => yearValue(topic) || '-';
+const EMPTY_YEAR = '__empty_year__';
 
 class BankView {
   constructor(root, topics, options = {}) {
@@ -16,7 +19,8 @@ class BankView {
   }
 
   selectMarkup(key, label) {
-    return `<label class="bank-filter"><span class="sr-only">${label}</span><select data-filter="${key}" aria-label="${label}"><option value="">${label}</option>${this.options(key).map(value => `<option value="${html(value)}">${html(value)}</option>`).join('')}</select></label>`;
+    const emptyYearOption = key === 'year' && this.topics.some(topic => !yearValue(topic)) ? `<option value="${EMPTY_YEAR}">-</option>` : '';
+    return `<label class="bank-filter"><span class="sr-only">${label}</span><select data-filter="${key}" aria-label="${label}"><option value="">${label}</option>${this.options(key).map(value => `<option value="${html(value)}">${html(value)}</option>`).join('')}${emptyYearOption}</select></label>`;
   }
 
   render() {
@@ -55,7 +59,7 @@ class BankView {
     const query = s.query.trim().toLocaleLowerCase('zh-HK');
     return this.topics.filter(topic =>
       (s.library === 'all' || topic.library === s.library) &&
-      (!s.year || topic.year === s.year) &&
+      (s.year === EMPTY_YEAR ? !yearValue(topic) : s.year ? yearValue(topic) === s.year : !!yearValue(topic)) &&
       (!s.questionForm || topic.questionForm === s.questionForm) &&
       (!s.writingGenre || topic.writingGenre === s.writingGenre) &&
       (!s.category || topic.category === s.category) &&
@@ -73,8 +77,8 @@ class BankView {
     this.root.querySelector('.bank-count').innerHTML = `篩選結果 <strong>${items.length}</strong> 道題目`;
     const tbody = this.root.querySelector('tbody');
     tbody.innerHTML = items.length ? items.map(topic => `<tr class="bank-row${this.state.selectedId === topic.id ? ' selected' : ''}">
-      <td class="bank-topic-cell"><span class="file-icon" aria-hidden="true">▤</span><div class="bank-topic-wrap"><button type="button" class="bank-topic" data-topic-id="${html(topic.id)}">${html(topic.displayTitle)}</button><div class="bank-tooltip" role="tooltip"><strong>年份：${html(topic.year)}</strong><p>${html(topic.displayTitle)}</p></div></div></td>
-      <td class="bank-year">${html(topic.year)}</td><td><span class="bank-pill">${html(topic.questionForm)}</span></td><td><span class="bank-pill muted">${html(topic.writingGenre)}</span></td><td>${html(topic.category)}</td><td>${this.mode === 'pick' ? `<button type="button" class="row-action" data-topic-id="${html(topic.id)}">${this.state.selectedId === topic.id ? '已選擇' : '選擇'}</button>` : `<button type="button" class="row-action" data-topic-id="${html(topic.id)}">查看題目 →</button>`}</td>
+      <td class="bank-topic-cell"><span class="file-icon" aria-hidden="true">▤</span><div class="bank-topic-wrap"><button type="button" class="bank-topic" data-topic-id="${html(topic.id)}">${html(topic.displayTitle)}</button><div class="bank-tooltip" role="tooltip"><strong>年份：${html(yearText(topic))}</strong><p>${html(topic.displayTitle)}</p></div></div></td>
+      <td class="bank-year${yearValue(topic) ? '' : ' is-empty'}">${html(yearText(topic))}</td><td><span class="bank-pill">${html(topic.questionForm)}</span></td><td><span class="bank-pill muted">${html(topic.writingGenre)}</span></td><td>${html(topic.category)}</td><td>${this.mode === 'pick' ? `<button type="button" class="row-action" data-topic-id="${html(topic.id)}">${this.state.selectedId === topic.id ? '已選擇' : '選擇'}</button>` : `<button type="button" class="row-action" data-topic-id="${html(topic.id)}">查看題目 →</button>`}</td>
     </tr>`).join('') : '<tr><td class="bank-empty" colspan="6">沒有符合條件的題目</td></tr>';
   }
 
@@ -86,7 +90,7 @@ class BankView {
 
   openDetail(topic) {
     this.demandCard?.close();
-    this.root.querySelector('.bank-detail-body').innerHTML = `<p><b>年份：</b>${html(topic.year)}</p><p><b>題目形式：</b>${html(topic.questionForm)}</p><p><b>寫作體裁：</b>${html(topic.writingGenre)}</p><p><b>作文類別：</b>${html(topic.category)}</p><h3>完整題目</h3><div class="detail-question">${html(topic.displayTitle)}</div>`;
+    this.root.querySelector('.bank-detail-body').innerHTML = `<p><b>年份：</b>${html(yearText(topic))}</p><p><b>題目形式：</b>${html(topic.questionForm)}</p><p><b>寫作體裁：</b>${html(topic.writingGenre)}</p><p><b>作文類別：</b>${html(topic.category)}</p><h3>完整題目</h3><div class="detail-question">${html(topic.displayTitle)}</div>`;
     this.root.querySelector('.bank-detail').hidden = false;
     this.root.querySelector('[data-detail-close]').focus();
   }
