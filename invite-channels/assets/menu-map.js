@@ -58,14 +58,23 @@
   const nav = document.querySelector('.menu-map-nav');
   const content = document.getElementById('menu-map-content');
   if (!nav || !content) return;
+  const menuOrder = ['share', 'leads', 'follow', 'gifts'];
   function render(key) {
-    const section = sections[key] || sections.share;
+    const selected = key === 'all' || key in sections ? key : 'all';
+    const section = sections[selected];
+    const rows = selected === 'all'
+      ? menuOrder.flatMap(menu => sections[menu].pages.map(page => ({ menu: sections[menu].path, page })))
+      : section.pages.map(page => ({ menu: section.path, page }));
     nav.querySelectorAll('[data-menu]').forEach(button => {
-      const active = button.dataset.menu === key;
+      const active = button.dataset.menu === selected;
       button.classList.toggle('active', active);
       button.setAttribute('aria-current', active ? 'page' : 'false');
     });
-    content.innerHTML = `<div class="menu-map-heading"><p>${section.path}</p><h3>${section.title}<span class="relation-tag">需求</span></h3><p>${section.summary}</p></div><div class="menu-page-grid">${section.pages.map(page => `<article class="menu-page-card"><div class="menu-page-head"><h4>${page.title}</h4><a href="${page.href}">打开页面 ↗</a></div><dl><div><dt>更新需求</dt><dd>${page.update}</dd></div><div><dt>页面功能</dt><dd>${page.features}</dd></div><div><dt>数据关系</dt><dd>${page.data}</dd></div></dl></article>`).join('')}</div><div class="menu-relations"><h4>关联菜单</h4>${section.relations.map(item => `<button type="button" data-menu-link="${item.target}"><strong>${item.label} →</strong><span>${item.note}</span></button>`).join('')}</div>`;
+    const title = selected === 'all' ? '全部页面汇总' : section.title;
+    const description = selected === 'all'
+      ? '按后台菜单汇总本轮相关页面；点击左侧菜单可只看该菜单。表格逐页对应更新需求、功能点与跨菜单数据关系。'
+      : section.summary;
+    content.innerHTML = `<div class="menu-map-heading"><p>${selected === 'all' ? '后台菜单 / 全部' : section.path}</p><h3>${title}${selected === 'all' ? '' : '<span class="relation-tag">需求</span>'}<span class="menu-map-count">共 ${rows.length} 个页面</span></h3><p>${description}</p></div><div class="menu-table-wrap"><table class="menu-table" aria-label="后台菜单需求汇总"><colgroup><col class="menu-col"><col class="page-col"><col class="update-col"><col class="feature-col"><col class="data-col"><col class="link-col"></colgroup><thead><tr><th scope="col">所属菜单</th><th scope="col">页面</th><th scope="col">更新需求</th><th scope="col">功能点</th><th scope="col">数据与菜单关联</th><th scope="col">入口</th></tr></thead><tbody>${rows.map(({ menu, page }, index) => `<tr class="${index && rows[index - 1].menu !== menu ? 'group-start' : ''}"><td class="menu-table-path">${menu.replace(' / ', '<br>› ')}</td><th scope="row">${page.title}</th><td>${page.update}</td><td>${page.features}</td><td>${page.data}</td><td><a href="${page.href}" aria-label="打开${page.title}">打开 ↗</a></td></tr>`).join('')}</tbody></table></div>`;
   }
   nav.addEventListener('click', event => {
     const button = event.target.closest('[data-menu]');
@@ -73,13 +82,6 @@
     location.hash = 'menu-' + button.dataset.menu;
     render(button.dataset.menu);
   });
-  content.addEventListener('click', event => {
-    const button = event.target.closest('[data-menu-link]');
-    if (!button) return;
-    location.hash = 'menu-' + button.dataset.menuLink;
-    render(button.dataset.menuLink);
-    nav.querySelector('[data-menu="' + button.dataset.menuLink + '"]')?.focus();
-  });
   window.addEventListener('hashchange', () => render(location.hash.replace('#menu-', '')));
-  render(location.hash.replace('#menu-', '') in sections ? location.hash.replace('#menu-', '') : 'share');
+  render(location.hash.replace('#menu-', '') || 'all');
 })();
