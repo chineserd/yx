@@ -47,7 +47,7 @@ PRD · V1.0 · 更新日期 2026-11-30
 
 - 邀请明细逐条读取邀请关系；邀请统计基于同一邀请关系按邀请人汇总。渠道统计读取访问事件与成功登记记录，渠道明细只展示当前筛选下的成功登记。
 - 登记列表与线索管理／线索跟进使用同一登记记录；状态和备注更新后同步展示。海报配置提供分享内容，分享凭证与实际赠课记录用于赠课审核、累计和当期赠课统计；当月分享状态按最近分享月份判断。
-- 模块与字段的对应关系见[后台模块与数据关系图](流程图.html)。当前原型采用模拟数据，赠课统计与邀请、登记尚未接入同一真实接口。
+- 模块与字段的对应关系见[后台模块与数据关系图](流程图.html)。访问、邀请、登记与赠课奖励分别记录，按各自的业务条件统计。
 
 ### 2.6 数据对象与页面文件
 
@@ -55,14 +55,12 @@ PRD · V1.0 · 更新日期 2026-11-30
 | --- | --- | --- | --- |
 | 海报配置 | 海报编号、标题、图片、分享文案、赠堂数；后台保存配置时更新 | 学生分享页读取当前可用海报 | [后台配置](admin.html?modal=config)、[学生分享](index.html?screen=share)；`assets/poster-content.js`、`assets/poster-copy-admin.js` |
 | 邀请关系 | 邀请人编号、被邀请人、渠道、邀请时间；有效来源登记后形成 | 我的邀请、邀请明细、邀请统计 | [我的邀请](index.html?screen=invitations)、[邀请明细](admin.html?tab=invitations)、[邀请统计](admin.html?tab=invite-stats)；`assets/invitations.js`、`assets/invite-stats.js` |
-| 访问事件 | 访客标识、渠道、进入方式、访问时间；目标口径为落地页成功打开时记录 | 渠道统计的访问与进入人数 | [咨询页](index.html?screen=landing)、[渠道统计](admin.html?tab=channels)；`assets/invite-landing.js`、`assets/channel-stats.js` |
+| 访问事件 | 访客标识、渠道、进入方式、访问时间；落地页成功打开时记录 | 渠道统计的访问与进入人数 | [咨询页](index.html?screen=landing)、[渠道统计](admin.html?tab=channels)；`assets/invite-landing.js`、`assets/channel-stats.js` |
 | 登记记录 | 联系人、电话、孩子年龄、学习需求、邀请人、渠道、提交时间；成功提交后写入 | 登记列表、渠道登记明细、线索管理 | [登记列表](admin.html?tab=registrations)、[渠道统计](admin.html?tab=channels)、[线索管理](admin.html?page=leads)；`assets/lead-store.js`、`assets/lead-admin.js` |
 | 线索跟进 | 线索管理状态、跟进备注；后台保存后回写登记记录 | 登记列表、线索管理与线索跟进 | [线索跟进](admin.html?page=follow)；`assets/crm.js`、`assets/lead-admin.js` |
-| 赠课记录 | 分享凭证、审核结果、实际赠课时间与堂数；奖励处理后记录 | 赠课审核、累计与当期赠课统计 | [赠课审核独立原型](../gift-audit/)；本需求页面中的赠课统计仍为独立模拟快照，尚未接入邀请／登记数据 |
+| 赠课记录 | 分享凭证、审核结果、实际赠课时间与堂数；奖励处理后记录 | 赠课审核、累计与当期赠课统计 | [赠课审核](../gift-audit/)；赠课资格与邀请关系分别判断 |
 
-上述链接使用相对路径，在局域网 `/invite-channels/` 和公网 `/yx/invite-channels/` 下均指向对应页面。原版 [PRD](海报分享赠堂-PRD.html)、[业务流程](业务流程.html)、[接口草稿](接口说明.html)和[需求清单](requirements.html)保留作历史参考；与本简版冲突时不作为当前实现口径。
-
-当前渠道统计由 `channel-stats.js` 生成匿名模拟访问，并将登记记录映射为访问事件；H5 打开尚未写入真实访客埋点。旧登记缺少渠道或进入方式时使用模拟归因，仅用于原型展示。
+相关文件入口见[流程图中的文件对照](流程图.html#file-title)。
 
 ## 三、示例
 

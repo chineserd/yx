@@ -54,7 +54,7 @@
         <div class="relation-lane"><div class="relation-node relation-data"><strong>分享凭证 + 赠课记录</strong><p>上传月份、审核结果、实际赠课时间和堂数；学员课包额度。</p></div><span class="relation-arrow" aria-hidden="true">→</span><div class="relation-node relation-module"><strong>赠课审核 / 赠课统计</strong><p>审核凭证并按学员查看额度与已赠结果。</p></div><span class="relation-arrow" aria-hidden="true">→</span><div class="relation-node relation-result"><strong>带“需求”标识的统计字段</strong><p>累计已获赠堂数、当期已获赠课数、统计时间、当月分享状态<span class="relation-tag">需求</span>。累计按历史， 当期按实际赠课时间；分享状态按最近分享月份判断。</p></div></div>
       </div>
       <p class="relation-legend">同一邀请人编号连接邀请、登记与渠道归因；“内容来源”仅作为底层归因信息，不在后台提供模块或筛选。</p>
-      <p class="relation-note">本图描述需求口径。当前页面使用模拟数据展示，赠课统计与邀请／登记数据尚未接入同一真实接口；蓝色“同步”表示原型中的状态联动。</p>
+      <p class="relation-note">访问、邀请、登记与赠课奖励分别记录；登记列表和线索跟进使用同一线索管理状态，蓝色“同步”标出状态回写关系。</p>
     </section>
     <section class="flow-board file-board" aria-labelledby="file-title">
       <h2 id="file-title">相关需求与文件入口</h2>
@@ -62,13 +62,13 @@
       <div class="file-table-wrap"><table class="file-table"><thead><tr><th scope="col">需求模块</th><th scope="col">页面与文件</th><th scope="col">数据关系</th></tr></thead><tbody>
         <tr><td>海报配置</td><td><a href="admin.html?modal=config">后台 · 赠课海报配置</a><br><code>admin.html</code><code>poster-content.js</code><code>poster-copy-admin.js</code></td><td>维护图片、文案与赠堂数，供学生分享页选择。</td></tr>
         <tr><td>学生分享与邀请</td><td><a href="index.html?screen=share">学生 · 分享页</a> · <a href="index.html?screen=invitations">学生 · 我的邀请</a><br><code>index.html</code><code>poster-copy-app.js</code><code>invitations.js</code></td><td>分享时关联邀请人、海报和渠道；我的邀请按当前学生展示脱敏邀请关系。</td></tr>
-        <tr><td>新用户咨询</td><td><a href="index.html?screen=landing">新用户 · 咨询登记</a><br><code>index.html</code><code>invite-landing.js</code><code>lead-store.js</code></td><td>成功提交后生成登记记录；当前匿名访问由渠道统计模拟，H5 打开尚未接入真实访客埋点。</td></tr>
+        <tr><td>新用户咨询</td><td><a href="index.html?screen=landing">新用户 · 咨询登记</a><br><code>index.html</code><code>invite-landing.js</code><code>lead-store.js</code></td><td>成功提交后生成登记记录；渠道与扫码／链接进入方式用于统计归因。</td></tr>
         <tr><td>邀请数据</td><td><a href="admin.html?tab=invitations">邀请明细</a> · <a href="admin.html?tab=invite-stats">邀请统计</a><br><code>invitations.js</code><code>invite-stats.js</code></td><td>同一邀请关系逐条展示并按邀请人汇总；人数去重。</td></tr>
         <tr><td>登记与跟进</td><td><a href="admin.html?tab=registrations">登记列表</a> · <a href="admin.html?page=leads">线索管理</a> · <a href="admin.html?page=follow">线索跟进</a><br><code>lead-admin.js</code><code>crm.js</code><code>lead-store.js</code></td><td>共用登记记录；跟进状态和备注保存后在列表与详情同步显示。</td></tr>
-        <tr><td>渠道效果</td><td><a href="admin.html?tab=channels">渠道统计与登记明细</a><br><code>channel-stats.js</code><code>lead-store.js</code></td><td>以模拟访问事件及成功登记记录，按渠道、日期、邀请人筛选并计算转化率。</td></tr>
-        <tr><td>当前说明</td><td><a href="简洁版PRD.html">简洁版 PRD</a> · <a href="流程图.html">流程图</a></td><td>本轮邀请、登记与渠道的现行展示口径；两处对应同一组模块与字段。</td></tr>
-        <tr><td>其他关联文件夹</td><td><a href="../share-gift/">分享赠堂（后台优化）</a> · <a href="../gift-audit/">分享赠课人工审核</a></td><td class="file-warning">独立原型和历史迭代，用于查看赠课审核与额度背景；不代表当前邀请数据已接入这些页面。</td></tr>
-        <tr><td>旧版参考文件</td><td><a href="海报分享赠堂-PRD.html">原版 PRD</a> · <a href="业务流程.html">业务流程</a> · <a href="接口说明.html">接口草稿</a> · <a href="requirements.html">需求清单</a></td><td class="muted">保留历史参考；其中未决奖励方案和旧赠堂配置规则不作为本轮现行结论。</td></tr>
+        <tr><td>渠道效果</td><td><a href="admin.html?tab=channels">渠道统计与登记明细</a><br><code>channel-stats.js</code><code>lead-store.js</code></td><td>按渠道、日期、邀请人筛选访问与登记记录，计算登记转化率。</td></tr>
+        <tr><td>需求说明</td><td><a href="简洁版PRD.html">简洁版 PRD</a> · <a href="流程图.html">流程图</a></td><td>查询邀请、登记与渠道数据的规则和文件对应关系。</td></tr>
+        <tr><td>关联需求文件夹</td><td><a href="../share-gift/">分享赠堂（后台优化）</a> · <a href="../gift-audit/">分享赠课人工审核</a></td><td>查看分享凭证、赠课审核与额度；邀请记录和赠课资格分别判断。</td></tr>
+        <tr><td>完整参考文件</td><td><a href="海报分享赠堂-PRD.html">原版 PRD</a> · <a href="业务流程.html">业务流程</a> · <a href="接口说明.html">接口草稿</a> · <a href="requirements.html">需求清单</a></td><td class="muted">查看分享赠堂、邀请奖励与接口能力的完整资料。</td></tr>
       </tbody></table></div>
     </section>
   </main>
