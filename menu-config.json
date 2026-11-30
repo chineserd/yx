@@ -57,7 +57,7 @@
   "groups": [
     {
       "id": "ready-development",
-      "title": "01 开发中-上线后，移入迭代记录",
+      "title": "01 开发中-上线后，移入04迭代记录",
       "subtitle": "",
       "color": "blue",
       "items": [
@@ -66,7 +66,7 @@
           "status": "in-progress",
           "title": "个人短讲-C 端-高级模式(中文路 app)",
           "folderName": "个人短讲-C 端-高级模式(中文路 app)",
-          "localSource": "01 开发中-上线后，移入迭代记录/中文路/个人短讲-C 端-高级模式(中文路 app)",
+          "localSource": "01 开发中-上线后，移入04迭代记录/中文路/个人短讲-C 端-高级模式(中文路 app)",
           "previewUrl": "./short-speech-c/",
           "updatedAt": "2026-11-27",
           "createdAt": "2026-11-23",
@@ -77,7 +77,7 @@
           "status": "in-progress",
           "title": "考点管理(后台中文路+后台普通话科+app)",
           "folderName": "考点管理(后台中文路+后台普通话科+app)",
-          "localSource": "01 开发中-上线后，移入迭代记录/中文路/考点管理(后台中文路+后台普通话科+app)",
+          "localSource": "01 开发中-上线后，移入04迭代记录/中文路/考点管理(后台中文路+后台普通话科+app)",
           "previewUrl": "./2026.09/%E8%80%83%E7%82%B9%E7%AE%A1%E7%90%86/",
           "businessCategory": "中文路",
           "updatedAt": "2026-11-27",
@@ -88,7 +88,7 @@
           "status": "in-progress",
           "title": "课后学习报告（正式报告）",
           "folderName": "课后学习报告（正式报告）",
-          "localSource": "01 开发中-上线后，移入迭代记录/中文路/课后学习报告（正式报告）",
+          "localSource": "01 开发中-上线后，移入04迭代记录/中文路/课后学习报告（正式报告）",
           "previewUrl": "./learning-report/",
           "updatedAt": "2026-11-23",
           "createdAt": "2026-09-16",
