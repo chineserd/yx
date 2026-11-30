@@ -2,7 +2,7 @@
   "meta": {
     "title": "中文路需求原型汇总",
     "subtitle": "Product Prototype Overview · 产品经理维护",
-    "updatedAt": "2026-11-27",
+    "updatedAt": "2026-11-30",
     "owner": "PM",
     "version": "1.0"
   },
@@ -113,40 +113,9 @@
           "folderName": "个人短讲-普通话科",
           "localSource": "02 评审中/个人短讲-普通话科",
           "previewUrl": "./short-talk/",
-          "updatedAt": "2026-11-25",
+          "updatedAt": "2026-11-30",
           "createdAt": "2026-10-13",
           "businessCategory": "普通话科"
-        },
-        {
-          "id": "LOCAL-8a99c8a5b6eb",
-          "status": "in-progress",
-          "title": "作文-写后指导",
-          "folderName": "作文-写后指导",
-          "localSource": "02 评审中/作文-写后指导",
-          "previewUrl": "./essay-after/",
-          "businessCategory": "中文科",
-          "updatedAt": "2026-11-24",
-          "createdAt": "2026-09-03"
-        },
-        {
-          "id": "REQ-CHINESE-REPORT",
-          "title": "班级作文报告（班级报告+ 课堂点评）",
-          "folderName": "班级作文报告（班级报告+ 课堂点评）",
-          "status": "in-progress",
-          "previewUrl": "./class-report/",
-          "updatedAt": "2026-11-23",
-          "requirementBindings": [
-            {
-              "names": [
-                "班级作文点评",
-                "班級作文點評"
-              ],
-              "backend": "#/tasks"
-            }
-          ],
-          "localSource": "02 评审中/班级作文报告（班级报告+ 课堂点评）",
-          "createdAt": "2026-10-08",
-          "businessCategory": "中文科"
         },
         {
           "id": "REQ-CHINESE-OPTIMIZATIONS",
@@ -158,6 +127,28 @@
           "updatedAt": "2026-11-30",
           "createdAt": "2026-11-26",
           "businessCategory": "中文科"
+        },
+        {
+          "id": "LOCAL-e7d1efe5f6a0",
+          "status": "in-progress",
+          "title": "分享邀请与渠道统计",
+          "folderName": "分享邀请与渠道统计",
+          "localSource": "02 评审中/分享邀请与渠道统计",
+          "previewUrl": "./invite-channels/",
+          "businessCategory": "中文路",
+          "updatedAt": "2026-11-30",
+          "createdAt": "2026-10-29"
+        },
+        {
+          "id": "LOCAL-bae5c9f41141",
+          "status": "in-progress",
+          "title": "满意度调查",
+          "folderName": "满意度调查",
+          "localSource": "02 评审中/满意度调查",
+          "previewUrl": "./satisfaction/",
+          "updatedAt": "2026-11-30",
+          "createdAt": "2026-10-27",
+          "businessCategory": "中文路"
         }
       ]
     },
@@ -192,28 +183,6 @@
           "createdAt": "2026-11-23"
         },
         {
-          "id": "LOCAL-e7d1efe5f6a0",
-          "status": "in-progress",
-          "title": "分享邀请与渠道统计",
-          "folderName": "分享邀请与渠道统计",
-          "localSource": "03待评审/中文路/分享邀请与渠道统计",
-          "previewUrl": "./invite-channels/",
-          "businessCategory": "中文路",
-          "updatedAt": "2026-11-23",
-          "createdAt": "2026-10-29"
-        },
-        {
-          "id": "LOCAL-bae5c9f41141",
-          "status": "in-progress",
-          "title": "满意度调查",
-          "folderName": "满意度调查",
-          "localSource": "03待评审/中文路/满意度调查",
-          "previewUrl": "./satisfaction/",
-          "updatedAt": "2026-11-23",
-          "createdAt": "2026-10-27",
-          "businessCategory": "中文路"
-        },
-        {
           "id": "LOCAL-watch-video-20261123",
           "status": "in-progress",
           "title": "观看视频",
@@ -223,6 +192,17 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-11-23",
           "createdAt": "2026-11-23"
+        },
+        {
+          "id": "LOCAL-8a99c8a5b6eb",
+          "status": "in-progress",
+          "title": "作文-写后指导",
+          "folderName": "作文-写后指导",
+          "localSource": "03待评审/作文-写后指导",
+          "previewUrl": "./essay-after/",
+          "businessCategory": "中文科",
+          "updatedAt": "2026-11-24",
+          "createdAt": "2026-09-03"
         },
         {
           "id": "LOCAL-6cf4d2104cf6",
@@ -245,6 +225,26 @@
           "previewUrl": "./2026.10/lingting-pinyin-shijuanku/",
           "localSource": "03待评审/普通话科/聆聽與拼音-試卷庫 區分 公共和校本庫",
           "businessCategory": "普通话科"
+        },
+        {
+          "id": "REQ-CHINESE-REPORT",
+          "title": "班级作文报告（班级报告+ 课堂点评）",
+          "folderName": "班级作文报告（班级报告+ 课堂点评）",
+          "status": "in-progress",
+          "previewUrl": "./class-report/",
+          "updatedAt": "2026-11-23",
+          "requirementBindings": [
+            {
+              "names": [
+                "班级作文点评",
+                "班級作文點評"
+              ],
+              "backend": "#/tasks"
+            }
+          ],
+          "localSource": "03待评审/班级作文报告（班级报告+ 课堂点评）",
+          "createdAt": "2026-10-08",
+          "businessCategory": "中文科"
         }
       ]
     },

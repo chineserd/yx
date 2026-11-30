@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分享邀请与渠道统计流程图</title>
+  <link rel="stylesheet" href="assets/review-nav.css">
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding-top:48px;background:#eef3f8;color:#24354b;font:12px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+    .flow-main{max-width:1220px;margin:0 auto;padding:20px 16px 40px}.flow-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px}.flow-head h1,.flow-head p{margin:0;font-size:12px;line-height:1.6}.flow-head h1{font-weight:800}.flow-head p{color:#63758a}
+    .flow-board{background:#fff;border:1px solid #dce5ef;border-radius:10px;padding:22px}.flow-board h2{font-size:12px;margin:0 0 12px}.flow-steps{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center}
+    .flow-step{min-height:164px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--tint)}.flow-step.blue{--border:#b8ceff;--tint:#f3f7ff;--dot:#3563ea}.flow-step.green{--border:#a9dfcc;--tint:#effaf5;--dot:#26a477}.flow-step.purple{--border:#d8b9f5;--tint:#faf4ff;--dot:#9d55c8}.flow-step.teal{--border:#a9ddcf;--tint:#f0fbf7;--dot:#24a681}
+    .step-title{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;line-height:1.4;min-height:26px}.step-number{display:inline-grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--dot);color:white;font-size:12px}.step-content{margin-top:10px;padding:11px;min-height:92px;border:1px solid var(--border);border-radius:8px;background:white}.step-content strong{display:block;font-size:12px}.step-content p{margin:4px 0 0;color:#526574}.step-content .emphasis{color:#d92d20}.flow-arrow{text-align:center;color:#6683a8;font-size:25px;font-weight:700;line-height:1}
+    .flow-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.flow-note{border:1px solid #dce5ef;border-radius:8px;background:#f9fbfe;padding:12px}.flow-note h3{margin:0 0 5px;font-size:12px}.flow-note p{margin:0;color:#526574}.flow-note a{color:#285bd6}
+    @media(max-width:850px){.flow-steps{grid-template-columns:1fr}.flow-step{min-height:0}.step-content{min-height:0}.flow-arrow{transform:rotate(90deg)}.flow-notes{grid-template-columns:1fr}}
+  </style>
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body class="flow-body">
+  <main class="flow-main">
+    <header class="flow-head"><h1>分享邀请与渠道统计｜后台与学生端流程图</h1><p>海报配置、分享进入、咨询登记与统计跟进</p></header>
+    <section class="flow-board" aria-labelledby="flow-title">
+      <h2 id="flow-title">主流程</h2>
+      <div class="flow-steps">
+        <article class="flow-step blue"><div class="step-title"><span class="step-number">1</span>后台 / 海报配置</div><div class="step-content"><strong>配置分享内容</strong><p>设置海报、配套文案和赠堂数；保存后供学生端选择。</p></div></article>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <article class="flow-step green"><div class="step-title"><span class="step-number">2</span>学生 / 分享入口</div><div class="step-content"><strong>选择海报并分享</strong><p class="emphasis">选择渠道，生成带邀请来源的短链接或二维码；可查看“我的邀请”。</p></div></article>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <article class="flow-step purple"><div class="step-title"><span class="step-number">3</span>新用户 / 咨询登记</div><div class="step-content"><strong>打开链接或扫码</strong><p class="emphasis">填写资料并提交；成功后显示提示，进入 WhatsApp 咨询。</p></div></article>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <article class="flow-step teal"><div class="step-title"><span class="step-number">4</span>后台 / 统计跟进</div><div class="step-content"><strong>查看邀请与渠道结果</strong><p>邀请明细、邀请统计、登记列表和渠道统计展示对应记录及效果。</p></div></article>
+      </div>
+      <div class="flow-notes">
+        <section class="flow-note"><h3>来源与归因</h3><p>短链接和二维码进入同一咨询页，分别记录链接或扫码。来源无效时允许普通咨询，不生成邀请归属。</p></section>
+        <section class="flow-note"><h3>提交结果</h3><p>校验或提交失败时保留已填资料，可修正后重试；只有成功提交才进入登记列表。</p></section>
+        <section class="flow-note"><h3>统计边界</h3><p>访问、扫码或登记不等于奖励到账。渠道统计按实际访问和登记去重，跟进状态不自动决定邀请奖励。</p></section>
+      </div>
+    </section>
+  </main>
+  <script src="assets/review-nav.js"></script>
+</body>
+</html>
