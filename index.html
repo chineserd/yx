@@ -74,6 +74,25 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
   .tool-btn:hover { background: #f9fafb; }
   .tool-btn.primary { background: #111827; color: #fff; border-color: #111827; }
 
+  .overview-tabs { display:flex; gap:24px; margin:0 0 20px; border-bottom:1px solid #dce2e9; position:sticky; top:var(--topbar-height,68px); z-index:49; background:#f4f5f7; }
+  .overview-tab { min-height:42px; padding:0 2px; border:0; border-bottom:2px solid transparent; background:none; color:#657186; font-size:14px; font-family:inherit; font-weight:600; cursor:pointer; }
+  .overview-tab[aria-selected="true"] { border-bottom-color:#bd2434; color:#b51d2e; }
+  .overview-tab:hover { color:#b51d2e; }
+  .meeting-table-wrap { overflow-x:auto; background:#fff; border:1px solid #e3e6eb; border-radius:12px; box-shadow:0 2px 8px rgba(20,34,55,.04); }
+  .meeting-table { width:100%; min-width:540px; border-collapse:collapse; table-layout:fixed; }
+  .meeting-table th,.meeting-table td { padding:15px 20px; border-bottom:1px solid #edf0f3; text-align:left; vertical-align:middle; line-height:1.5; }
+  .meeting-table th { background:#f9fafb; color:#657186; font-size:13px; font-weight:600; }
+  .meeting-table tr:last-child td { border-bottom:0; }
+  .meeting-table tbody tr:hover { background:#fff9f9; }
+  .meeting-table th:first-child { width:160px; }
+  .meeting-table th:last-child { width:136px; }
+  .meeting-table td:first-child { color:#657186; white-space:nowrap; }
+  .meeting-table td:nth-child(2) { color:#202d40; font-weight:600; overflow-wrap:anywhere; }
+  .meeting-table a { color:#b51d2e; font-weight:600; text-decoration:none; white-space:nowrap; }
+  .meeting-table a:hover { text-decoration:underline; }
+  .meeting-table .meeting-state { padding:28px 20px; color:#687386; text-align:center; font-weight:400; }
+  @media(max-width:700px) { .meeting-table th,.meeting-table td { padding:13px 14px; } .meeting-table th:first-child { width:130px; } .meeting-table th:last-child { width:110px; } }
+
   /* ── 主体 ── */
   main {
     max-width: 1200px;
@@ -183,9 +202,9 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
 
   .req-card {
     background: #fff; border-radius: 10px;
-    height: 100px; box-sizing: border-box;
+    min-height: 78px; box-sizing: border-box;
     border: 1px solid #e5e7eb;
-    padding: 12px 16px;
+    padding: 10px 14px;
     transition: all .15s;
     position: relative;
     overflow: hidden;
@@ -205,7 +224,7 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
 
   .req-card-head {
     display: flex; align-items: center; gap: 16px;
-    height: 38px; margin-bottom: 6px; font-size: 12px;
+    min-height: 38px; margin-bottom: 4px; font-size: 12px;
   }
   .req-card-head .req-title { margin: 0; flex: 1; min-width: 0; }
   .req-card-head .req-link { flex-shrink: 0; padding: 6px 12px; }
@@ -418,6 +437,10 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
 
 <main>
   <p id="local-sync-status" role="status" hidden style="color:#52627a;line-height:1.6;overflow-wrap:anywhere"></p>
+  <nav class="overview-tabs" aria-label="汇总内容">
+    <button id="tab-prototypes" class="overview-tab" type="button" aria-selected="true" aria-controls="timeline">原型汇总</button>
+    <button id="tab-meetings" class="overview-tab" type="button" aria-selected="false" aria-controls="meeting-panel" hidden>会议记录</button>
+  </nav>
   <section id="requirements-panel" aria-label="需求更新记录" hidden>
     <div class="sheet-toolbar"><span id="requirements-sync" role="status">正在读取需求更新记录…</span><button id="refresh-requirements" class="tool-btn">检查更新</button></div>
     <div id="requirements-content"></div>
@@ -425,12 +448,29 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
 
   <div id="timeline"></div>
 
+  <section id="meeting-panel" aria-label="会议记录" hidden>
+    <div class="meeting-table-wrap">
+      <table class="meeting-table" aria-label="会议记录列表">
+        <thead><tr><th scope="col">日期</th><th scope="col">标题</th><th scope="col">打开记录</th></tr></thead>
+        <tbody id="meeting-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   内部文件，请勿外传
 </footer>
 
+<script>
+(() => {
+  const topbar = document.querySelector('.topbar');
+  const updateTopbarHeight = () => document.documentElement.style.setProperty('--topbar-height', `${topbar.getBoundingClientRect().height}px`);
+  updateTopbarHeight();
+  new ResizeObserver(updateTopbarHeight).observe(topbar);
+})();
+</script>
 <script>
 (() => {
   const credentialHash = '1098f2c75a3400b68f7e44c2683fc7ff9c33f019b3b03fe26e816aa504aefec1';
@@ -698,6 +738,7 @@ document.getElementById("search").addEventListener("input", e => {
 load().catch(() => { document.getElementById("requirements-sync").textContent="原型目录读取失败，请刷新重试。"; });
 </script>
 <script type="module" src="./assets/requirements.js"></script>
+<script src="./assets/meeting-records.js"></script>
 <script src="./assets/local-sync.js"></script>
 
 </body>
