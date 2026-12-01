@@ -158,6 +158,7 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
   }
   .time-group.expanded .caret { transform: rotate(90deg); }
   .time-title { font-size: 16px; font-weight: 600; color: #111827; }
+  .time-title .time-note { margin-left:8px; color:#c82536; font-size:12px; font-weight:600; }
   .time-title .badge {
     font-size: 11px; font-weight: 500;
     margin-left: 8px; padding: 2px 8px; border-radius: 999px;
@@ -183,13 +184,16 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
   .history-project-filter button[aria-pressed="true"] { border-color:#8eaae4; background:#eaf1ff; color:#2454ad; }
   .history-project-filter button:focus-visible { outline:2px solid #2454ad; outline-offset:2px; }
 
-  /* 待评审业务分类：固定卡片宽度，浅底分区，窄屏顺序换行。 */
+  /* 业务分类：1–2 类横排需求卡片，3 类及以上在各分类中纵排。 */
   .category-grid { display:grid; grid-template-columns:repeat(auto-fill, min(100%, 344px)); gap:12px; align-items:start; }
+  .category-grid.is-horizontal { grid-template-columns:minmax(0, 1fr); }
   .category-panel { min-width:0; padding:10px; border-radius:12px; background:#eceff3; box-shadow:inset 0 0 0 1px #aab8ca; }
+  .category-grid.is-horizontal .category-panel { width:min(100%, var(--panel-width)); }
   .category-title { display:flex; align-items:center; gap:8px; margin:0 0 8px; color:#172b4d; font-size:15px; line-height:22px; font-weight:700; }
   .category-dot { width:7px; height:7px; border-radius:50%; background:var(--category-color); flex-shrink:0; }
   .category-count { margin-left:auto; padding:0 8px; border-radius:12px; background:#f8fafc; color:#334155; font-size:12px; font-weight:600; box-shadow:inset 0 0 0 1px #b8c4d4; }
   .category-panel .req-grid { grid-template-columns:minmax(0, 1fr); }
+  .category-grid.is-horizontal .category-panel .req-grid { grid-template-columns:repeat(auto-fill, min(100%, 320px)); }
 
   /* ── 需求卡片（二级菜单） ── */
   .req-grid {
@@ -607,12 +611,14 @@ function matchesFilter(item) {
 function renderGroupItems(group) {
   if (!group.items.length) return `<p class="req-subtitle">暂无原型</p>`;
   if (['ready-development', 'ready-for-development', 'pending-review'].includes(group.id)) {
-    const categories = group.categoryOrder || categoryOrder(group.items);
-    return `<div class="category-grid">${categories.map(name => {
+    const categories = (group.categoryOrder || categoryOrder(group.items))
+      .filter(name => group.items.some(item => businessCategory(item) === name));
+    const layout = categories.length <= 2 ? 'is-horizontal' : 'is-vertical';
+    return `<div class="category-grid ${layout}">${categories.map(name => {
       const items = group.items.filter(item => businessCategory(item) === name);
-      if (!items.length) return '';
       const color = CATEGORY_COLORS[BUSINESS_CATEGORIES.includes(name) ? BUSINESS_CATEGORIES.indexOf(name) : 4];
-      return `<section class="category-panel" aria-label="${name}" style="--category-color:${color}">
+      const panelWidth = 20 + items.length * 320 + Math.max(0, items.length - 1) * 10;
+      return `<section class="category-panel" aria-label="${name}" style="--category-color:${color};--panel-width:${panelWidth}px">
         <h2 class="category-title"><span class="category-dot" aria-hidden="true"></span>${name}<span class="category-count">${items.length} 项</span></h2>
         <div class="req-grid">${items.map(renderCard).join('')}</div>
       </section>`;
@@ -688,7 +694,7 @@ function renderTimeline() {
         <div class="time-head" onclick="toggleGroup(this.parentElement)">
           <span class="caret">▶</span>
           <span class="time-title">
-            ${g.title}
+            ${g.displayTitle || g.title}${g.displayNote ? `<span class="time-note">${g.displayNote}</span>` : ''}
             <span class="badge">${g.items.length} 项</span>
           </span>
           <span class="time-meta">${g.subtitle}</span>
