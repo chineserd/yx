@@ -19,6 +19,7 @@ MAX_FILE_BYTES = 25 * 1024 * 1024
 SKIP_DIRS = {".git", "cloudflare-dist", "__pycache__"}
 SKIP_FILES = {"cloudflare-build.py", ".DS_Store"}
 UPDATE_SCRIPT = '<script defer src="/yx/assets/prototype-update.js" data-prototype="{group}" data-version="{version}"></script>'
+BACKLINK_SCRIPT = '<script defer src="/yx/assets/overview-backlink.js"></script>'
 
 
 def prototype_group(relative: Path) -> str | None:
@@ -106,7 +107,7 @@ def build(source: Path, output: Path) -> dict:
     for page in pages:
         group = prototype_group(page.relative_to(site))
         page_html = page.read_text(encoding="utf-8")
-        tag = UPDATE_SCRIPT.format(group=html_tools.escape(group, quote=True), version=versions[group])
+        tag = UPDATE_SCRIPT.format(group=html_tools.escape(group, quote=True), version=versions[group]) + "\n" + BACKLINK_SCRIPT
         page_html, inserted = re.subn(r"</head\s*>", lambda match: tag + "\n" + match.group(),
                                       page_html, count=1, flags=re.IGNORECASE)
         if inserted != 1:
