@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>分享赠课—人工审核与添加赠课 PRD</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="prd.css" />
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+<nav class="prd-nav" aria-label="原型页面">
+  <strong>分享贈課-人工審核與添加贈課</strong>
+  <a href="./#/admin">後台</a>
+  <a href="./#/flow">流程圖</a>
+  <a href="./#/rework-flow">駁回修改流程圖</a>
+  <a class="current" href="./prd.html" aria-current="page">PRD</a>
+  <a class="return" href="../">← 返回原型汇总</a>
+</nav>
+<main class="prd-content">
+<h1 id="分享赠课人工审核与添加赠课">分享赠课—人工审核与添加赠课</h1>
+<p>PRD · V0.5 · 更新日期 2026-12-02</p>
+<p>班主任提交当月分享凭证并申请赠课，管理员审核或驳回，班主任可修改驳回记录后重新提交。</p>
+<h2 id="一涉及端口-菜单-功能点">一、涉及端口 · 菜单 · 功能点</h2>
+<ol type="1">
+<li>后台｜会员管理 →
+分享赠课（班主任视角）：人工添加当月分享记录，查看审核状态与驳回原因，修改后重新提交。</li>
+<li>后台｜会员管理 →
+分享赠课（指定审核账号／管理员视角）：查看并编辑待审核内容，通过或驳回申请，查看审核结果与赠课统计。</li>
+</ol>
+<h2 id="二prd-走查提醒">二、PRD 走查提醒</h2>
+<ul>
+<li>历史数据：已有记录、已发布结果或统计是否受影响？</li>
+<li>老 App 兼容：涉及 App 时，旧版本的入口、操作或展示是否受影响？</li>
+<li>关联范围：其他端、报告、导出或统计是否需同步？</li>
+<li>异常与边界：空值、失败、取消或刷新结果是否明确？</li>
+</ul>
+<h2 id="三业务规则">三、业务规则</h2>
+<h3 id="班主任提交与同月校验">3.1 班主任提交与同月校验</h3>
+<p>班主任点击「人工添加赠课」打开表单。字段按<strong>学员 → 分享月份 →
+分享凭证 → 赠课次数 →
+备注</strong>纵向逐项排列，每行一个字段。学员、凭证和赠课次数必填；备注选填，最多
+200 字，输入框显示三行。凭证支持 JPG、PNG、WEBP，单张不超过 <strong>20
+MB</strong>；格式与大小限制显示在上传控件下方，错误文件不进入预览。</p>
+<p>新建时分享月份自动取操作当月且不可更改。赠课次数可选 <strong>1、2、3
+课</strong>，默认 1
+课。选定学员后，以学员和分享月份检查同月所有分享记录，不区分来源与审核状态；若已有「已赠送」记录，在<strong>分享月份控件下方</strong>显示红字「当月已赠送」；若已有其他状态的分享记录，在同处显示红字「该学员当月已有分享记录，无法提交」。两种情况均禁用提交，点击提交时仍需再次校验。班主任可选择当月无记录的学员新增。</p>
+<p>资料完整且无同月记录时，新增「待审核」记录，保存学员、月份、凭证、申请课数、备注及提交时间。提交后列表切至对应月份。历史上传记录进入人工审核；新海报分享沿用自动审核。</p>
+<h3 id="管理员审核">3.2 管理员审核</h3>
+<p>指定审核账号的菜单显示全部「待审核」记录数，班主任不显示角标。管理员打开待审核记录，可查看并编辑<strong>学员、凭证、赠课次数、备注</strong>；月份显示原记录且不可更改。修改学员后以原月份检查其他分享记录，重复时在月份下方提示并禁止保存；若已有「已赠送」记录，提示「当月已赠送」。替换凭证沿用
+JPG、PNG、WEBP 和 <strong>20 MB</strong>
+限制，控件下方显示提示；备注框显示三行；课数只能为 1–3 课。</p>
+<p>点击「通过审核」后，记录转「待赠课」，保存编辑后的内容、最终课数、审核人和时间。点击「驳回」必须填写原因；确认后记录转「未通过」，保存编辑内容、审核人、时间和原因。两种结果都不再计入待审核角标；角标为
+0 时隐藏。通过审核只进入既有待赠课处理链路，本页不直接生成赠课订单。</p>
+<h3 id="驳回修改与重新提交">3.3 驳回修改与重新提交</h3>
+<p>班主任在「未通过」记录点击「修改并重新提交」，查看驳回原因并调整学员、凭证、赠课次数和备注。月份保留原值且不可更改；同月重复校验排除正在修改的原记录，但仍检查其他记录。重新提交复用原记录编号，状态回到「待审核」，清除旧审核人、时间和驳回原因，更新提交时间，管理员可再次审核。</p>
+<p>取消或关闭弹窗不保存本次编辑；已保存的原记录保持原状态。刷新后保留已提交记录与审核结果，未提交的弹窗输入不保留。例如一条
+2 课申请被管理员调整为 3
+课后驳回，班主任修改原记录并重提，再次通过时按确认后的课数进入「待赠课」。</p>
+<h3 id="列表与统计">3.4 列表与统计</h3>
+<p>列表可按学员、月份、审核状态、所属学管、所属顾问和上传时间查询。班主任只查看所属学管为本人范围的记录，切换到班主任视角或重置筛选后默认展示当月；管理员查看全部记录。已完成赠课的状态文案统一为「已赠送」，筛选、列表和详情使用同一名称；同月重复提示使用「当月已赠送」。详情展示学员、月份、凭证、申请课数、审核后课数、备注、审核人、时间及说明。</p>
+<p>「赠课统计」按当前月份展示记录数、待审核条数、已赠送记录数和实际已赠送课数。申请课数、待审核与待赠课记录不计入实际已赠送课数。</p>
+<h3 id="需求标记与说明">3.5 需求标记与说明</h3>
+<p>「分享赠课」侧栏菜单、「当前视角」切换及班主任「人工添加赠课」入口旁显示红色「需求」徽标；管理员审核列表仅在当前页首条可审核记录的「审核」按钮旁显示一个，筛选或翻页后跟随当前页首条记录，不逐行重复。徽标与原按钮分别点击，不改变原操作。</p>
+<p>徽标默认收起，悬停可打开需求说明卡；点击或键盘激活可固定查看，并可通过关闭按钮、Esc
+或卡外点击关闭。卡片显示功能名称、「功能点」和「验证方式」，在窄屏和表格滚动时完整可读。</p>
+<h2 id="四验收">四、验收</h2>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">后台｜分享赠课＋人工添加：打开弹窗 →
+五个字段逐项纵向显示；月份固定当月，课数只能选
+1–3，备注框显示三行。</td>
+</tr>
+<tr>
+<td
+style="text-align: left;">后台｜分享赠课＋已赠送校验：选定当月已赠送学员
+→
+分享月份下方显示红字「当月已赠送」，提交不可用；最终提交时仍拦截。</td>
+</tr>
+<tr>
+<td
+style="text-align: left;">后台｜分享赠课＋状态文案：筛选、查看已完成记录及统计
+→
+统一显示「已赠送」；教师与管理员对该学员的同月提示均为「当月已赠送」。</td>
+</tr>
+<tr>
+<td
+style="text-align: left;">后台｜分享赠课＋其他同月记录：选定当月有待审核、未通过等记录的学员
+→
+分享月份下方显示已有分享记录提示，提交不可用；无记录且资料完整可新增待审核。</td>
+</tr>
+<tr>
+<td
+style="text-align: left;">后台｜分享赠课＋凭证：班主任上传或管理员更换图片
+→ 控件下显示 JPG、PNG、WEBP、单张不超过 20
+MB；其他格式或超限文件不进入预览。</td>
+</tr>
+<tr>
+<td style="text-align: left;">后台｜分享赠课＋管理员审核：打开待审核记录
+→
+可编辑学员、凭证、赠课次数及三行备注；月份不可更改；改选同月已赠送学员时在月份下方提示并禁止保存。</td>
+</tr>
+<tr>
+<td style="text-align: left;">后台｜分享赠课＋通过：确认通过 →
+状态转待赠课，保存最终课数，待审核角标减少，本页不直接生成订单。</td>
+</tr>
+<tr>
+<td
+style="text-align: left;">后台｜分享赠课＋驳回修改：驳回时不填原因不能确认；班主任修改原记录并重提
+→ 编号不变、状态回待审核、旧审核信息清除，可再次审核。</td>
+</tr>
+<tr>
+<td style="text-align: left;">后台｜分享赠课＋统计：切换月份或状态 →
+申请课数不计入实际已赠送课数，待审核角标只统计待审核记录。</td>
+</tr>
+<tr>
+<td
+style="text-align: left;">后台｜分享赠课＋需求说明：切换视角、进入人工添加或查看审核列表
+→
+对应位置显示需求徽标；审核列表仅首条可审核记录的按钮旁标记一次，说明卡可打开和关闭。</td>
+</tr>
+</tbody>
+</table>
+</main>
+<script>
+  const main = document.querySelector('.prd-content');
+  const body = document.createElement('div');
+  body.className = 'prd-body';
+  while (main.firstChild) body.appendChild(main.firstChild);
+
+  const aside = document.createElement('aside');
+  aside.className = 'prd-outline';
+  const label = document.createElement('strong');
+  label.textContent = '本页目录';
+  const outline = document.createElement('nav');
+  outline.setAttribute('aria-label', 'PRD 章节');
+  aside.append(label, outline);
+
+  const headings = [...body.querySelectorAll('h2, h3')];
+  const links = headings.map((heading, index) => {
+    if (!heading.id) heading.id = `section-${index + 1}`;
+    const link = document.createElement('a');
+    link.href = `#${heading.id}`;
+    link.textContent = heading.textContent;
+    link.className = heading.tagName === 'H3' ? 'subsection' : 'section';
+    outline.appendChild(link);
+    return link;
+  });
+  main.append(aside, body);
+
+  function updateOutline() {
+    let active = 0;
+    headings.forEach((heading, index) => {
+      if (heading.getBoundingClientRect().top <= 110) active = index;
+    });
+    links.forEach((link, index) => {
+      link.classList.toggle('current', index === active);
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', updateOutline, { passive: true });
+  addEventListener('hashchange', updateOutline);
+  updateOutline();
+</script>
+</body>
+</html>

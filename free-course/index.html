@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中文路免費課網頁端</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+  <nav class="prototype-nav" aria-label="原型預覽導航">
+    <div class="prototype-nav-scroll">
+      <div class="project-name"><span>需求名稱</span><strong>中文路-免費領課</strong></div>
+      <button class="prototype-tab" type="button" data-nav="admin">後台</button>
+      <button class="prototype-tab" type="button" data-nav="form">領課網頁端</button>
+      <button class="prototype-tab" type="button" data-nav="courses">中文路免費課網頁端</button>
+      <a class="prototype-tab" href="PRD.html">PRD</a>
+    </div>
+    <a class="back-overview" href="../">← 返回原型汇总</a>
+  </nav>
+
+  <header class="site-header">
+    <a class="brand" href="?view=form" aria-label="中文路免費領課首頁"><img src="assets/chineserd-logo.png" alt="中文路 CHINESERD"></a>
+    <div class="site-tools"><span class="site-header-note" data-i18n="brandNote">一起開啟中文學習之旅</span><label class="language-picker"><span aria-hidden="true">🌐</span><select id="languageSelect" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select></label></div>
+  </header>
+
+  <main>
+    <section class="view form-view" id="formView" aria-labelledby="formHeading" hidden>
+      <div class="form-intro">
+        <span class="eyebrow" data-i18n="freeCourse">免費課程</span>
+        <h1 id="formHeading" data-i18n="headline">免費領取中文課程</h1>
+        <p data-i18n="intro">中華文化故事，免費開看。領取後可立即觀看，也可複製連結稍後打開。</p>
+        <div class="intro-points"><span data-i18n="step1">① 免費領取</span><span data-i18n="step2">② 立即觀看</span><span data-i18n="step3">③ 隨時重溫</span></div>
+      </div>
+      <form class="lead-card" id="leadForm">
+        <h2 data-i18n="cardTitle">領取免費課程</h2>
+        <label for="parentName"><span data-i18n="parentName">家長姓名</span> <b>*</b></label>
+        <input id="parentName" name="parentName" autocomplete="name" maxlength="30" required placeholder="請輸入姓名" data-i18n-placeholder="namePlaceholder" value="陳家長">
+        <label for="phone"><span data-i18n="phone">聯絡電話</span> <b>*</b></label>
+        <div class="phone-group">
+          <select id="dial" name="dial" aria-label="國際區號"><option value="+852" data-i18n="hongKong">香港 +852</option><option value="+853" data-i18n="macau">澳門 +853</option><option value="+86" data-i18n="china">中國 +86</option><option value="+65" data-i18n="singapore">新加坡 +65</option><option value="+60" data-i18n="malaysia">馬來西亞 +60</option></select>
+          <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required pattern="[0-9 ()+-]{6,20}" placeholder="WhatsApp 號碼" data-i18n-placeholder="phonePlaceholder" value="9123 4567">
+        </div>
+        <label for="age"><span data-i18n="age">孩子年齡</span> <b>*</b></label>
+        <select id="age" name="age" required><option value="" data-i18n="agePlaceholder">請選擇</option><option value="3-5" data-i18n="age3to5">3–5 歲</option><option value="6-8" selected data-i18n="age6to8">6–8 歲</option><option value="9-12" data-i18n="age9to12">9–12 歲</option><option value="13+" data-i18n="age13plus">13 歲及以上</option></select>
+        <label for="needs"><span data-i18n="needs">學習需求</span></label>
+        <textarea id="needs" name="needs" maxlength="200" placeholder="例如：日常表達、識字、閱讀寫作" data-i18n-placeholder="needsPlaceholder">希望提升中文閱讀與日常表達</textarea>
+        <label class="consent"><input id="consent" name="consent" type="checkbox" required checked><span data-i18n="consent">我同意將以上資料用於免費課程領取；如選擇諮詢，也用於本次課程聯繫。</span></label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="button primary" type="submit" data-i18n="submit">立即免費領課</button>
+      </form>
+    </section>
+
+    <section class="view claim-view" id="claimView" aria-labelledby="claimHeading" hidden>
+      <div class="claim-card">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <span class="eyebrow" data-i18n="success">領取成功</span>
+        <h1 id="claimHeading" data-i18n="claimTitle">免費課程已準備好</h1>
+        <p data-i18n="claimIntro">立即打開「中華文化故事廊」觀看成語故事，也可複製連結稍後重溫。需要選課建議時，歡迎諮詢。</p>
+        <div class="claim-actions">
+          <button class="button primary" id="viewCourseNow" type="button" data-i18n="viewNow">立即查看課程</button>
+          <button class="button secondary" id="copyCourseLink" type="button" data-i18n="copyLink">複製免費課程連結</button>
+          <a class="button secondary" id="consultButton" href="https://api.whatsapp.com/send/?phone=85256423003&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-i18n="consult">透過 WhatsApp 諮詢</a>
+        </div>
+        <p class="action-status" id="claimStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="view courses-view" id="coursesView" aria-labelledby="coursesHeading" hidden>
+      <div class="content-wrap">
+        <div class="page-heading"><div><span class="eyebrow" data-i18n="coursesEyebrow">中文路免費課</span><h1 id="coursesHeading" data-i18n="coursesHeading">中華文化故事廊</h1><p data-i18n="coursesIntro">挑選喜歡的成語故事，點擊卡片觀看。</p></div><div class="course-links"><a href="https://www.chineserd.com.hk/" target="_blank" rel="noopener noreferrer" data-i18n="website">前往中文路官網 ↗</a><a href="https://www.chineserd.com.hk/Learning/kidlearning/" target="_blank" rel="noopener noreferrer" data-i18n="appDownload">下載中文路 App ↗</a><a href="https://api.whatsapp.com/send/?phone=85256423003&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp">WhatsApp 諮詢 ↗</a></div></div>
+        <div class="course-grid" id="courseGrid"></div>
+      </div>
+    </section>
+
+    <section class="view player-view" id="playerView" aria-labelledby="playerHeading" hidden>
+      <div class="player-wrap">
+        <button class="player-back" type="button" id="playerBack" data-i18n="backCourses">← 返回課程列表</button>
+        <div class="player-heading"><h1 id="playerHeading"></h1><div class="player-links"><a href="https://www.chineserd.com.hk/" target="_blank" rel="noopener noreferrer" data-i18n="websiteShort">中文路官網 ↗</a><a href="https://www.chineserd.com.hk/Learning/kidlearning/" target="_blank" rel="noopener noreferrer" data-i18n="appDownload">下載中文路 App ↗</a><a href="https://api.whatsapp.com/send/?phone=85256423003&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp">WhatsApp 諮詢 ↗</a></div></div>
+        <div class="player-stage" id="playerStage"><button id="playButton" class="play-button" type="button" aria-label="播放課程">▶</button></div>
+        <p class="player-status" id="playerStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">© Chinese Road (Hong Kong) Co., Limited All rights reserved <span>粤ICP备19003638号-1</span></footer>
+</body>
+</html>

@@ -56,8 +56,19 @@ const demoPeople=[['Facebook','方文静','qr'],['Instagram','罗启航','link']
 const weeklySamples=demoPeople.map(([channel,parentName,entry],i)=>{
  const minutes=Math.max(0,currentMinutes-(demoPeople.length-i-1)*7);
  const time=shanghaiDate+' '+String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
- return {id:'DEMO-CHANNEL-WEEK-'+weekId+'-'+i,parentName,time,channel,entry,phone:'+852 5600 82'+String(i).padStart(2,'0'),age:i%2?'6–8 歲':'3–5 歲',needs:i%2?'了解识字课程':'提升中文口语',inviter:i%2?'HKC107276':'HKC108625',inviterName:i%2?'黄钰莹':'林雅晴',posterId:i%2?5:1,poster:i%2?'认字课':'暑假中文陪学',status:'新线索',note:'',origin:'demo-channel'};
+ return {id:'DEMO-CHANNEL-WEEK-'+weekId+'-'+i,parentName,time,channel,entry,phone:'+852 5600 82'+String(i).padStart(2,'0'),age:i%2?'6–8 歲':'3–5 歲',needs:i%2?'了解识字课程':'提升中文口语',inviter:i%2?'HKC107276':'HKC108625',inviterName:i%2?'黄钰莹':'林雅晴',posterId:i%2?5:1,poster:i%2?'认字课':'暑假中文陪学',status:i===0?'已报名':i===1?'已试堂':'新线索',note:'',origin:'demo-channel'};
 });
 const stored=readAll(),missing=weeklySamples.filter(sample=>!stored.some(row=>row.id===sample.id));
 if(missing.length)writeAll([...missing,...stored]);
+// One-time status examples for the two new channel metrics. Only demo rows still in their initial state are changed.
+const metricFixture='chineserd-invite-channel-status-demo-'+weekId;
+if(!localStorage.getItem(metricFixture)){
+ const rows=readAll();let changed=false;
+ for(const [index,next] of [[0,'已报名'],[1,'已试堂']]){
+  const row=rows.find(r=>r.id==='DEMO-CHANNEL-WEEK-'+weekId+'-'+index);
+  if(row&&row.status==='新线索'){row.status=next;changed=true;}
+ }
+ if(changed)writeAll(rows);
+ localStorage.setItem(metricFixture,'1');
+}
 window.ScanLeads={key,read,write,readAll,writeAll,add,statuses};})();

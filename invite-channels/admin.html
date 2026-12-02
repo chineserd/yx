@@ -29,8 +29,11 @@
     .browser-controls { display:flex; gap:14px; }
     .browser-controls span { width:16px; height:16px; border:1px solid #aeb8c5; border-radius:50%; }
     .account { color:#43566f; font-size:12px; }
-    .page-tabs { height:35px; display:flex; align-items:center; gap:2px; padding:0 12px; overflow:hidden; border-bottom:1px solid #d3dde7; background:#f7fafc; }
-    .page-tabs button { height:24px; padding:0 11px; border:1px solid #cbd7e5; color:#24415f; background:#fff; font-size:12px; }
+    .page-tabs { height:35px; display:flex; align-items:center; gap:2px; padding:0 12px; overflow:auto; border-bottom:1px solid #d3dde7; background:#f7fafc; }
+    .page-tabs button { height:24px; flex:none; padding:0 11px; border:1px solid #cbd7e5; color:#24415f; background:#fff; font-size:12px; white-space:nowrap; }
+    .page-tabs.crm-mode button:not(#tabShareGift):not(#tabCrmLeads):not(#tabCrmFollow) { display:none; }
+    body.crm-active .sidebar { width:184px; }
+    body.crm-active .workspace { margin-left:184px; }
     .page-tabs button.active { border-color:var(--blue); color:#fff; background:var(--blue); }
     .page { padding:18px 18px 42px; }
     .page-header { display:flex; align-items:end; justify-content:space-between; margin:3px 0 12px; }
@@ -211,24 +214,10 @@
     .voucher-preview-body img { max-width:100%; max-height:calc(100vh - 150px); object-fit:contain; border:1px solid #d8e2ed; border-radius:6px; background:#fff; }
     .toast { position:fixed; top:74px; left:50%; z-index:70; padding:10px 16px; border-radius:20px; color:#fff; background:rgba(13,35,64,.92); box-shadow:0 8px 20px rgba(13,35,64,.2); opacity:0; pointer-events:none; transform:translateX(-50%) translateY(-18px); transition:.18s ease; }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-    .dev-tools { position:fixed; right:18px; bottom:18px; z-index:100; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
-    .dev-toggle { width:52px; height:38px; border:0; border-radius:8px; color:#fff; background:#151b28; box-shadow:0 10px 24px rgba(20,26,38,.22); font-size:12px; font-weight:900; letter-spacing:0; }
-    .dev-panel { position:absolute; right:0; bottom:48px; width:322px; max-height:min(72vh,580px); overflow:auto; padding:12px; border:1px solid #d8e1ec; border-radius:8px; color:#172033; background:rgba(255,255,255,.98); box-shadow:0 18px 54px rgba(16,31,54,.2); }
-    .dev-panel[hidden] { display:none; }
-    .dev-panel-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:9px; border-bottom:1px solid #e3eaf2; font-size:13px; font-weight:900; }
-    .dev-panel-head span { color:#697589; font-size:11px; font-weight:700; }
-    .dev-section { margin-top:12px; padding-top:12px; border-top:1px solid #e3eaf2; }
-    .dev-panel-head + .dev-section { padding-top:0; border-top:0; }
-    .dev-section-title { margin-bottom:8px; color:#172033; font-size:12px; font-weight:900; }
-    .dev-group { display:grid; gap:7px; margin-top:11px; }
-    .dev-group-title { color:#697589; font-size:11px; font-weight:900; }
-    .dev-links { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
-    .dev-link { min-height:32px; display:flex; align-items:center; justify-content:center; padding:0 9px; border:1px solid #d9e3ee; border-radius:6px; color:#1e3d63; background:#f7fbff; text-decoration:none; font-size:12px; font-weight:800; }
-    .dev-link:hover { border-color:var(--blue); color:#0b63c7; background:#eef7ff; }
-    .dev-note { margin:0; color:#697589; font-size:12px; line-height:1.5; }
   </style>
-  <link rel="stylesheet" href="assets/invitations.css?v=20261130-demo">
-<link rel="stylesheet" href="assets/gift-stats.css?v=20261030-period">
+  <link rel="stylesheet" href="assets/invitations.css?v=20261202-header-sort">
+  <link rel="stylesheet" href="assets/date-range.css?v=20261202-single-row-2">
+<link rel="stylesheet" href="assets/gift-stats.css?v=20261202-tabs">
 <link rel="stylesheet" href="assets/review-nav.css?v=20261029-red"><style>#posterModal .modal{max-height:calc(100vh - 80px);display:flex;flex-direction:column}#posterModal .form-body{overflow-y:auto;min-height:0}#posterModal .modal>header,#posterModal .modal>footer{flex-shrink:0}</style><style>[data-panel="stats"] > .stats-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}</style><style>
 #posterModal .form-body{align-items:start;gap:20px;padding:20px}
 #posterForm{gap:18px;align-content:start}
@@ -242,7 +231,7 @@
 #posterForm #posterShareCopy{min-height:88px;line-height:1.6}
 #posterForm #generatePosterCopy{min-height:30px;padding:4px 12px}
 #posterForm #posterRemarkInput{min-height:64px}
-</style><style>.stats-req-badge{display:inline-block;vertical-align:middle;margin-left:8px;color:#fff;background:#E53935;border:1px solid #E53935;font-size:11px;font-weight:600;line-height:16px;padding:0 5px;border-radius:4px;white-space:nowrap;flex-shrink:0}</style><style>
+</style><style>.stats-req-badge{display:inline-block;vertical-align:middle;margin-left:8px;color:#fff;background:#E53935;border:1px solid #E53935;font-size:11px;font-weight:600;line-height:16px;padding:0 5px;border-radius:4px;white-space:nowrap;flex-shrink:0}.sync-data-label{display:inline-flex;vertical-align:middle;align-items:center;gap:3px;margin-left:6px;color:#123f70;font-size:11px;font-weight:700;line-height:17px;white-space:nowrap}.sync-data-label svg{width:13px;height:13px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}</style><style>
 
 </style><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
 </head>
@@ -251,8 +240,8 @@
     <div class="brand">中文路后台</div>
     <nav class="side-nav" aria-label="后台导航">
       <div class="profile-card"><div class="profile-avatar">钟</div><strong>钟文</strong><span>管理员</span></div>
-      <button class="open">学员管理<span class="stats-req-badge">需求</span></button>
-      <div class="subnav"><button>学员中心</button><button>学员列表</button><button>主账户用户</button><button>充值列表</button><button>报班记录</button><button>交易记录</button><button>学生上课记录</button><button>课程券消费记录</button><button>学员评价</button><button id="navShareGift" class="active" type="button">分享邀请<span class="stats-req-badge">需求</span></button></div>
+      <button class="open" id="studentNavGroup">学员管理</button>
+      <div class="subnav" id="studentNavItems"><button>学员中心</button><button>学员列表</button><button>主账户用户</button><button>充值列表</button><button>报班记录</button><button>交易记录</button><button>学生上课记录</button><button>课程券消费记录</button><button>学员评价</button><button id="navShareGift" class="active" type="button">分享邀请<span class="stats-req-badge">新页面</span></button></div>
       <button>个人页</button><button>数据图表</button><button>积分商城</button><button class="open">课程顾问<span class="stats-req-badge">需求</span></button><div class="subnav"><button data-crm="leads">线索管理<span class="stats-req-badge">需求</span></button><button data-crm="follow">线索跟进<span class="stats-req-badge">需求</span></button></div><button>复购管理</button>
       <button class="open">订单管理</button>
       <div class="subnav"><button id="navOrderList" type="button">订单列表</button></div>
@@ -264,7 +253,7 @@
   <main class="workspace">
     <header class="topbar"><div class="browser-controls"><span></span><span></span></div><div class="account">中国香港/CN HK　退出</div></header>
     <section class="page-tabs" aria-label="打开页面">
-      <button>课程券消费记录 ×</button><button>学生上课记录 ×</button><button id="tabOrderList" type="button">订单列表 ×</button><button>课程券 ×</button><button>学员中心 ×</button><button>学员列表 ×</button><button>机构部门 ×</button><button>地区管理 ×</button><button>员工管理 ×</button><button>发票列表 ×</button><button id="tabShareGift" class="active" type="button">分享邀请 ×</button><button>订单类型 ×</button><button>订单审核 ×</button>
+      <button>课程券消费记录 ×</button><button>学生上课记录 ×</button><button id="tabOrderList" type="button">订单列表 ×</button><button>课程券 ×</button><button>学员中心 ×</button><button>学员列表 ×</button><button>机构部门 ×</button><button>地区管理 ×</button><button>员工管理 ×</button><button>发票列表 ×</button><button id="tabShareGift" class="active" type="button">分享邀请 ×</button><button id="tabCrmLeads" type="button">线索管理 ×</button><button id="tabCrmFollow" type="button">线索跟进 ×</button><button>订单类型 ×</button><button>订单审核 ×</button>
     </section>
     <section class="page" id="shareGiftPage">
       <header class="page-header">
@@ -272,7 +261,7 @@
         <button class="primary" id="openConfigModal" type="button">赠课海报配置</button>
       </header>
       <section class="card">
-        <nav class="order-tabs" aria-label="分享邀请标签"><button type="button" data-tab="invitations">邀请明细<span class="stats-req-badge">需求</span></button><button type="button" data-tab="invite-stats">邀请统计<span class="stats-req-badge">需求</span></button><button type="button" data-tab="registrations">登记列表<span class="stats-req-badge">需求</span></button><button type="button" data-tab="channels">渠道统计<span class="stats-req-badge">需求</span></button></nav>
+        <nav class="order-tabs" aria-label="分享邀请标签"><button type="button" data-tab="invitations">邀请明细</button><button type="button" data-tab="invite-stats">邀请统计</button><button type="button" data-tab="registrations">登记列表</button><button type="button" data-tab="channels">渠道统计</button></nav>
         <section class="panel active" data-panel="audit">
           <div class="filters">
             <label class="filter-field">学员<input placeholder="姓名 / 编号"></label>
@@ -298,33 +287,41 @@
           <footer class="pagination"><span>总记录数: 4</span><button type="button">上一页</button><button class="active" type="button">1</button><button type="button">下一页</button><select aria-label="每页条数"><option>10 条/页</option></select></footer>
         </section>
         <section class="panel invite-admin" data-panel="invitations">
-          <div class="invite-admin-title"><h2>邀请明细</h2><p>查看邀请关系、分享渠道与邀请时间</p></div>
-          <form id="inviteFilters" class="invite-filters"><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><label>被邀请人<input name="invitee" placeholder="姓名 / 用户编号"></label><label>分享渠道<select name="channel"><option value="">全部渠道</option><option>WhatsApp</option><option>Facebook</option><option>朋友圈</option><option>Instagram</option><option>保存</option><option>未知</option></select></label><label>邀请开始日期<input name="start" type="date"></label><label>邀请结束日期<input name="end" type="date"></label><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button></form>
+
+          <form id="inviteFilters" class="invite-filters share-filter-form"><label>开始日期<input name="start" type="date"></label><label>结束日期<input name="end" type="date"></label><label>分享渠道<select name="channel"><option value="">全部渠道</option><option>WhatsApp</option><option>Facebook</option><option>朋友圈</option><option>Instagram</option><option>保存</option><option>未知</option></select></label><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><label>被邀请人<input name="invitee" placeholder="姓名 / 用户编号"></label><div class="invite-filter-actions"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button></div></form>
           <p id="inviteFilterError" role="alert"></p><div id="adminInviteSummary" class="invite-admin-summary"></div>
-          <div class="invite-table-wrap"><table aria-label="邀请明细表格"><thead><tr><th>邀请人</th><th>被邀请人</th><th>分享渠道</th><th>邀请时间</th><th>操作</th></tr></thead><tbody id="adminInviteList"></tbody></table></div><p id="inviteCount"></p>
+          <div class="invite-table-wrap"><table aria-label="邀请明细表格"><thead><tr><th>邀请人</th><th>被邀请人</th><th>分享渠道</th><th>邀请时间</th></tr></thead><tbody id="adminInviteList"></tbody></table></div><p id="inviteCount"></p>
         </section>
         <section class="panel gift-stats" data-panel="channels">
-<div id="channelCards" class="stats-cards" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:10px"></div>
-<form id="channelFilters" class="stats-filters" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 0">
+<div class="channel-panel-tools"><button type="button" id="channelRulesOpen" aria-haspopup="dialog" aria-controls="channelRules">ⓘ 统计规则</button></div>
+<div id="channelCards" class="stats-cards" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px"></div>
+<form id="channelFilters" class="stats-filters share-filter-form">
 <label>开始日期<input type="date" name="start" required></label><label>结束日期<input type="date" name="end" required></label><label>分享渠道<select name="channel"><option value="">全部渠道</option><option>Facebook</option><option>Instagram</option><option>朋友圈</option><option>WhatsApp</option><option>保存</option></select></label>
-<label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><div class="stats-actions" style="grid-column:auto"><button type="submit" class="primary">查询</button><button type="reset" class="secondary">重置为当周</button></div></form>
-<p id="channelError" role="alert" style="color:#d92d20"></p><p class="stats-scope">按统计区间内访客标识去重；扫码进入指扫码后成功打开落地页。跨渠道访客汇总去重，分渠道人数不可直接相加。转发沿用原始渠道归属。“保存”统计保存海报后扫码进入的访问及登记，不代表点击保存的次数。</p>
-<div class="stats-table-wrap"><table aria-label="渠道统计"><thead><tr><th>分享渠道</th><th>访问次数</th><th>访问人数</th><th>扫码进入人数</th><th>链接进入人数</th><th>登记人数</th><th>登记转化率</th><th>操作</th></tr></thead><tbody id="channelRows"></tbody></table></div></section><section class="panel gift-stats" data-panel="registrations"><form id="leadFilters" class="stats-filters" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 0 16px"><label>登记人<input name="person" placeholder="姓名 / 联系号码"></label><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><label>线索管理状态<select name="status" aria-label="线索管理状态"><option value="">全部</option><option>新线索</option><option>跟进中</option><option>释放线索</option><option>无效</option><option>已报名</option><option>已试堂</option><option>静默</option></select></label><div class="stats-actions" style="grid-column:auto;align-items:center"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button></div></form><p id="leadListCount" class="stats-scope"></p><div class="stats-table-wrap"><table aria-label="扫码登记列表"><thead><tr><th>登记人</th><th>联系号码</th><th>孩子年龄</th><th>学习需求</th><th>邀请人</th><th>登记时间</th><th>线索管理状态 <span class="sync-badge">同步</span></th><th>备注</th><th>操作</th></tr></thead><tbody id="leadRows"></tbody></table></div></section>
+<label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><div class="stats-actions"><button type="submit" class="primary">查询</button><button type="reset" class="secondary">重置为当周</button></div></form>
+<p id="channelError" role="alert" style="color:#d92d20"></p>
+<dialog id="channelRules" class="channel-rules-dialog" aria-labelledby="channelRulesTitle"><header><h2 id="channelRulesTitle">统计规则</h2><button type="button" id="channelRulesClose" aria-label="关闭统计规则">×</button></header><div class="channel-rules-body">
+<div class="channel-rules-grid">
+<section class="channel-rule-block"><h3>访问与登记</h3><dl><div><dt>访问次数</dt><dd>落地页每次成功打开累计一次。</dd></div><div><dt>访问人数</dt><dd>按访客标识去重。</dd></div><div><dt>登记人数</dt><dd>按成功提交的登记人去重。</dd></div></dl></section>
+<section class="channel-rule-block"><h3>试课与报名</h3><dl><div><dt>已试课人数</dt><dd>当前线索状态为“已试堂”的人数，按人去重。</dd></div><div><dt>已报名人数</dt><dd>当前线索状态为“已报名”的人数，按人去重。</dd></div></dl></section>
+<section class="channel-rule-block channel-rule-wide"><h3>转化率</h3><dl class="channel-rule-formulas"><div><dt>登记转化率</dt><dd>登记人数 ÷ 访问人数 × 100%</dd></div><div><dt>已报名转化率</dt><dd>已报名人数 ÷ 登记人数 × 100%</dd></div></dl><p>两项转化率保留一位小数；分母为 0 时显示“—”。</p></section>
+<section class="channel-rule-block channel-rule-wide"><h3>渠道归因</h3><p>总体人数跨渠道重新去重，不直接相加各渠道人数。转发沿用原渠道；“保存”统计海报保存后带来的访问与登记。</p></section>
+</div></div></dialog>
+<div class="stats-table-wrap"><table aria-label="渠道统计"><thead><tr><th>分享渠道</th><th>访问次数</th><th>访问人数</th><th>登记人数</th><th>已试课人数</th><th>已报名人数</th><th>登记转化率</th><th>已报名转化率</th><th>操作</th></tr></thead><tbody id="channelRows"></tbody></table></div></section><section class="panel gift-stats" data-panel="registrations"><form id="leadFilters" class="stats-filters share-filter-form"><label>登记人<input name="person" placeholder="姓名 / 联系号码"></label><label>邀请人<input name="inviter" placeholder="姓名 / 用户编号"></label><label>线索管理状态<select name="status" aria-label="线索管理状态"><option value="">全部</option><option>新线索</option><option>跟进中</option><option>释放线索</option><option>无效</option><option>已报名</option><option>已试堂</option><option>静默</option></select></label><div class="stats-actions"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button></div></form><p id="leadListCount" class="stats-scope"></p><div class="stats-table-wrap"><table aria-label="扫码登记列表"><thead><tr><th>登记人</th><th>联系号码</th><th>孩子年龄</th><th>学习需求</th><th>邀请人</th><th>登记时间</th><th>线索管理状态 <span class="sync-data-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 5.5A5.5 5.5 0 0 0 3.5 3.3L2 5M2 2.5V5h2.5M3 10.5a5.5 5.5 0 0 0 9.5 2.2L14 11m0 2.5V11h-2.5"/></svg>同步数据</span></th></tr></thead><tbody id="leadRows"></tbody></table></div></section>
 <section class="panel gift-stats" data-panel="invite-stats">
 <div class="stats-cards" id="invStatsCards" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
-<form id="invStatsFilters" class="stats-filters">
-<label>统计时间<select name="period"><option value="month">本月</option><option value="week">本周</option><option value="custom">自定义</option></select></label><label>开始日期<input name="start" type="date" required value="2026-10-01"></label><label>结束日期<input name="end" type="date" required value="2026-10-29"></label>
+<form id="invStatsFilters" class="stats-filters share-filter-form">
+<label>统计时间<select name="period"><option value="week" selected>本周</option><option value="month">本月</option><option value="custom">自定义</option></select></label><label>开始日期<input name="start" type="date" required></label><label>结束日期<input name="end" type="date" required></label>
 <label>邀请人<input name="owner" placeholder="姓名 / 用户编号"></label><label>所属学管<select name="manager"><option value="">全部学管</option><option>彭芬兰</option><option>牛圆圆</option></select></label><label>所属顾问<select name="advisor"><option value="">全部顾问</option><option>卢行飞</option><option>黄俊</option></select></label>
 <label>分享渠道<select name="channel"><option value="">全部渠道</option><option>WhatsApp</option><option>Facebook</option><option>朋友圈</option><option>Instagram</option><option>保存</option><option>未知</option></select></label>
 <div class="stats-actions"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button><button class="secondary" type="button" id="invStatsExport">导出</button></div></form>
-<p id="invStatsError" role="alert" style="color:#d23b36"></p><p id="invStatsScope" class="stats-scope"></p>
-<div class="inv-results-heading"><h2 style="font-size:16px">邀请人成果</h2><label>排序 <select id="invStatsSort"><option value="count">邀请新用户数：从多到少</option><option value="recent">最近邀请时间：从新到旧</option></select></label></div>
-<div class="stats-table-wrap"><table aria-label="邀请统计表格"><thead><tr><th>邀请人</th><th>所属学管</th><th>所属顾问</th><th>邀请新用户数</th><th>最近邀请时间</th><th>操作</th></tr></thead><tbody id="invStatsRows"></tbody></table></div><p id="invStatsCount" class="stats-scope" style="margin-top:20px"></p></section>
+<p id="invStatsError" role="alert" style="color:#d23b36"></p>
+<div class="inv-results-heading"><h2 style="font-size:16px">邀请人成果</h2></div>
+<div class="stats-table-wrap"><table aria-label="邀请统计表格"><thead><tr><th>邀请人</th><th>所属学管</th><th>所属顾问</th><th id="invStatsCountHeader" aria-sort="descending"><button class="inv-sort-button active" type="button" data-inv-sort="count" aria-label="邀请新用户数，当前降序，点击切换升序">邀请新用户数 <span aria-hidden="true">↓</span></button></th><th id="invStatsTimeHeader" aria-sort="none"><button class="inv-sort-button" type="button" data-inv-sort="recent" aria-label="最近邀请时间，点击按时间降序">最近邀请时间 <span aria-hidden="true">↕</span></button></th><th>操作</th></tr></thead><tbody id="invStatsRows"></tbody></table></div><p id="invStatsCount" class="stats-scope" style="margin-top:20px"></p></section>
 <section class="panel gift-stats" data-panel="stats">
 <div class="stats-help-heading"><p class="stats-scope">学员赠课汇总 · 累计额度不随筛选变化，当期获赠按筛选区间统计</p><button type="button" class="stats-help-link" data-stats-help="summary" aria-haspopup="dialog">ⓘ 统计说明</button></div><div class="stats-cards">
-<article><h3>剩余赠课数</h3><strong>261</strong><p>可继续通过分享获得的课次数</p></article><article id="lifetimeGiftCard"><h3>累计已获赠堂数<span class="stats-req-badge">需求</span></h3><strong>36</strong><p>历史所有已赠堂数累加，跨月不归零</p></article><article><h3>当期已获赠课数</h3><strong>36</strong><p>筛选区间内实际赠出的课次数</p></article><article><h3>已过期赠课数</h3><strong>2</strong><p>产品过期后未获赠课次数</p></article><article><h3>可获赠课总数</h3><strong>299</strong><p>已购所有产品上限累加</p></article></div>
-<form id="statsFilters" class="stats-filters"><label style="grid-column:1/-1;justify-content:flex-start"><span>统计时间<span class="stats-req-badge">需求</span></span><select name="period" aria-label="赠课统计时间" style="width:180px;flex:none"><option value="week" selected>当周</option><option value="month">当月</option><option value="custom">自定义</option></select><span id="statsCustomDates" hidden style="align-items:center;gap:10px;flex-wrap:wrap"><input name="dateStart" type="date" aria-label="赠课统计开始日期" required style="width:170px;flex:none"><span>至</span><input name="dateEnd" type="date" aria-label="赠课统计结束日期" required style="width:170px;flex:none"></span></label><label>学员姓名<input name="name" placeholder="请输入学员姓名"></label><label>学员编号<input name="code" placeholder="请输入学员编号"></label><label>所属学管<select name="manager"><option value="">全部学管</option><option>熊二老师</option><option>香港澳门老师</option><option>徐老师</option></select></label><label>所属顾问<select name="advisor"><option value="">全部顾问</option><option>超级管理员</option><option>刘鹏昌</option><option>陈锦辉</option><option value="none">未分配</option></select></label><div class="share-status-field"><span>当月分享状态<span class="stats-req-badge">需求</span></span><div class="share-status-radios" role="radiogroup" aria-label="当月分享状态"><label><input type="radio" name="unshared" value="" data-share-status="">全部</label><label><input type="radio" name="unshared" value="no" data-share-status="no">已分享</label><label><input type="radio" name="unshared" value="yes" data-share-status="yes" checked>未分享</label></div></div><label>剩余赠课数 &gt;<input name="remaining" type="number" min="0" step="1" placeholder="请输入课次数"></label><div class="stats-actions"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button><button class="secondary" id="exportStats" type="button">导出</button></div></form>
-<p id="statsDateError" role="alert" style="color:#d23b36"></p><div class="stats-help-toolbar"><button type="button" class="stats-help-link" data-stats-help="list" aria-haspopup="dialog">ⓘ 统计说明</button></div><div class="stats-table-wrap"><table aria-label="学员赠课统计"><thead><tr><th>学员姓名</th><th>学员编号</th><th>所属学管</th><th>所属顾问</th><th>剩余赠课数</th><th>累计已获赠堂数<span class="stats-req-badge">需求</span></th><th><div class="period-field-heading"><button type="button" class="period-field-help" data-stats-help="period" aria-label="当期已获赠课数说明" aria-haspopup="dialog">ⓘ</button><span>当期已获赠课数<span class="stats-req-badge">需求</span></span></div></th><th>最近分享月份</th><th>已过期赠课数</th><th>可获赠课总数</th><th>操作</th></tr></thead><tbody id="statsRows"></tbody></table></div><footer class="stats-pagination"><span id="statsCount"></span><button id="statsPrev" class="secondary" type="button">上一页</button><span id="statsPage"></span><button id="statsNext" class="secondary" type="button">下一页</button><label>每页 <select id="statsPageSize"><option>10</option><option>5</option></select> 条</label></footer>
+<article><h3>剩余赠课数</h3><strong>261</strong><p>可继续通过分享获得的课次数</p></article><article id="lifetimeGiftCard"><h3>累计已获赠堂数</h3><strong>36</strong><p>历史所有已赠堂数累加，跨月不归零</p></article><article><h3>当期已获赠课数</h3><strong>36</strong><p>筛选区间内实际赠出的课次数</p></article><article><h3>已过期赠课数</h3><strong>2</strong><p>产品过期后未获赠课次数</p></article><article><h3>可获赠课总数</h3><strong>299</strong><p>已购所有产品上限累加</p></article></div>
+<form id="statsFilters" class="stats-filters"><label style="grid-column:1/-1;justify-content:flex-start"><span>统计时间</span><select name="period" aria-label="赠课统计时间" style="width:180px;flex:none"><option value="week" selected>当周</option><option value="month">当月</option><option value="custom">自定义</option></select><span id="statsCustomDates" hidden style="align-items:center;gap:10px;flex-wrap:wrap"><input name="dateStart" type="date" aria-label="赠课统计开始日期" required style="width:170px;flex:none"><span>至</span><input name="dateEnd" type="date" aria-label="赠课统计结束日期" required style="width:170px;flex:none"></span></label><label>学员姓名<input name="name" placeholder="请输入学员姓名"></label><label>学员编号<input name="code" placeholder="请输入学员编号"></label><label>所属学管<select name="manager"><option value="">全部学管</option><option>熊二老师</option><option>香港澳门老师</option><option>徐老师</option></select></label><label>所属顾问<select name="advisor"><option value="">全部顾问</option><option>超级管理员</option><option>刘鹏昌</option><option>陈锦辉</option><option value="none">未分配</option></select></label><div class="share-status-field"><span>当月分享状态</span><div class="share-status-radios" role="radiogroup" aria-label="当月分享状态"><label><input type="radio" name="unshared" value="" data-share-status="">全部</label><label><input type="radio" name="unshared" value="no" data-share-status="no">已分享</label><label><input type="radio" name="unshared" value="yes" data-share-status="yes" checked>未分享</label></div></div><label>剩余赠课数 &gt;<input name="remaining" type="number" min="0" step="1" placeholder="请输入课次数"></label><div class="stats-actions"><button class="primary" type="submit">查询</button><button class="secondary" type="reset">重置</button><button class="secondary" id="exportStats" type="button">导出</button></div></form>
+<p id="statsDateError" role="alert" style="color:#d23b36"></p><div class="stats-help-toolbar"><button type="button" class="stats-help-link" data-stats-help="list" aria-haspopup="dialog">ⓘ 统计说明</button></div><div class="stats-table-wrap"><table aria-label="学员赠课统计"><thead><tr><th>学员姓名</th><th>学员编号</th><th>所属学管</th><th>所属顾问</th><th>剩余赠课数</th><th>累计已获赠堂数</th><th><div class="period-field-heading"><button type="button" class="period-field-help" data-stats-help="period" aria-label="当期已获赠课数说明" aria-haspopup="dialog">ⓘ</button><span>当期已获赠课数</span></div></th><th>最近分享月份</th><th>已过期赠课数</th><th>可获赠课总数</th><th>操作</th></tr></thead><tbody id="statsRows"></tbody></table></div><footer class="stats-pagination"><span id="statsCount"></span><button id="statsPrev" class="secondary" type="button">上一页</button><span id="statsPage"></span><button id="statsNext" class="secondary" type="button">下一页</button><label>每页 <select id="statsPageSize"><option>10</option><option>5</option></select> 条</label></footer>
 </section>
       </section>
     </section>
@@ -363,12 +360,12 @@
         <footer class="pagination"><span>总记录数: 1555</span><button type="button">上一页</button><button class="active" type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">下一页</button><select><option>10 条/页</option></select></footer>
       </section>
     </section>
-    <section class="page" id="crmPage" hidden>
-      <header class="page-header"><div><p class="breadcrumb" id="crmPath"></p><h1 id="crmTitle"></h1></div></header>
-      <section class="card" style="padding:20px"><div id="crmToolbar"></div><div class="stats-table-wrap"><table><thead id="crmHead"></thead><tbody id="crmRows"></tbody></table></div><p id="crmCount"></p></section>
+    <section class="page crm-page" id="crmPage" hidden aria-label="课程顾问线索页面">
+      <section class="card crm-filter-card"><form id="crmFilters" aria-label="线索筛选"></form></section>
+      <section class="card crm-list-card"><div id="crmToolbar"></div><div class="crm-table-wrap"><table aria-label="线索列表"><thead id="crmHead"></thead><tbody id="crmRows"></tbody></table></div><footer class="crm-pagination"><span id="crmCount"></span><div id="crmPages"></div><label>每页条数<select id="crmPageSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</option></select></label></footer></section>
     </section>
   </main>
-  <dialog class="invite-dialog" id="crmDialog"><form id="crmForm"><header><h2 id="crmDialogTitle"></h2></header><div id="crmFields"></div><footer><button class="secondary" type="button" id="crmClose">关闭</button><button class="primary" type="submit" id="crmSave">保存</button></footer></form></dialog><dialog class="invite-dialog" id="leadFollowDialog" aria-labelledby="leadFollowTitle"><div class="invite-dialog-title"><h2 id="leadFollowTitle">登记详情与跟进</h2><button id="leadFollowClose" type="button" aria-label="关闭跟进详情">×</button></div><div id="leadFollowInfo"></div><form id="leadFollowForm"><label style="display:block;margin:16px 0">线索管理状态 <select id="leadFollowStatus" aria-label="编辑线索管理状态" required style="padding:8px"><option value="" disabled>请选择线索管理状态</option><option>新线索</option><option>跟进中</option><option>释放线索</option><option>无效</option><option>已报名</option><option>已试堂</option><option>静默</option></select></label><label style="display:block">跟进备注<textarea id="leadFollowNote" maxlength="500" rows="4" style="display:block;width:100%;box-sizing:border-box;padding:10px;margin:8px 0" placeholder="记录沟通情况、后续安排，最多500字"></textarea></label><p id="leadFollowError" role="alert" style="color:#c33"></p><button type="submit" class="primary">保存跟进</button></form></dialog><dialog id="statsDetail" class="invite-dialog" aria-labelledby="statsDetailTitle"><div class="invite-dialog-title"><h2 id="statsDetailTitle">已赠课明细</h2><button id="closeStatsDetail" aria-label="关闭已赠课明细">×</button></div><div id="statsDetailBody"></div></dialog><dialog id="inviteDialog" class="invite-dialog"><div class="invite-dialog-title"><h2>邀请详情</h2><button id="closeInviteDialog" aria-label="关闭邀请详情">×</button></div><div id="adminInviteDetail"></div></dialog>
+  <dialog class="invite-dialog" id="crmDialog"><form id="crmForm"><header><h2 id="crmDialogTitle"></h2></header><div id="crmFields"></div><footer><button class="secondary" type="button" id="crmClose">关闭</button><button class="primary" type="submit" id="crmSave">保存</button></footer></form></dialog><dialog id="statsDetail" class="invite-dialog" aria-labelledby="statsDetailTitle"><div class="invite-dialog-title"><h2 id="statsDetailTitle">已赠课明细</h2><button id="closeStatsDetail" aria-label="关闭已赠课明细">×</button></div><div id="statsDetailBody"></div></dialog>
 
   <section class="modal-backdrop" id="configModal" aria-hidden="true">
     <div class="modal config-dialog" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
@@ -391,7 +388,7 @@
         <form class="form-grid" id="posterForm">
           <label><span><em>*</em>标题</span><input id="posterTitleInput" maxlength="30" placeholder="请输入海报标题，最多30个字"><span class="field-help"><b id="titleCount">0</b>/30</span><span class="field-error" id="titleError"></span></label>
           <label class="poster-upload-field"><span><em>*</em>海报图片</span><input class="poster-upload-input" id="posterFileInput" type="file" accept=".jpeg,.jpg,.png,image/jpeg,image/png"><span class="poster-upload-tile" aria-hidden="true">添加图片</span><span class="field-help"><ul class="field-help-list"><li>支持 JPEG、JPG、PNG 格式，超过 1MB 将自动压缩；不超过 1MB 保留原图。</li><li>推荐尺寸 750 × 1800px，压缩保持原始比例，不裁剪、不拉伸。</li><li>自动压缩至 1MB 以内，完成后展示预览和文件大小；需保证文字清晰、二维码可识别。</li><li>处理过程中禁止提交，失败时提示重新上传。</li></ul></span><span class="field-error" id="fileError"></span></label>
-          <label><span>分享文案 <span class="stats-req-badge">需求</span></span><textarea id="posterShareCopy" maxlength="300" placeholder="输入分享文案，最多300字" style="min-height:88px"></textarea><span style="display:flex;justify-content:space-between;align-items:center"><button type="button" class="secondary" id="generatePosterCopy">自动配文</button><span class="field-help" id="posterCopyCount">0/300</span></span><span class="field-help">可自动配文后编辑；保存后在学员端对应海报下展示。</span></label><label><span><em>*</em>赠堂数</span><select id="posterGiftLessonsInput" required aria-label="赠堂数" style="width:100%;height:38px;padding:0 12px;border:1px solid #c5d8ef;border-radius:6px;box-sizing:border-box"><option value="" disabled>请选择赠堂数</option><option value="1">1 节</option><option value="2">2 节</option><option value="3">3 节</option></select><span class="field-help">按当前海报配置分享赠堂数，可选 1–3 节，最多赠送 3 节。</span></label><label>备注<textarea id="posterRemarkInput" placeholder="可填写活动或投放说明"></textarea></label>
+          <label><span>分享文案</span><textarea id="posterShareCopy" maxlength="300" placeholder="输入分享文案，最多300字" style="min-height:88px"></textarea><span style="display:flex;justify-content:space-between;align-items:center"><button type="button" class="secondary" id="generatePosterCopy">自动配文</button><span class="field-help" id="posterCopyCount">0/300</span></span><span class="field-help">可自动配文后编辑；保存后在学员端对应海报下展示。</span></label><label><span><em>*</em>赠堂数</span><select id="posterGiftLessonsInput" required aria-label="赠堂数" style="width:100%;height:38px;padding:0 12px;border:1px solid #c5d8ef;border-radius:6px;box-sizing:border-box"><option value="" disabled>请选择赠堂数</option><option value="1">1 节</option><option value="2">2 节</option><option value="3">3 节</option></select><span class="field-help">按当前海报配置分享赠堂数，可选 1–3 节，最多赠送 3 节。</span></label><label>备注<textarea id="posterRemarkInput" placeholder="可填写活动或投放说明"></textarea></label>
         </form>
         <aside class="preview-box"><img id="modalPreview" src="assets/分享海报1.png" alt="海报预览"><span>预览图将用于配置列表缩略图与学生端选择。</span></aside>
       </div>
@@ -565,61 +562,6 @@
 
   <div class="toast" id="toast">已保存</div>
 
-  <aside class="dev-tools" aria-label="开发导航">
-    <div class="dev-panel" id="adminDevPanel" hidden>
-      <div class="dev-panel-head">
-        <strong>前后端 Dev 导航</strong>
-        <span>开发查看</span>
-      </div>
-      <section class="dev-section">
-        <div class="dev-section-title">前端：学生端</div>
-        <div class="dev-group">
-          <div class="dev-group-title">页面 / 状态</div>
-          <div class="dev-links">
-            <a class="dev-link" href="index.html?screen=account&dev=1">账户页</a>
-            <a class="dev-link" href="index.html?screen=share&dev=1">分享页</a>
-            <a class="dev-link" href="index.html?screen=facebook&poster=1&dev=1">Facebook</a>
-            <a class="dev-link" href="index.html?screen=instagram&poster=1&dev=1">Instagram</a>
-            <a class="dev-link" href="index.html?screen=wechat&poster=1&dev=1">朋友圈</a>
-            <a class="dev-link" href="index.html?screen=whatsapp&poster=1&dev=1">WhatsApp</a>
-            <a class="dev-link" href="index.html?screen=share&poster=1&dev=1">海报选择</a>
-            <a class="dev-link" href="index.html?screen=share&toast=saved&dev=1">保存 Toast</a>
-          </div>
-        </div>
-      </section>
-      <section class="dev-section">
-        <div class="dev-section-title">后端：管理后台</div>
-        <div class="dev-group">
-          <div class="dev-group-title">页面</div>
-          <div class="dev-links">
-            
-            <a class="dev-link" href="admin.html?page=orders&dev=1">订单列表</a>
-          </div>
-        </div>
-        <div class="dev-group">
-          <div class="dev-group-title">弹窗 / 状态</div>
-          <div class="dev-links">
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-          </div>
-        </div>
-        <p class="dev-note">审核列表包含分享渠道、待赠课、已赠课、不可赠；待赠课操作进入自动赠送订单三步流程。</p>
-      </section>
-    </div>
-    <button class="dev-toggle" id="adminDevToggle" type="button" aria-expanded="false" aria-controls="adminDevPanel">DEV</button>
-  </aside>
 
   <script src="assets/poster-content.js"></script>
   <script>
@@ -680,8 +622,6 @@
     const titleError=document.getElementById("titleError");
     const fileError=document.getElementById("fileError");
     const toast=document.getElementById("toast");
-    const adminDevToggle=document.getElementById("adminDevToggle");
-    const adminDevPanel=document.getElementById("adminDevPanel");
     const giftPanels=document.querySelectorAll("[data-gift-panel]");
     const giftStepLabels=document.querySelectorAll("[data-gift-step-label]");
     const giftPrev=document.getElementById("giftPrev");
@@ -887,6 +827,8 @@
     function showAdminPage(name){
       const isOrders=name==="orders";
       const crm=["leads","follow"].includes(name);
+      document.body.classList.toggle("crm-active",crm);
+      document.querySelector(".page-tabs").classList.toggle("crm-mode",crm);
       document.querySelector("#crmPage").hidden=!crm;
       document.querySelectorAll("[data-crm]").forEach(button=>button.classList.toggle("active",button.dataset.crm===name));
       if(crm)document.dispatchEvent(new CustomEvent("crm-page",{detail:name}));
@@ -896,6 +838,8 @@
       navShareGift.classList.toggle("active",!isOrders&&!crm);
       tabOrderList.classList.toggle("active",isOrders);
       tabShareGift.classList.toggle("active",!isOrders&&!crm);
+      document.getElementById("tabCrmLeads").classList.toggle("active",name==="leads");
+      document.getElementById("tabCrmFollow").classList.toggle("active",name==="follow");
     }
     function applyDevStateFromUrl(){
       const params=new URLSearchParams(window.location.search);
@@ -975,11 +919,6 @@
     });
     posterTitleInput.addEventListener("input",updateTitleCount);
     posterForm.addEventListener("submit",savePoster);
-    adminDevToggle.addEventListener("click",()=>{
-      const willOpen=adminDevPanel.hidden;
-      adminDevPanel.hidden=!willOpen;
-      adminDevToggle.setAttribute("aria-expanded",String(willOpen));
-    });
     posterFileInput.addEventListener("change",()=>{
       const file=posterFileInput.files[0];
       fileError.textContent="";
@@ -997,7 +936,7 @@
   <script src="assets/lead-store.js?v=20261130-demo"></script>
   <script src="assets/invitations.js?v=20261130-demo"></script>
 
-<script src="assets/invite-stats.js?v=20261130-demo"></script>
+<script src="assets/invite-stats.js?v=20261202-header-sort"></script>
 <script src="assets/review-nav.js"></script><script src="assets/poster-copy-admin.js"></script><script src="assets/lead-admin.js?v=20261130-demo"></script>
-<style>[data-panel="registrations"] td{font-size:13px;max-width:190px;overflow-wrap:anywhere;color:#263d57!important}[data-panel="registrations"] th{white-space:nowrap}#leadFollowInfo dl{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:14px}#leadFollowInfo dd{margin:0;overflow-wrap:anywhere}#leadFollowDialog{max-height:85vh;overflow:auto;width:620px}#leadFollowDialog::backdrop{background:#12223888}</style><dialog id="channelDetails" class="invite-dialog" style="width:850px;max-width:90vw"><header><h2 id="channelDetailsTitle">渠道登记明细</h2><button id="closeChannelDetails" type="button" aria-label="关闭渠道登记明细">×</button></header><div id="channelDetailsBody" style="padding:20px;max-height:65vh;overflow:auto"></div></dialog><script src="assets/channel-stats.js?v=20261130-demo"></script><link rel="stylesheet" href="assets/crm.css"><script src="assets/crm.js"></script></body>
+<style>[data-panel="registrations"] td{font-size:13px;max-width:190px;overflow-wrap:anywhere;color:#263d57!important}[data-panel="registrations"] th{white-space:nowrap}</style><dialog id="channelDetails" class="invite-dialog" style="width:850px;max-width:90vw"><header class="invite-dialog-title"><h2 id="channelDetailsTitle">渠道登记明细</h2><button id="closeChannelDetails" type="button" aria-label="关闭渠道登记明细">×</button></header><div id="channelDetailsBody" style="padding:20px;max-height:65vh;overflow:auto"></div></dialog><script src="assets/channel-stats.js?v=20261202-rules-only"></script><link rel="stylesheet" href="assets/crm.css"><script src="assets/crm.js"></script><script src="assets/date-range.js?v=20261202b"></script></body>
 </html>

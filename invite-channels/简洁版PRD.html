@@ -1,156 +1,123 @@
 <!doctype html><html lang="zh-CN"><head>
-<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分享邀请与渠道统计</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;color:#24354b;background:#f5f7fb;font:12px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p,code,pre,table,button,a{font-size:12px;line-height:1.6}a{color:#285bd6}a:focus-visible{outline:2px solid #3563ff;outline-offset:3px}.top{position:sticky;top:0;z-index:10;height:48px;background:white;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;padding:0 16px;gap:0;overflow-x:auto;white-space:nowrap}.project{flex-shrink:0;position:relative;padding-left:14px;margin-right:24px;color:#334155;cursor:default}.project:before{content:"";position:absolute;left:0;top:2px;height:28px;width:3px;background:#5478e8;border-radius:2px}.project small{display:block;color:#8793a5;font-size:10px;line-height:14px;letter-spacing:1px}.project b{line-height:18px}.top>a{padding:0 12px;height:48px;display:flex;align-items:center;color:#758298;text-decoration:none;font-weight:500}.top>a.current{background:#f5f8ff;color:#3563ff;border-bottom:2px solid #3563ff;font-weight:600}.top>a:hover{background:#f5f8ff}.layout{max-width:1480px;margin:auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;padding:16px}.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px}.toc a{display:block;color:#526574;text-decoration:none;padding:5px 6px}.toc a:hover{background:#eff5ff;color:#2855ef}.toc .level3{padding-left:16px}.document{background:white;padding:0 20px 24px;min-width:0;border:1px solid #e2e8f0;border-radius:8px}.doc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:16px;margin-bottom:12px}.doc-head h1,.doc-head p{margin:0}.doc-head .intro{color:#53677e}.meta{color:#63758a}h2{border-top:1px solid #e2e8f0;padding-top:14px;margin:18px 0 8px;color:#193a67}h3{margin:14px 0 6px;color:#234b76}p{margin:7px 0}ul,ol{padding-left:22px}li{margin:5px 0}.table-scroll{overflow:auto;max-width:100%;border:1px solid #dbe3ef;border-radius:5px;margin:9px 0}table{width:100%;border-collapse:collapse;min-width:540px}th,td{padding:9px 10px;border-bottom:1px solid #e5ebf3;text-align:left;vertical-align:top}th{background:#edf3fa;color:#284c78}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafcff}pre{padding:12px;background:#f3f6fa;overflow:auto;border-radius:5px}code{overflow-wrap:anywhere}.document a{overflow-wrap:anywhere}@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.toc{position:static;max-height:180px}.document{padding:0 12px 18px}.top{padding:0 10px}}@media print{.top,.toc{display:none}.layout{display:block;padding:0}.document{border:0}table{min-width:0}.table-scroll{overflow:visible}tr{break-inside:avoid}}</style><link rel="stylesheet" href="assets/review-nav.css"><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
-</head><body><nav class="top" aria-label="需求导航"><div class="project"><small>需求名稱</small><b>分享贈堂（優化＋邀請記錄）</b></div><a href="admin.html">後台</a><a href="index.html?screen=share">學生端</a><a class="current" aria-current="page" href="简洁版PRD.html">PRD</a><a  href="海报分享赠堂-PRD.html">原版PRD</a><a  href="接口说明.html">接口說明</a><a  href="业务流程.html">業務流程</a></nav><div class="layout"><aside class="toc" aria-label="文档目录"><a class="level2" href="#section-1">一、涉及端口 · 菜单 · 功能点</a><a class="level2" href="#section-2">二、业务规则</a><a class="level3" href="#section-3">2.1 分享与来源</a><a class="level3" href="#section-4">2.2 学生邀请与咨询登记</a><a class="level3" href="#section-5">2.3 后台四个 Tab</a><a class="level3" href="#section-6">2.4 渠道统计口径</a><a class="level3" href="#section-7">2.5 后台模块与数据关系</a><a class="level3" href="#section-8">2.6 数据对象与页面文件</a><a class="level2" href="#section-9">三、示例</a><a class="level2" href="#section-10">四、功能需求与验收</a></aside><main class="document"><header class="doc-head"><h1>分享邀请与渠道统计</h1><p class="intro">学生分享海报并查看自己的邀请成果；新用户提交咨询后，后台查看邀请、登记与渠道效果并跟进。</p><p class="meta">PRD · V1.0 · 更新日期 2026-11-30</p></header>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分享邀请与渠道统计</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;color:#24354b;background:#f5f7fb;font:12px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p,code,pre,table,button,a{font-size:12px;line-height:1.6}a{color:#285bd6}a:focus-visible{outline:2px solid #3563ff;outline-offset:3px}.top{position:sticky;top:0;z-index:10;height:48px;background:white;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;padding:0 16px;gap:0;overflow-x:auto;white-space:nowrap}.project{flex-shrink:0;position:relative;padding-left:14px;margin-right:24px;color:#334155;cursor:default}.project:before{content:"";position:absolute;left:0;top:2px;height:28px;width:3px;background:#5478e8;border-radius:2px}.project small{display:block;color:#8793a5;font-size:10px;line-height:14px;letter-spacing:1px}.project b{line-height:18px}.top>a{padding:0 12px;height:48px;display:flex;align-items:center;color:#758298;text-decoration:none;font-weight:500}.top>a.current{background:#f5f8ff;color:#3563ff;border-bottom:2px solid #3563ff;font-weight:600}.top>a:hover{background:#f5f8ff}.layout{max-width:1480px;margin:auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;padding:16px}.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px}.toc a{display:block;color:#526574;text-decoration:none;padding:5px 6px}.toc a:hover{background:#eff5ff;color:#2855ef}.toc .level3{padding-left:16px}.document{background:white;padding:0 20px 24px;min-width:0;border:1px solid #e2e8f0;border-radius:8px}.doc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:16px;margin-bottom:12px}.doc-head h1,.doc-head p{margin:0}.doc-head .intro{color:#53677e}.meta{color:#63758a}h2{border-top:1px solid #e2e8f0;padding-top:14px;margin:18px 0 8px;color:#193a67}h3{margin:14px 0 6px;color:#234b76}p{margin:7px 0}ul,ol{padding-left:22px}li{margin:5px 0}.table-scroll{overflow:auto;max-width:100%;border:1px solid #dbe3ef;border-radius:5px;margin:9px 0}table{width:100%;border-collapse:collapse;min-width:540px}th,td{padding:9px 10px;border-bottom:1px solid #e5ebf3;text-align:left;vertical-align:top}th{background:#edf3fa;color:#284c78}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafcff}pre{padding:12px;background:#f3f6fa;overflow:auto;border-radius:5px}code{overflow-wrap:anywhere}.document a{overflow-wrap:anywhere}@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.toc{position:static;max-height:180px}.document{padding:0 12px 18px}.top{padding:0 10px}}@media print{.top,.toc{display:none}.layout{display:block;padding:0}.document{border:0}table{min-width:0}.table-scroll{overflow:visible}tr{break-inside:avoid}}.has-review-nav{padding-top:48px}.document{font-size:14px;line-height:1.65}.document h1{font-size:24px;line-height:1.3}.document h2{font-size:18px;line-height:1.4}.document h3{font-size:16px;line-height:1.4}.document p,.document li{font-size:14px;line-height:1.65}.document th,.document td{font-size:13px;line-height:1.6}.document .doc-head{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:baseline}.document .doc-head h1{grid-column:1}.document .doc-head .meta{grid-column:2;font-size:12px}.document .doc-head .intro{grid-column:1/-1}.toc{font-size:13px}@media(max-width:760px){.document .doc-head{display:block}.document .doc-head>*{margin-bottom:4px}}</style><link rel="stylesheet" href="assets/review-nav.css"><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head><body><nav class="top" aria-label="需求导航"><div class="project"><small>需求名稱</small><b>分享贈堂（優化＋邀請記錄）</b></div><a href="admin.html">後台</a><a href="index.html?screen=share">學生端</a><a class="current" aria-current="page" href="简洁版PRD.html">PRD</a><a  href="海报分享赠堂-PRD.html">原版PRD</a><a  href="接口说明.html">接口說明</a><a  href="业务流程.html">業務流程</a></nav><div class="layout"><aside class="toc" aria-label="文档目录"><a class="level2" href="#section-1">一、涉及端口 · 菜单 · 功能点</a><a class="level2" href="#section-2">二、PRD 走查提醒</a><a class="level2" href="#section-3">三、业务规则</a><a class="level3" href="#section-4">3.1 分享与来源</a><a class="level3" href="#section-5">3.2 邀请与咨询登记</a><a class="level3" href="#section-6">3.3 后台四个 Tab</a><a class="level3" href="#section-7">3.4 渠道统计口径</a><a class="level3" href="#section-8">3.5 课程顾问与数据关联</a><a class="level2" href="#section-9">四、示例</a><a class="level2" href="#section-10">五、验收</a></aside><main class="document"><header class="doc-head"><h1>分享邀请与渠道统计</h1><p class="meta">PRD · V1.8 · 更新日期 2026-12-02</p><p class="intro">学生分享海报并查看本人邀请成果；新用户登记咨询后，后台按邀请人和渠道查看访问、登记、试课与报名情况，课程顾问处理同一条线索。</p></header>
 <h2 id="section-1">一、涉及端口 · 菜单 · 功能点</h2>
 <ol>
-<li><strong>学生 App｜账号 → 分享赠课 → 我的邀请</strong>：选择海报与分享渠道，复制含专属短链接的文案或分享带二维码的海报；查看本人邀请人数与脱敏明细。</li>
+<li><strong>学生 App｜账号 → 分享赠课 → 我的邀请</strong>：选择海报与分享渠道，复制含专属短链接的文案或保存带二维码的海报；查看本人邀请人数和脱敏明细。</li>
 <li><strong>新用户 H5｜短链接／海报二维码 → 课程咨询</strong>：填写咨询资料，提交成功后进入 WhatsApp 咨询。</li>
-<li><strong>运营后台｜学员管理 → 分享邀请</strong>：在邀请明细、邀请统计、登记列表、渠道统计四个 Tab 中查询来源、成果与跟进情况。</li>
+<li><strong>运营后台｜学员管理 → 分享邀请</strong>：查询邀请明细、邀请统计、登记列表和渠道统计；查看各渠道人数、转化率及登记资料。</li>
+<li><strong>运营后台｜课程顾问 → 线索管理／线索跟进</strong>：以“分享赠堂”识别分享邀请带来的登记线索，处理并回写线索管理状态。</li>
 </ol>
-<h2 id="section-2">二、业务规则</h2>
-<h3 id="section-3">2.1 分享与来源</h3>
+<h2 id="section-2">二、PRD 走查提醒</h2>
 <ul>
-<li>学生选择海报及渠道后，短链接和海报二维码关联邀请人、海报及文案版本、渠道。切换海报或渠道时，展示内容和链接同步更新。</li>
-<li>链接与二维码进入同一咨询页，分别记录“链接进入”和“扫码进入”；保存海报后的扫码来源仍按所选分享渠道归因。未选择渠道直接复制文案时，记录为渠道未知，不归入其他渠道。</li>
-<li>来源缺失或无效时仍可普通咨询，记录未知来源，不生成虚假的邀请人。访问、扫码和登记本身不代表邀请福利已到账。</li>
+<li>历史数据：本次需求是否影响已有记录、已发布结果或历史统计？</li>
+<li>老 App 兼容：涉及 App 时，旧版本用户的入口、操作或展示是否受到影响？</li>
+<li>关联范围：其他端、报告、导出或统计是否需要同步核对？</li>
+<li>异常与边界：空值、失败、取消或刷新等相关结果是否已说明？</li>
 </ul>
-<h3 id="section-4">2.2 学生邀请与咨询登记</h3>
+<h2 id="section-3">三、业务规则</h2>
+<h3 id="section-4">3.1 分享与来源</h3>
 <ul>
-<li>“我的邀请”只展示当前学生的邀请人数和被邀请人脱敏资料；后台跟进备注不向学生展示。</li>
-<li>咨询页收集联系人称呼、电话区号及号码、孩子年龄、学习需求和信息使用同意项。姓名、电话、年龄、同意项必填；学习需求选填。</li>
-<li>提交前校验，提交中禁止重复提交；失败时保留已填内容并允许重试。成功后显示结果，3 秒后进入 WhatsApp 咨询，也可立即进入；进入咨询页不等于消息已发送。</li>
-<li>成功提交后生成登记记录并保留来源快照。重复提交返回已有结果，不重复产生邀请记录。</li>
+<li>学生在分享页查看剩余赠课数和已获赠课数，切换海报时预览图与分享文案同步更新。复制文案使用当前海报的专属短链接；保存海报保留二维码。可选择 Facebook、Instagram、朋友圈或 WhatsApp 分享。</li>
+<li>短链接与二维码进入同一课程咨询页，来源关联邀请人、海报及文案版本、渠道，并保留链接或扫码进入方式。切换海报或渠道后，新生成的分享内容使用当前选择；已分享内容保留当时来源。</li>
+<li>保存海报后的扫码访问归入“保存”渠道；转发沿用原始渠道。未选择渠道直接复制文案时记录为未知渠道，不归入其他渠道。</li>
+<li>来源缺失或无效时仍可普通咨询，记录未知来源，不生成虚假的邀请人。访问、扫码或登记不直接代表赠课福利已到账。</li>
 </ul>
-<h3 id="section-5">2.3 后台四个 Tab</h3>
+<h3 id="section-5">3.2 邀请与咨询登记</h3>
+<ul>
+<li>“我的邀请”仅展示当前学生的邀请人数和被邀请人脱敏资料；后台线索状态、联系方式和跟进备注不向邀请人展示。</li>
+<li>咨询页收集家长姓名、电话区号及号码、孩子年龄、学习需求和信息使用同意项。姓名、电话、年龄、同意项必填，学习需求选填。</li>
+<li>提交前校验，提交中阻止重复提交；失败保留已填内容并可重试。成功后只生成一条登记及对应邀请关系，展示成功结果，3 秒后进入 WhatsApp 咨询，也可立即进入；进入咨询不等于消息已发送。</li>
+<li>重复提交返回已有结果，不重复产生登记和邀请。登记保留提交时的来源快照。</li>
+</ul>
+<h3 id="section-6">3.3 后台四个 Tab</h3>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Tab</th>
 <th>查询与展示</th>
-<th>操作结果</th>
+<th>结果与边界</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>邀请明细</td>
-<td>按邀请人、被邀请人、渠道、日期查询；展示邀请双方、渠道及时间</td>
-<td>查看详情；无结果显示空态，重置恢复默认列表</td>
+<td>通过日期范围、渠道、邀请人、被邀请人查询；显示邀请人、被邀请人、分享渠道、邀请时间</td>
+<td>无操作列；无结果显示空态，重置恢复默认列表</td>
 </tr>
 <tr>
 <td>邀请统计</td>
-<td>按日期、邀请人、学管、顾问、渠道筛选；汇总参与邀请人数和邀请新用户数，列表展示最近邀请时间</td>
-<td>查看对应邀请明细或导出当前结果；人数按用户去重</td>
+<td>通过日期范围、邀请人、学管、顾问、渠道查询；汇总参与邀请人数和邀请新用户数，列出最近邀请时间</td>
+<td>与邀请明细使用同一邀请关系；点击“邀请新用户数”或“最近邀请时间”表头可在升序、降序间切换；可跳转对应邀请人明细或导出当前排序结果，人数按用户去重</td>
 </tr>
 <tr>
 <td>登记列表</td>
-<td>按登记人或号码、邀请人、跟进状态查询；展示联系资料、孩子年龄、需求和登记时间</td>
-<td>查看详情，更新跟进状态和备注；保存后列表与详情一致</td>
+<td>按登记人或号码、邀请人、线索管理状态查询；展示登记人、联系号码、孩子年龄、学习需求、邀请人、登记时间、线索管理状态</td>
+<td>不显示备注和操作列；标注“同步数据”，状态随课程顾问的处理结果更新；无结果显示空态</td>
 </tr>
 <tr>
 <td>渠道统计</td>
-<td>默认当周；按日期、渠道、邀请人筛选</td>
-<td>顶部汇总与渠道列表同步变化；查看登记明细沿用当前筛选范围</td>
+<td>默认当周，通过日期范围、渠道、邀请人查询；显示总体指标与各渠道列表，右上角“统计规则”只展示固定的指标定义、公式与渠道归因</td>
+<td>查询条件同时作用于汇总、列表和“查看登记明细”；无登记时明细显示空态</td>
 </tr>
 </tbody></table></div>
-<p>登记列表沿用线索管理状态：新线索、跟进中、释放线索、无效、已报名、已试堂、静默；新登记默认为新线索。完整联系电话只向有权限的后台人员展示，跟进状态不自动决定邀请奖励资格。</p>
-<h3 id="section-6">2.4 渠道统计口径</h3>
+<p>邀请明细、邀请统计和渠道统计使用同一日期范围输入：点击输入框打开双月日历，先选开始日期再选结束日期，确认后应用于查询；重置恢复各页面原有默认范围。线索管理、线索跟进的日期筛选使用相同交互。</p>
+<p>登记列表的线索管理状态包括新线索、跟进中、释放线索、无效、已报名、已试堂、静默；新登记默认为新线索。完整联系号码仅向有权限的后台人员展示。线索状态不自动决定邀请奖励资格。</p>
+<h3 id="section-7">3.4 渠道统计口径</h3>
 <ul>
-<li>渠道包含 Facebook、Instagram、朋友圈、WhatsApp、保存。“保存”统计海报被保存后扫码带来的访问与登记，不把保存按钮点击数当成访问数。</li>
-<li>访问次数按落地页成功打开累计；访问人数按访客标识去重；扫码及链接进入人数分别按成功打开落地页的访客去重；登记人数按成功提交并去重的人数计算。</li>
-<li>登记转化率＝登记人数 ÷ 访问人数 × 100%，显示一位小数；访问人数为 0 时显示“—”。跨渠道汇总重新去重，不直接相加分组人数。查询失败明确提示，不把失败显示为 0。</li>
-<li>点击某渠道的“查看登记明细”，沿用当前日期、渠道和邀请人筛选，只列成功提交的登记；展示登记人、电话、孩子年龄、学习需求、邀请人、扫码／链接进入方式、登记时间、线索管理状态和备注。无登记时显示空态。</li>
+<li>渠道包含 Facebook、Instagram、朋友圈、WhatsApp、保存。“保存”统计海报保存后带来的访问与登记，不把点击保存按钮的次数当成访问次数。</li>
+<li>访问次数按落地页成功打开累计；访问人数按访客标识去重；登记人数按成功提交的登记人去重。跨渠道的总体人数重新去重，不能直接相加各渠道人数。</li>
+<li>已试课人数对应登记线索的当前状态“已试堂”；已报名人数对应当前状态“已报名”。两者按人去重，展示顺序为<strong>登记人数 → 已试课人数 → 已报名人数</strong>，不把不同状态的记录累加成当前状态人数。</li>
+<li><strong>登记转化率＝登记人数 ÷ 访问人数 × 100%</strong>；<strong>已报名转化率＝已报名人数 ÷ 登记人数 × 100%</strong>。两项都显示一位小数；各自分母为 0 时显示“—”，不以 0% 代替。“统计规则”弹窗只说明各指标定义、计算公式和零分母结果，不展示当前筛选人数或转化结果。</li>
+<li>顶部指标与渠道列表均按访问次数、访问人数、登记人数、已试课人数、已报名人数、登记转化率、已报名转化率排序。筛选条件变化后，顶部指标与渠道列表的人数和转化率同步更新；查询失败提示错误，不把失败显示为 0。</li>
+<li>点击渠道行“查看登记明细”，沿用当前日期、渠道及邀请人条件，仅显示成功提交的登记。弹窗显示登记人、联系电话、孩子年龄、学习需求、邀请人、登记时间、线索管理状态，不显示进入方式和备注。</li>
 </ul>
-<h3 id="section-7">2.5 后台模块与数据关系</h3>
+<h3 id="section-8">3.5 课程顾问与数据关联</h3>
 <ul>
-<li>后台菜单按“学员管理 → 分享邀请”和“课程顾问 → 线索管理／线索跟进”查看。分享邀请包含赠课海报配置入口及邀请明细、邀请统计、登记列表、渠道统计四个页面；赠课审核与统计在流程图中作为关联页面单列。</li>
-<li>邀请明细逐条读取邀请关系；邀请统计基于同一邀请关系按邀请人汇总。渠道统计读取访问事件与成功登记记录，渠道明细只展示当前筛选下的成功登记。</li>
-<li>登记列表与线索管理／线索跟进使用同一登记记录；状态和备注更新后同步展示。海报配置提供分享内容，分享凭证与实际赠课记录用于赠课审核、累计和当期赠课统计；当月分享状态按最近分享月份判断。</li>
-<li>菜单、页面与字段的对应关系见<a href="%E6%B5%81%E7%A8%8B%E5%9B%BE.html#relation-title">后台菜单与数据关系图</a>。访问、邀请、登记与赠课奖励分别记录，按各自的业务条件统计。</li>
+<li>分享邀请产生的登记线索在“线索管理”和“线索跟进”的客户来源中显示为“分享赠堂”；两个页面的客户来源筛选均可选此项。其他来源维持各自名称。</li>
+<li>登记列表、渠道登记明细、线索管理与线索跟进读取同一登记记录。课程顾问更新线索状态后，登记列表和渠道统计中的当前状态人数随之更新；跟进备注保留在课程顾问页面，不在登记列表和渠道明细展示。</li>
+<li>邀请明细与邀请统计读取同一邀请关系。访问、邀请、登记、线索状态和赠课奖励分别按各自条件记录；赠课海报配置提供分享内容，赠课审核与赠课统计按各自规则处理，不以访问或登记直接触发奖励。</li>
+<li>后台模块关系见<a href="%E6%B5%81%E7%A8%8B%E5%9B%BE.html#relation-title">业务流程与数据关系图</a>。</li>
 </ul>
-<h3 id="section-8">2.6 数据对象与页面文件</h3>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>数据对象</th>
-<th>关键字段与产生时机</th>
-<th>读取或更新的模块</th>
-<th>页面与支撑文件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>海报配置</td>
-<td>海报编号、标题、图片、分享文案、赠堂数；后台保存配置时更新</td>
-<td>学生分享页读取当前可用海报</td>
-<td><a href="admin.html?modal=config">后台配置</a>、<a href="index.html?screen=share">学生分享</a>；<code>assets/poster-content.js</code>、<code>assets/poster-copy-admin.js</code></td>
-</tr>
-<tr>
-<td>邀请关系</td>
-<td>邀请人编号、被邀请人、渠道、邀请时间；有效来源登记后形成</td>
-<td>我的邀请、邀请明细、邀请统计</td>
-<td><a href="index.html?screen=invitations">我的邀请</a>、<a href="admin.html?tab=invitations">邀请明细</a>、<a href="admin.html?tab=invite-stats">邀请统计</a>；<code>assets/invitations.js</code>、<code>assets/invite-stats.js</code></td>
-</tr>
-<tr>
-<td>访问事件</td>
-<td>访客标识、渠道、进入方式、访问时间；落地页成功打开时记录</td>
-<td>渠道统计的访问与进入人数</td>
-<td><a href="index.html?screen=landing">咨询页</a>、<a href="admin.html?tab=channels">渠道统计</a>；<code>assets/invite-landing.js</code>、<code>assets/channel-stats.js</code></td>
-</tr>
-<tr>
-<td>登记记录</td>
-<td>联系人、电话、孩子年龄、学习需求、邀请人、渠道、提交时间；成功提交后写入</td>
-<td>登记列表、渠道登记明细、线索管理</td>
-<td><a href="admin.html?tab=registrations">登记列表</a>、<a href="admin.html?tab=channels">渠道统计</a>、<a href="admin.html?page=leads">线索管理</a>；<code>assets/lead-store.js</code>、<code>assets/lead-admin.js</code></td>
-</tr>
-<tr>
-<td>线索跟进</td>
-<td>线索管理状态、跟进备注；后台保存后回写登记记录</td>
-<td>登记列表、线索管理与线索跟进</td>
-<td><a href="admin.html?page=follow">线索跟进</a>；<code>assets/crm.js</code>、<code>assets/lead-admin.js</code></td>
-</tr>
-<tr>
-<td>赠课记录</td>
-<td>分享凭证、审核结果、实际赠课时间与堂数；奖励处理后记录</td>
-<td>赠课审核、累计与当期赠课统计</td>
-<td><a href="../gift-audit/">赠课审核</a>；赠课资格与邀请关系分别判断</td>
-</tr>
-</tbody></table></div>
-<p>相关文件入口见<a href="%E6%B5%81%E7%A8%8B%E5%9B%BE.html#file-title">流程图中的文件对照</a>。</p>
-<h2 id="section-9">三、示例</h2>
+<h2 id="section-9">四、示例</h2>
 <ol>
-<li>学生选择 Facebook 分享海报，好友从文字短链接进入并登记：邀请记录保留 Facebook 与“链接进入”；学生端只显示本人脱敏邀请记录。</li>
-<li>一个渠道有 100 名访问者、10 名登记者，转化率显示 <strong>10.0%</strong>；没有访问时显示 0 人，转化率显示“—”。</li>
-<li>咨询来源无效时，用户仍可提交；后台记录来源未知，不计入任何学生的邀请人数。</li>
+<li>学生选择 Facebook 海报，好友从文字短链接进入并登记：邀请关系保留 Facebook 和链接进入方式；学生端只显示本人脱敏邀请记录，后台登记列表显示新线索，课程顾问客户来源显示“分享赠堂”。</li>
+<li>当前筛选范围有 100 名访问者、10 名登记者，其中 4 人当前状态为已试堂、2 人当前状态为已报名：登记转化率为 <strong>10.0%</strong>（10 ÷ 100），已报名转化率为 <strong>20.0%</strong>（2 ÷ 10）。顶部指标与渠道列表按相同口径展示。</li>
+<li>若访问人数为 0，登记转化率显示“—”；若登记人数为 0，已报名转化率显示“—”。人数仍显示 0，说明对应分母不足，不能把查询失败视为 0。</li>
+<li>来源无效时，咨询资料仍可提交；后台记为未知来源，不计入任何学生的邀请人数。</li>
 </ol>
-<h2 id="section-10">四、功能需求与验收</h2>
+<h2 id="section-10">五、验收</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>编号</th>
-<th>操作与预期结果</th>
+<th align="left">项目</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>FR01 分享来源</td>
-<td>切换海报和渠道后，短链接、二维码及文案与当前选择一致；从两种入口进入同一咨询页并保留进入方式。</td>
+<td align="left">学生 App｜账号 → 分享赠课＋海报与渠道：切换海报或渠道 → 预览、文案、短链接及二维码对应当前选择；已分享内容保留原来源。（FR01，见 3.1）</td>
 </tr>
 <tr>
-<td>FR02 学生邀请</td>
-<td>当前学生打开“我的邀请”，仅看到本人邀请人数和脱敏列表；其他学生的记录不可见。</td>
+<td align="left">学生 App｜账号 → 分享赠课 → 我的邀请＋邀请成果：当前学生打开页面 → 只看到本人邀请人数与脱敏名单，其他学生资料不可见。（FR02，见 3.2）</td>
 </tr>
 <tr>
-<td>FR03 咨询登记</td>
-<td>必填项缺失时阻止提交；失败保留输入；成功后只生成一条登记并可选择立即或倒计时进入咨询页。</td>
+<td align="left">新用户 H5｜课程咨询＋登记：必填项缺失、提交失败或重复提交 → 分别阻止提交、保留输入可重试、复用已有结果；成功后只产生一条登记并可进入咨询。（FR03，见 3.2）</td>
 </tr>
 <tr>
-<td>FR04 邀请后台</td>
-<td>四个 Tab 均能打开；查询、重置、详情和空态与对应数据范围一致。</td>
+<td align="left">运营后台｜学员管理 → 分享邀请＋邀请明细：选择日期范围及渠道、邀请双方查询或重置 → 列表及人数随条件变化；表格仅四列，无操作列，空结果显示空态。（FR04，见 3.3）</td>
 </tr>
 <tr>
-<td>FR05 登记跟进</td>
-<td>保存状态和备注后，列表及详情一致；刷新后仍保留，未授权人员不能查看完整号码。</td>
+<td align="left">运营后台｜学员管理 → 分享邀请＋邀请统计：选择日期范围并筛选、点击人数或时间表头切换升降序、跳转明细或导出 → 列表按选中字段与方向排序，导出沿用当前顺序；汇总与明细使用同一邀请关系和筛选范围。（FR04，见 3.3）</td>
 </tr>
 <tr>
-<td>FR06 渠道统计</td>
-<td>日期和各维度筛选同步作用于汇总、列表与登记明细；去重人数、转化率和零分母按 2.4 计算。</td>
+<td align="left">运营后台｜学员管理 → 分享邀请＋登记列表：按登记人、邀请人或状态查询 → 只显示七列且无备注、操作列；显示“同步数据”，课程顾问更新状态后该列同步变化。（FR05，见 3.3、3.5）</td>
+</tr>
+<tr>
+<td align="left">运营后台｜课程顾问 → 线索管理／线索跟进＋客户来源：选择“分享赠堂”查询 → 返回分享邀请产生的登记线索；更新状态后登记列表及渠道统计读取同一状态。（FR05，见 3.5）</td>
+</tr>
+<tr>
+<td align="left">运营后台｜学员管理 → 分享邀请＋渠道统计：选择日期范围、渠道、邀请人后查询 → 七项总体指标与各渠道列表按相同条件更新；右上角“统计规则”只展示固定口径，已试课在已报名之前。（FR06，见 3.4）</td>
+</tr>
+<tr>
+<td align="left">运营后台｜学员管理 → 分享邀请＋渠道统计：访问人数或登记人数为 0 → 对应转化率显示“—”；点击某渠道登记明细 → 仅显示当前范围内的七项登记资料。（FR06，见 3.4）</td>
 </tr>
 </tbody></table></div>
 </main></div><script src="assets/review-nav.js"></script></body></html>

@@ -102,16 +102,16 @@ let bankTopics = [];
 window.addEventListener('prototype-point-change', () => {
   document.querySelectorAll('.bank-detail').forEach(detail => { detail.hidden = true; });
 });
-fetch('./topics.json').then(response => {
-  if (!response.ok) throw new Error('題目資料未能載入');
-  return response.json();
-}).then(rows => {
+try {
+  const rows = window.chineseOptimizationTopics;
+  if (!Array.isArray(rows)) throw new Error('題目資料未能載入');
   bankTopics = rows.map(topic => ({ ...topic, writingGenre: topic.writingGenre === '記敍抒情' ? '記敘抒情' : topic.writingGenre }));
   document.querySelectorAll('.bank-root').forEach(root => new BankView(root, bankTopics, { library: root.dataset.bankMode === 'library' ? '公共庫' : 'all' }));
   initTopicEntry();
-}).catch(() => {
+} catch (error) {
+  console.error('作文題庫資料載入失敗', error);
   document.querySelectorAll('.bank-root, .picker-bank').forEach(root => { root.innerHTML = '<p class="bank-error">題目資料未能載入，請重新整理頁面。</p>'; });
-});
+}
 
 function initTopicEntry() {
   const input = document.querySelector('#topic-input');

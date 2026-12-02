@@ -16,11 +16,6 @@
   records.sort((a,b)=>b.time.localeCompare(a.time)||b.id.localeCompare(a.id));
   window.invitationRecords = records;
   const own = records.filter(r=>r.ownerId==='HKC108625');
-  function detail(r, app) {
-    const labels=app?['邀請關係','邀請人','被邀請人','聯絡電話','邀請資訊','分享渠道','分享時間','邀請時間','記錄編號']:['邀请关系','邀请人','被邀请人','联系电话','邀请信息','分享渠道','分享时间','邀请时间','记录编号'];
-    const pair=(label,value)=>`<dt>${label}</dt><dd>${value}</dd>`;
-    return `<section class="invite-detail-card"><h3>${labels[0]}</h3><dl>${pair(labels[1],(app?'我（林雅晴）':r.owner)+' · '+r.ownerId)}${pair(labels[2],r.name+' · '+r.userId)}${pair(labels[3],r.phone)}</dl></section><section class="invite-detail-card"><h3>${labels[4]}</h3><dl>${pair(labels[5],r.channel)}${pair(labels[6],r.shared)}${pair(labels[7],r.time)}${pair(labels[8],r.id)}</dl></section>`;
-  }
   const appList=document.getElementById('appInviteList');
   if(appList){
     appList.innerHTML=own.map(r=>`<article class="invite-record"><strong>${r.name}</strong><div class="invite-record-time"><span>邀請時間</span><time datetime="${r.time.replace(' ','T')}">${r.time}</time></div></article>`).join('');
@@ -35,17 +30,14 @@
       if(start&&end&&start>end)return;
       const rows=records.filter(r=>(r.owner+r.ownerId).includes(data.get('inviter').trim())&&(r.name+r.userId).includes(data.get('invitee').trim())&&(!data.get('channel')||r.channel===data.get('channel'))&&(!start||r.time.slice(0,10)>=start)&&(!end||r.time.slice(0,10)<=end));
       document.getElementById('adminInviteSummary').innerHTML=`<span>当前结果 · 邀请人数<strong>${new Set(rows.map(r=>r.ownerId)).size}</strong></span><span>被邀请人数<strong>${new Set(rows.map(r=>r.userId)).size}</strong></span>`;
-      document.getElementById('adminInviteList').innerHTML=rows.length?rows.map(r=>`<tr><td>${r.owner}<small>${r.ownerId}</small></td><td>${r.name}<small>${r.userId}</small></td><td>${r.channel}</td><td>${r.time}</td><td><button class="invite-view" data-invite-id="${r.id}">查看详情</button></td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;padding:48px">暂无符合条件的邀请记录，请调整筛选条件</td></tr>';
+      document.getElementById('adminInviteList').innerHTML=rows.length?rows.map(r=>`<tr><td><span class="invite-person">${r.owner}<small>${r.ownerId}</small></span></td><td><span class="invite-person">${r.name}<small>${r.userId}</small></span></td><td>${r.channel}</td><td>${r.time}</td></tr>`).join(''):'<tr><td colspan="4" style="text-align:center;padding:48px">暂无符合条件的邀请记录，请调整筛选条件</td></tr>';
       document.getElementById('inviteCount').textContent=`共 ${rows.length} 条邀请记录`;
     }
     form.addEventListener('submit',e=>{e.preventDefault();render()});
     form.addEventListener('reset',()=>setTimeout(render,0));
-    const dialog=document.getElementById('inviteDialog');
-    document.getElementById('adminInviteList').addEventListener('click',e=>{const button=e.target.closest('[data-invite-id]');if(!button)return;document.getElementById('adminInviteDetail').innerHTML=detail(records.find(r=>r.id===button.dataset.inviteId),false);dialog.showModal()});
-    document.getElementById('closeInviteDialog').addEventListener('click',()=>dialog.close());
     const header=document.querySelector('#shareGiftPage .page-header > div');
     const oldHeader=header.innerHTML;
-    function heading(){if(document.querySelector('[data-tab="invitations"]').classList.contains('active'))header.innerHTML='<p class="breadcrumb">学员管理 / 分享邀请 / 邀请明细</p><h1>邀请明细</h1><p>查看用户分享带来的邀请成果。</p>';else header.innerHTML=oldHeader;}
+    function heading(){if(document.querySelector('[data-tab="invitations"]').classList.contains('active'))header.innerHTML='<p class="breadcrumb">学员管理 / 分享邀请 / 邀请明细</p><h1>邀请明细</h1>';else header.innerHTML=oldHeader;}
     document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',heading));heading();render();
   }
 })();

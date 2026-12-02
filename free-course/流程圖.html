@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>中文路免費課程流程圖</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="prd.css" />
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+<nav class="prototype-nav" aria-label="原型預覽導航">
+  <div class="prototype-nav-scroll">
+    <div class="project-name"><span>需求名稱</span><strong>中文路-免費領課</strong></div>
+    <a class="prototype-tab" href="admin.html">後台</a>
+    <a class="prototype-tab" href="./?view=form">領課網頁端</a>
+    <a class="prototype-tab" href="./?view=courses">中文路免費課網頁端</a>
+    <a class="prototype-tab" href="PRD.html" aria-current="page">PRD</a>
+  </div>
+  <a class="back-overview" href="../">← 返回原型汇总</a>
+</nav>
+<h1 id="中文路免費課程流程圖">中文路免費課程流程圖</h1>
+<p><img src="流程圖.svg" alt="免費課程流程圖" /></p>
+<pre class="mermaid"><code>flowchart TD
+  A[打開領課網頁或內嵌 H5] --&gt; B[選擇介面語言]
+  B --&gt; C[填寫領課表單]
+  C --&gt; D{必填欄位及同意有效？}
+  D -- 否 --&gt; E[顯示欄位校驗並停留表單]
+  E --&gt; C
+  D -- 是 --&gt; F[進入領取結果頁]
+  F --&gt; G{選擇後續操作}
+  G -- 立即查看 --&gt; H[打開免費課程列表]
+  G -- 複製連結 --&gt; I{複製成功？}
+  I -- 是 --&gt; J[提示已複製；連結可直接打開列表]
+  I -- 否 --&gt; K[提示失敗；可重試]
+  J --&gt; G
+  K --&gt; G
+  G -- WhatsApp 諮詢 --&gt; L[打開指定 WhatsApp 地址]
+  H --&gt; M[選擇故事卡片]
+  M --&gt; N[打開播放頁]
+  N --&gt; O[點擊播放；記錄視頻觀看]
+  O --&gt; P[播放完成；可再次播放或返回列表]
+  P --&gt; N
+  H -. 官網入口 .-&gt; Q[打開中文路官網]
+  H -. App 下載入口 .-&gt; Z[打開中文路 App 下載介紹頁]
+  N -. 官網入口 .-&gt; Q
+  N -. 諮詢入口 .-&gt; L
+  N -. App 下載入口 .-&gt; Z
+
+  R[運營後台：免費課數據] --&gt; S[選擇日期及視頻]
+  S --&gt; T[點擊查詢]
+  T --&gt; U[數據總覽：主頁與視頻 PV UV、各視頻明細]
+  T --&gt; W[每日趨勢：按日主頁與視頻明細]
+  S --&gt; X[點擊重置]
+  X --&gt; Y[恢復最近七日及全部視頻]
+  Y --&gt; T</code></pre>
+<p>複製後由用戶自行打開連結，不自動跳轉。流程對應 <a href="PRD.html">PRD
+領課與觀看及數據規則</a>。語言切換可在各前台頁面進行，並保持於後續頁面與複製連結。</p>
+</body>
+</html>

@@ -1241,125 +1241,23 @@
       font-weight: 900;
     }
 
-    .dev-tools {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 100;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-
-    .dev-toggle {
-      width: 52px;
-      height: 38px;
-      border: 0;
-      border-radius: 8px;
-      color: #fff;
-      background: #151b28;
-      box-shadow: 0 10px 24px rgba(20, 26, 38, .22);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0;
-    }
-
-    .dev-panel {
-      position: absolute;
-      right: 0;
-      bottom: 48px;
-      width: 296px;
-      max-height: min(72vh, 560px);
-      overflow: auto;
-      padding: 12px;
-      border: 1px solid #d8e1ec;
-      border-radius: 8px;
-      color: #172033;
-      background: rgba(255, 255, 255, .98);
-      box-shadow: 0 18px 54px rgba(16, 31, 54, .2);
-    }
-
-    .dev-panel[hidden] {
-      display: none;
-    }
-
-    .dev-panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid #e3eaf2;
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .dev-panel-head span {
-      color: #697589;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .dev-section {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #e3eaf2;
-    }
-
-    .dev-panel-head + .dev-section {
-      padding-top: 0;
-      border-top: 0;
-    }
-
-    .dev-section-title {
-      margin-bottom: 8px;
-      color: #172033;
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .dev-group {
-      display: grid;
-      gap: 7px;
-      margin-top: 11px;
-    }
-
-    .dev-group-title {
-      color: #697589;
-      font-size: 11px;
-      font-weight: 900;
-    }
-
-    .dev-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    .dev-link {
-      min-height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 9px;
-      border: 1px solid #d9e3ee;
-      border-radius: 6px;
-      color: #1e3d63;
-      background: #f7fbff;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .dev-link:hover {
-      border-color: #1688ff;
-      color: #0b63c7;
-      background: #eef7ff;
-    }
   </style>
   <link rel="stylesheet" href="assets/invitations.css?v=20261130-demo">
 <link rel="stylesheet" href="assets/review-nav.css?v=20261029-red"><link rel="stylesheet" href="assets/poster-carousel.css?v=6"><link rel="stylesheet" href="assets/poster-copy.css"><link rel="stylesheet" href="assets/invite-landing.css?v=20261029-centered"><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
 </head>
 <body>
   <aside class="app-preview-nav" aria-label="學生端頁面目錄"><strong>分享邀請</strong><button type="button" data-goto="share">01　分享頁面</button><button type="button" data-goto="invitations">02　我的邀請</button><button type="button" data-goto="landing">03　掃碼進入</button></aside>
+  <aside class="student-requirements" aria-label="學生端需求點">
+    <h2>本次需求點 <span>需求</span></h2>
+    <ol>
+      <li><strong>贈課資訊</strong><p>展示剩餘贈課數與已獲贈課數。</p></li>
+      <li><strong>海報選擇</strong><p>滑動或點選圓點切換海報，分享文案跟隨所選海報更新。</p></li>
+      <li><strong>分享文案</strong><p>複製含專屬短鏈接的文案；海報保留二維碼。</p></li>
+      <li><strong>分享渠道</strong><p>支援 Facebook、Instagram、朋友圈、WhatsApp 與保存海報。</p></li>
+      <li><strong>我的邀請</strong><p>只展示本人邀請人數及被邀請人的脫敏資料。</p></li>
+      <li><strong>掃碼諮詢</strong><p>短鏈接與二維碼進入同一諮詢頁；登記成功後前往 WhatsApp 諮詢。</p></li>
+    </ol>
+  </aside>
   <main class="phone" aria-label="学生 App 海报分享赠课原型">
     <section class="screen account-page active" data-screen="account">
       <div class="statusbar">
@@ -1536,60 +1434,6 @@
     <section class="screen lead-chat" data-screen="lead-whatsapp"><header><button type="button" data-goto="landing" aria-label="返回資料頁">‹</button><div><strong>中文路課程顧問</strong><small>WhatsApp</small></div></header><div class="lead-chat-body"><p class="chat-security">此對話用於課程諮詢</p><div class="advisor-bubble">您好，歡迎了解中文路！請發送下方諮詢內容，我們會為您介紹適合的課程。</div><div id="leadChatMessages"></div></div><form id="leadChatForm"><textarea id="leadChatDraft" aria-label="諮詢訊息"></textarea><button type="submit">發送</button></form></section>
   </main>
 
-  <aside class="dev-tools" aria-label="开发导航">
-    <div class="dev-panel" id="studentDevPanel" hidden>
-      <div class="dev-panel-head">
-        <strong>前后端 Dev 导航</strong>
-        <span>开发查看</span>
-      </div>
-      <section class="dev-section">
-        <div class="dev-section-title">前端：学生端</div>
-        <div class="dev-group">
-          <div class="dev-group-title">页面</div>
-          <div class="dev-links">
-            <a class="dev-link" href="index.html?screen=account&dev=1">账户页</a>
-            <a class="dev-link" href="index.html?screen=share&dev=1">分享页</a>
-            <a class="dev-link" href="index.html?screen=facebook&poster=1&dev=1">Facebook</a>
-            <a class="dev-link" href="index.html?screen=instagram&poster=1&dev=1">Instagram</a>
-            <a class="dev-link" href="index.html?screen=wechat&poster=1&dev=1">朋友圈</a>
-            <a class="dev-link" href="index.html?screen=whatsapp&poster=1&dev=1">WhatsApp</a>
-          </div>
-        </div>
-        <div class="dev-group">
-          <div class="dev-group-title">状态</div>
-          <div class="dev-links">
-            <a class="dev-link" href="index.html?screen=share&poster=1&dev=1">海报 1</a>
-            <a class="dev-link" href="index.html?screen=share&poster=2&dev=1">海报 2</a>
-            <a class="dev-link" href="index.html?screen=share&poster=3&dev=1">海报 3</a>
-            <a class="dev-link" href="index.html?screen=share&poster=4&dev=1">海报 4</a>
-            <a class="dev-link" href="index.html?screen=share&poster=5&dev=1">海报 5</a>
-            <a class="dev-link" href="index.html?screen=share&poster=6&dev=1">海报 6</a>
-            <a class="dev-link" href="index.html?screen=share&poster=7&dev=1">海报 7</a>
-            <a class="dev-link" href="index.html?screen=share&poster=8&dev=1">海报 8</a>
-            <a class="dev-link" href="index.html?screen=share&poster=9&dev=1">海报 9</a>
-            <a class="dev-link" href="index.html?screen=share&poster=10&dev=1">海报 10</a>
-            <a class="dev-link" href="index.html?screen=share&shareCount=0&dev=1">首条分享</a>
-            <a class="dev-link" href="index.html?screen=share&shareCount=1&dev=1">第二条分享</a>
-            <a class="dev-link" href="index.html?screen=share&toast=saved&dev=1">保存 Toast</a>
-          </div>
-        </div>
-      </section>
-      <section class="dev-section">
-        <div class="dev-section-title">后端：管理后台</div>
-        <div class="dev-group">
-          <div class="dev-group-title">页面 / 弹窗</div>
-          <div class="dev-links">
-            <a class="dev-link" href="admin.html?tab=audit&dev=1">赠课审核</a>
-            <a class="dev-link" href="admin.html?tab=audit&modal=config&dev=1">海报配置</a>
-            <a class="dev-link" href="admin.html?tab=audit&modal=add&dev=1">新增海报</a>
-            <a class="dev-link" href="admin.html?tab=audit&modal=edit&poster=3&dev=1">编辑海报</a>
-            <a class="dev-link" href="admin.html?tab=audit&modal=delete&poster=2&dev=1">删除确认</a>
-          </div>
-        </div>
-      </section>
-    </div>
-    <button class="dev-toggle" id="studentDevToggle" type="button" aria-expanded="false" aria-controls="studentDevPanel">DEV</button>
-  </aside>
 
   <script src="assets/poster-content.js"></script>
   <script>
@@ -1604,8 +1448,6 @@
     const appTabbar = document.querySelector(".app-tabbar");
     const toast = document.getElementById("toast");
     const platformScreens = new Set(["facebook", "instagram", "wechat", "whatsapp"]);
-    const studentDevToggle = document.getElementById("studentDevToggle");
-    const studentDevPanel = document.getElementById("studentDevPanel");
     let monthlyShareCount = 0;
 
     function showScreen(name) {
@@ -1671,11 +1513,6 @@
       showToast();
     });
 
-    studentDevToggle.addEventListener("click", () => {
-      const willOpen = studentDevPanel.hidden;
-      studentDevPanel.hidden = !willOpen;
-      studentDevToggle.setAttribute("aria-expanded", String(willOpen));
-    });
 
     function applyDevStateFromUrl() {
       const params = new URLSearchParams(window.location.search);

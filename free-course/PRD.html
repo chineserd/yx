@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>中文路免費領課 PRD</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="prd.css" />
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+<nav class="prototype-nav" aria-label="原型預覽導航">
+  <div class="prototype-nav-scroll">
+    <div class="project-name"><span>需求名稱</span><strong>中文路-免費領課</strong></div>
+    <a class="prototype-tab" href="admin.html">後台</a>
+    <a class="prototype-tab" href="./?view=form">領課網頁端</a>
+    <a class="prototype-tab" href="./?view=courses">中文路免費課網頁端</a>
+    <a class="prototype-tab" href="PRD.html" aria-current="page">PRD</a>
+  </div>
+  <a class="back-overview" href="../">← 返回原型汇总</a>
+</nav>
+<h1 id="中文路免費領課">中文路免費領課</h1>
+<p>PRD · V0.3 · 更新日期 2026-12-02</p>
+<p>家長免費領課後，可立即觀看、複製連結或諮詢；後台查看主頁與視頻的
+PV／UV。</p>
+<h2 id="1涉及端口--菜單--功能點">1、涉及端口 · 菜單 · 功能點</h2>
+<ol type="1">
+<li><strong>Web／H5｜領課網頁端</strong><br />
+領課表單、結果頁及三個後續操作。</li>
+<li><strong>Web／H5｜中文路免費課網頁端</strong><br />
+十個故事的列表與播放頁、六語切換、官網／App 下載／諮詢入口。</li>
+<li><strong>運營後台｜數據圖表 → 免費課數據</strong><br />
+數據總覽與每日趨勢兩個 Tab、日期與視頻篩選、PV／UV 明細。</li>
+</ol>
+<h2 id="2prd-走查提醒">2、PRD 走查提醒</h2>
+<ul>
+<li>歷史數據：本次需求是否影響已有記錄、已發布結果或歷史統計？</li>
+<li>老 App 兼容：涉及 App
+時，舊版本用戶的入口、操作或展示是否受到影響？</li>
+<li>關聯範圍：其他端、報告、導出或統計是否需要同步核對？</li>
+<li>異常與邊界：空值、失敗、取消或刷新等相關結果是否已說明？</li>
+</ul>
+<h2 id="3領課與觀看">3、領課與觀看</h2>
+<h3 id="31-領課">3.1 領課</h3>
+<p>姓名、電話、孩子年齡及資料使用同意必填；學習需求選填。校驗通過後進入結果頁，不自動跳轉諮詢。結果頁提供：</p>
+<ol type="1">
+<li><strong>立即查看課程</strong>：打開課程列表。</li>
+<li><strong>複製免費課程連結</strong>：複製可直接打開列表的網址；成功或失敗均顯示提示，失敗可重試。</li>
+<li><strong>透過 WhatsApp 諮詢</strong>：打開<a
+href="https://api.whatsapp.com/send/?phone=85256423003&amp;text&amp;type=phone_number&amp;app_absent=0">指定諮詢地址</a>。</li>
+</ol>
+<h3 id="32-課程網頁">3.2 課程網頁</h3>
+<p>列表展示十個成語故事的封面、名稱與時長。點擊卡片進入播放頁，可返回列表或再次播放。列表連結可直接打開，不依賴領課頁狀態。</p>
+<p>列表與播放頁提供<a
+href="https://www.chineserd.com.hk/">中文路官網</a>、<a
+href="https://www.chineserd.com.hk/Learning/kidlearning/">App
+下載介紹頁</a>及 WhatsApp 諮詢入口。頁腳顯示「© Chinese Road (Hong Kong)
+Co., Limited All rights reserved 粤ICP备19003638号-1」。</p>
+<h3 id="33-語言與適配">3.3 語言與適配</h3>
+<p>支援繁體中文、簡體中文、English、ไทย、Tiếng Việt、Bahasa
+Indonesia。語言選擇保留於後續頁面及複製連結；切換語言不新增主頁
+PV。視頻封面內文字屬素材，不隨界面切換。</p>
+<p>桌面與手機均可使用；下滑時品牌及語言欄置頂。評審網頁的原型導航置於其上方；內嵌
+H5 隱藏原型導航，品牌欄貼齊頂部。</p>
+<h2 id="4免費課數據">4、免費課數據</h2>
+<ul>
+<li><strong>口徑</strong>：進入課程列表記主頁 PV；點擊播放記視頻 PV。UV
+為所選日期內的去重訪客數；單視頻 UV 在各視頻內分別去重。</li>
+<li><strong>篩選</strong>：默認最近七個自然日（含今天），日期邊界均計入。兩個
+Tab 內各有日期與視頻篩選；查詢應用、重置恢復默認，切換 Tab
+保留條件。視頻篩選不影響主頁訪問數據。</li>
+<li><strong>展示</strong>：「數據總覽」顯示四項 PV／UV
+及全部視頻明細；「每日趨勢」顯示按日明細。表格標題不重複篩選日期。無事件時顯示
+0 與表格空態。</li>
+</ul>
+<h2 id="5示例">5、示例</h2>
+<p>同一訪客進入列表兩次並播放同一視頻兩次：主頁 PV 2／UV 1，該視頻 PV
+2／UV 1。按該視頻篩選後，主頁數值不變。</p>
+<h2 id="6驗收">6、驗收</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web／H5｜領課表單：缺少必填項時停留並提示；有效提交後進入結果頁。</td>
+</tr>
+<tr>
+<td>Web／H5｜領取結果＋立即查看：點擊後進入課程列表。</td>
+</tr>
+<tr>
+<td>Web／H5｜領取結果＋複製連結：成功顯示已複製；失敗提示重試。</td>
+</tr>
+<tr>
+<td>Web／H5｜領取結果＋WhatsApp：點擊後打開指定諮詢地址。</td>
+</tr>
+<tr>
+<td>Web／H5｜課程列表／播放：十個故事可逐一進入播放頁，並返回列表。</td>
+</tr>
+<tr>
+<td>Web／H5｜課程外部入口：官網、App
+下載介紹頁、諮詢入口分別打開指定地址；頁腳文字正確。</td>
+</tr>
+<tr>
+<td>Web／H5｜語言切換：六語可切換，複製連結保留所選語言。</td>
+</tr>
+<tr>
+<td>Web／H5｜手機適配：窄屏無整頁橫向溢出；下滑時品牌與語言欄可見。</td>
+</tr>
+<tr>
+<td>後台｜免費課數據＋日期篩選：查詢按所選日期更新，重置恢復最近七日。</td>
+</tr>
+<tr>
+<td>後台｜免費課數據＋視頻篩選：視頻數值更新，主頁訪問數值不變。</td>
+</tr>
+<tr>
+<td>後台｜免費課數據兩
+Tab：總覽顯示四項指標及視頻明細；每日趨勢顯示按日明細，切換後篩選條件保留。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="流程圖.html">查看免費課程流程圖</a>。</p>
+</body>
+</html>

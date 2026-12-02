@@ -31,3 +31,17 @@
 .stats-help-heading{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}.stats-help-heading .stats-scope{margin:0}.stats-help-link{border:0;background:transparent;color:#1967d2;font:inherit;font-size:13px;cursor:pointer;padding:8px 0;white-space:nowrap}.stats-help-toolbar{display:flex;justify-content:flex-end;margin:0 0 8px}.stats-help-dialog{width:620px;max-width:calc(100vw - 40px);max-height:85vh;padding:0;border:0;border-radius:12px;color:#263d57;box-shadow:0 16px 60px #102a4440}.stats-help-dialog::backdrop{background:#12223888}.stats-help-dialog header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid #e2e7ee}.stats-help-dialog h2{margin:0;font-size:20px}.stats-help-dialog header button{border:0;background:transparent;font-size:26px;cursor:pointer;color:#66758a;width:36px;height:36px}.stats-help-body{padding:20px 24px;font-size:14px;line-height:1.75}.stats-help-intro{margin:0 0 16px;color:#66758a}.stats-help-body dl{margin:0}.stats-help-body dt{font-weight:700;margin-top:16px}.stats-help-body dd{margin:4px 0 0;color:#526176}.stats-help-note{background:#f3f7fc;padding:12px;border-radius:6px;margin:20px 0 0}.stats-help-link:focus-visible{outline:2px solid #1967d2;outline-offset:3px}
 
 .period-field-heading{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.period-field-help{border:0;background:transparent;color:#1967d2;cursor:pointer;font-size:16px;line-height:20px;padding:0 4px;min-width:24px;min-height:24px}.period-field-help:focus-visible{outline:2px solid #1967d2;outline-offset:2px}
+
+/* Unified table and metric styling for the four 分享邀请 tabs. */
+#shareGiftPage [data-panel="invitations"] .invite-table-wrap th,
+#shareGiftPage [data-panel="invite-stats"] .stats-table-wrap th,
+#shareGiftPage [data-panel="registrations"] .stats-table-wrap th,
+#shareGiftPage [data-panel="channels"] .stats-table-wrap th{height:38px;padding:10px 12px;border-bottom:1px solid #dce5ef;background:#f2f6fb;color:#526574;font-size:12px;font-weight:700;white-space:nowrap}
+#shareGiftPage [data-panel="invitations"] .invite-table-wrap td,
+#shareGiftPage [data-panel="invite-stats"] .stats-table-wrap td,
+#shareGiftPage [data-panel="registrations"] .stats-table-wrap td,
+#shareGiftPage [data-panel="channels"] .stats-table-wrap td{padding:11px 12px;font-size:12px}
+#shareGiftPage [data-panel="invite-stats"] .stats-cards article,
+#shareGiftPage [data-panel="channels"] .stats-cards article{border-color:#d8e6f7;background:#f7faff}
+#shareGiftPage [data-panel="invite-stats"] .stats-cards article strong,
+#shareGiftPage [data-panel="channels"] .stats-cards article strong{color:#1967d2}

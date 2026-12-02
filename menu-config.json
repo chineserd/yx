@@ -124,7 +124,7 @@
           "folderName": "中文科-优化汇总",
           "localSource": "02 可开发-进入排期/中文科-优化汇总",
           "previewUrl": "./chinese-optimizations/",
-          "updatedAt": "2026-11-30",
+          "updatedAt": "2026-12-02",
           "createdAt": "2026-11-26",
           "businessCategory": "未分类"
         }
@@ -149,7 +149,7 @@
           "localSource": "03 评审中/分享邀请与渠道统计",
           "previewUrl": "./invite-channels/",
           "businessCategory": "中文路",
-          "updatedAt": "2026-11-30",
+          "updatedAt": "2026-12-02",
           "createdAt": "2026-10-29"
         },
         {
@@ -182,6 +182,17 @@
           "localSource": "03 评审中/班级作文报告（班级报告+ 课堂点评）",
           "createdAt": "2026-10-08",
           "businessCategory": "未分类"
+        },
+        {
+          "id": "LOCAL-b5e20ebc7e7d",
+          "status": "in-progress",
+          "title": "中文路-免费领课",
+          "folderName": "中文路-免费领课",
+          "localSource": "03 评审中/中文路-免费领课",
+          "previewUrl": "./free-course/",
+          "businessCategory": "未分类",
+          "updatedAt": "2026-12-02",
+          "createdAt": "2026-12-02"
         }
       ],
       "displayTitle": "📝 03 评审中"
@@ -398,7 +409,7 @@
           "localSource": "05待评审/中文路/分享赠课-人工审核与添加赠课",
           "previewUrl": "./gift-audit/",
           "businessCategory": "中文路",
-          "updatedAt": "2026-11-24",
+          "updatedAt": "2026-12-02",
           "createdAt": "2026-11-23"
         },
         {

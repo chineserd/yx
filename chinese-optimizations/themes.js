@@ -13,7 +13,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.themeOption === key));
     });
   }
-  setTheme('academy');
+  setTheme('harbour');
 
   function closeOptions(restoreFocus = false) {
     options.hidden = true;

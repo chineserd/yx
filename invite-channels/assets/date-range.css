@@ -1,0 +1,46 @@
+.date-range-field{display:flex;align-items:center;gap:8px;min-width:0;color:#526176;font-size:12px;white-space:nowrap}
+.date-range-control.date-range-ready{display:inline-flex;align-items:center;min-width:0;flex:1;position:relative}
+.date-range-ready>input[type="date"]{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)}
+.date-range-ready>span{display:none!important}
+.date-range-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;height:32px;padding:0 10px;border:1px solid #8593a6;border-radius:4px;background:#fff;color:#34455a;text-align:left;font:12px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;cursor:pointer}
+.date-range-trigger .date-range-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.date-range-trigger .date-range-icon{flex:none;color:#63758a;font-size:15px}
+.date-range-trigger:hover{border-color:#2981de}.date-range-trigger:focus-visible{outline:2px solid #1967d2;outline-offset:2px}
+#inviteFilters .date-range-field,#channelFilters .date-range-field,#invStatsFilters .date-range-field{grid-column:span 2}
+#inviteFilters .date-range-field .date-range-control,#channelFilters .date-range-field .date-range-control,#invStatsFilters .date-range-field .date-range-control{max-width:360px}
+#crmFilters .date-range-ready{flex:1;min-width:0;gap:0}
+#crmFilters .date-range-trigger{height:32px;border-color:#d9d9d9}
+.filter-date-range.date-range-ready,#statsCustomDates.date-range-ready{display:inline-flex;min-width:0;flex:1}
+.date-range-popover{position:fixed;z-index:10060;width:min(590px,calc(100vw - 16px));padding:10px 12px 12px;border:1px solid #d7e0ea;border-radius:6px;background:#fff;box-shadow:0 12px 36px #142b4350;color:#263445;font:12px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.date-range-pick-summary{padding:3px 4px 10px;color:#526574;border-bottom:1px solid #e7edf4}
+.date-range-calendars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.date-range-month-head{display:flex;align-items:center;justify-content:space-between;min-height:28px;font-weight:700}.date-range-month-head button{border:0;background:transparent;color:#75869a;min-width:26px;min-height:26px;cursor:pointer}.date-range-month-head button:hover{color:#1967d2;background:#eef5ff}
+.date-range-weekdays,.date-range-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.date-range-weekdays{padding:5px 0;border-bottom:1px solid #e7edf4;color:#6a7c91}.date-range-days{gap:1px;padding-top:5px}.date-range-days button{height:28px;border:0;border-radius:3px;background:transparent;color:#334253;font:inherit;cursor:pointer}.date-range-days button.outside{color:#b5bdc8}.date-range-days button.in-range{background:#eaf3ff}.date-range-days button.edge{background:#247de6;color:#fff;font-weight:700}.date-range-days button:hover:not(.edge){background:#d8eafd;color:#174f8c}
+.date-range-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e7edf4}.date-range-footer span{color:#66758a}.date-range-footer .actions{display:flex;gap:6px}.date-range-footer button{min-height:28px;padding:3px 11px;border:1px solid #bdcde0;border-radius:4px;background:#fff;color:#31536f;cursor:pointer}.date-range-footer button.confirm{background:#247de6;border-color:#247de6;color:#fff}.date-range-footer button:disabled{opacity:.45;cursor:default}
+@media(max-width:650px){.date-range-calendars{grid-template-columns:1fr;gap:6px}.date-range-popover{max-height:calc(100vh - 24px);overflow:auto}#inviteFilters .date-range-field,#channelFilters .date-range-field,#invStatsFilters .date-range-field{grid-column:1/-1}}
+
+/* A shared filter rhythm for the four 分享邀请 tabs. */
+#shareGiftPage .share-filter-form{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:10px 14px;margin:0;padding:16px 0}
+#shareGiftPage .share-filter-form>label,#shareGiftPage .share-filter-form>.date-range-field{display:flex;align-items:center;gap:8px;min-width:0;min-height:32px;color:#526176;font-size:12px;white-space:nowrap}
+#shareGiftPage .share-filter-form>label>input,#shareGiftPage .share-filter-form>label>select{flex:1;min-width:0;width:100%;height:32px;min-height:32px;padding:0 9px;border:1px solid #8593a6;border-radius:4px;background:#fff;font:12px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#shareGiftPage .share-filter-form>.date-range-field .date-range-control{flex:1;min-width:0;max-width:380px}
+#shareGiftPage .share-filter-form>.stats-actions,#shareGiftPage .share-filter-form>.invite-filter-actions{grid-column:auto;display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:32px;margin:0;padding:0}
+#shareGiftPage .share-filter-form>.stats-actions button,#shareGiftPage .share-filter-form>.invite-filter-actions button{min-height:30px;padding:4px 14px;font-size:12px;white-space:nowrap}
+#inviteFilters.share-filter-form>label,#inviteFilters.share-filter-form>.invite-filter-actions{grid-column:span 4}
+#inviteFilters.share-filter-form>.date-range-field{grid-column:span 7}
+#inviteFilters.share-filter-form>label:first-of-type{grid-column:span 5}
+#channelFilters.share-filter-form>.date-range-field{grid-column:span 7}
+#channelFilters.share-filter-form>label:first-of-type{grid-column:span 5}
+#channelFilters.share-filter-form>label:not(:first-of-type){grid-column:span 4}
+#channelFilters.share-filter-form>.stats-actions{grid-column:span 8}
+#leadFilters.share-filter-form>label,#leadFilters.share-filter-form>.stats-actions{grid-column:span 3}
+#invStatsFilters.share-filter-form>label,#invStatsFilters.share-filter-form>.stats-actions{grid-column:span 3}
+#invStatsFilters.share-filter-form>.date-range-field{grid-column:span 6}
+@media(min-width:1101px){
+  #inviteFilters.share-filter-form{grid-template-columns:minmax(235px,1.3fr) minmax(160px,.9fr) minmax(150px,1fr) minmax(150px,1fr) max-content;column-gap:12px}
+  #inviteFilters.share-filter-form>label,#inviteFilters.share-filter-form>.date-range-field,#inviteFilters.share-filter-form>.invite-filter-actions{grid-column:auto!important}
+  #channelFilters.share-filter-form{grid-template-columns:minmax(260px,1.3fr) minmax(190px,1fr) minmax(190px,1fr) max-content;column-gap:12px}
+  #channelFilters.share-filter-form>label,#channelFilters.share-filter-form>.date-range-field,#channelFilters.share-filter-form>.stats-actions{grid-column:auto!important}
+}
+@media(max-width:1100px){#shareGiftPage .share-filter-form{grid-template-columns:repeat(6,minmax(0,1fr))}#shareGiftPage .share-filter-form>label,#shareGiftPage .share-filter-form>.stats-actions,#shareGiftPage .share-filter-form>.invite-filter-actions{grid-column:span 3!important}#shareGiftPage .share-filter-form>.date-range-field{grid-column:span 6!important}#shareGiftPage .share-filter-form>.date-range-field .date-range-control{max-width:none}}
+@media(max-width:680px){#shareGiftPage .share-filter-form{grid-template-columns:minmax(0,1fr)}#shareGiftPage .share-filter-form>label,#shareGiftPage .share-filter-form>.stats-actions,#shareGiftPage .share-filter-form>.invite-filter-actions,#shareGiftPage .share-filter-form>.date-range-field{grid-column:1/-1!important}#shareGiftPage .share-filter-form>label>input,#shareGiftPage .share-filter-form>label>select{min-width:0}}
