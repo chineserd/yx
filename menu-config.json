@@ -97,7 +97,7 @@
       ],
       "expanded": true,
       "showEmpty": true,
-      "displayTitle": "01 ✅ 已完成开发",
+      "displayTitle": "✅ 01 已完成开发",
       "displayNote": "（APP 上线后移入 04）"
     },
     {
@@ -131,7 +131,7 @@
       ],
       "expanded": true,
       "showEmpty": true,
-      "displayTitle": "02 🔥 可开发（进入排期）"
+      "displayTitle": "🔥 02 可开发（进入排期）"
     },
     {
       "id": "in-review",
@@ -184,7 +184,7 @@
           "businessCategory": "未分类"
         }
       ],
-      "displayTitle": "03 📝 评审中"
+      "displayTitle": "📝 03 评审中"
     },
     {
       "id": "iteration-history",
@@ -333,11 +333,21 @@
           "previewUrl": "./mandarin-tc/",
           "updatedAt": "2026-11-24",
           "createdAt": "2026-11-23"
+        },
+        {
+          "id": "REQ-LISTENING-PAPER-LIBRARY",
+          "title": "聆聽與拼音-試卷庫 區分 公共和校本庫",
+          "folderName": "聆聽與拼音-試卷庫 區分 公共和校本庫",
+          "createdAt": "2026-10-12",
+          "updatedAt": "2026-11-23",
+          "status": "review",
+          "previewUrl": "./2026.10/lingting-pinyin-shijuanku/",
+          "localSource": "04 迭代记录/2026.10/中文路/聆聽與拼音-試卷庫 區分 公共和校本庫"
         }
       ],
       "expanded": false,
       "showEmpty": true,
-      "displayTitle": "04 🗂️ 迭代记录（已归档）"
+      "displayTitle": "🗂️ 04 迭代记录（已归档）"
     },
     {
       "id": "pending-review",
@@ -423,20 +433,9 @@
           "businessCategory": "普通话科",
           "updatedAt": "2026-11-24",
           "createdAt": "2026-10-22"
-        },
-        {
-          "id": "REQ-LISTENING-PAPER-LIBRARY",
-          "title": "聆聽與拼音-試卷庫 區分 公共和校本庫",
-          "folderName": "聆聽與拼音-試卷庫 區分 公共和校本庫",
-          "createdAt": "2026-10-12",
-          "updatedAt": "2026-11-23",
-          "status": "review",
-          "previewUrl": "./2026.10/lingting-pinyin-shijuanku/",
-          "localSource": "05待评审/普通话科/聆聽與拼音-試卷庫 區分 公共和校本庫",
-          "businessCategory": "普通话科"
         }
       ],
-      "displayTitle": "05 ⏳ 待评审"
+      "displayTitle": "⏳ 05 待评审"
     },
     {
       "id": "pending-business-confirmation",
