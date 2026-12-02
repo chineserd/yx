@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>個人短講｜四種模式頁面總覽</title>
+  <title>個人短講｜App 狀態頁面彙總</title>
   <style>
     :root{font-family:"PingFang HK","Noto Sans CJK HK","Noto Sans HK","Microsoft JhengHei",sans-serif;color:#243449;background:#eef6fa}
     *{box-sizing:border-box}
@@ -15,12 +15,26 @@
     nav{display:flex;gap:8px;overflow-x:auto}
     nav a{flex:none;padding:8px 12px;border:1px solid #cfe5ef;border-radius:18px;background:#fff;color:#27657f;text-decoration:none;font-size:13px;line-height:18px}
     nav a:hover,nav a:focus-visible{border-color:#059cdb;color:#007eab}
-    nav a.report-link,.mode.report-mode h1{color:#b42318}
+    nav a.report-link,.mode.report-mode h2{color:#b42318}
     main{width:min(100%,1320px);margin:auto;padding:18px 20px 48px}
     .mode{scroll-margin-top:74px;padding:12px 0 26px;border-bottom:1px solid #d5e6ef}
     .mode:last-child{border:0}
     .mode-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
-    h1{margin:0;font-size:20px;line-height:28px}
+    .flow-summary h1,.mode-head h2{margin:0;font-size:20px;line-height:28px}
+    .flow-summary{margin:0 0 14px;padding:16px;background:#fff;border:1px solid #d5e6ef;border-radius:12px}
+    .flow-summary h2{margin:0 0 8px;font-size:16px;line-height:1.4}
+    .flow-summary h1{margin-bottom:10px}
+    .flow-note{margin:10px 0 16px;font-size:14px;line-height:1.5}
+    .flow-table-scroll{overflow-x:auto}
+    .flow-table-scroll:focus-visible{outline:2px solid #27657f;outline-offset:2px}
+    .flow-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
+    .flow-table th,.flow-table td{padding:7px 10px;border:1px solid #d5e6ef;text-align:left;vertical-align:top}
+    .flow-table thead th{background:#edf6fc;color:#244574}
+    .flow-table tbody th{background:#f8fcfe}
+    .flow-sequence tbody th{width:22%}
+    .flow-differences{min-width:660px}
+    .flow-differences tbody th{white-space:nowrap}
+    .flow-table .flow-change{color:#b42318;font-weight:600}
     .count{font-size:12px;color:#667b8f}
     .gallery{display:grid;grid-template-columns:repeat(auto-fill,190px);gap:14px}
     .page{min-width:0;margin:0}
@@ -40,8 +54,37 @@
 <script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
 </head>
 <body>
-  <header><strong>個人短講 · 靜態總覽</strong><nav aria-label="四種模式"></nav></header>
-  <main><p class="legend">紅色表示本次調整</p><div id="modes"></div></main>
+  <header><strong>個人短講 · App 狀態頁面彙總</strong><nav aria-label="四種模式"></nav></header>
+  <main>
+    <section class="flow-summary" aria-labelledby="mode-flow-title">
+      <h1 id="mode-flow-title">四種模式與流程</h1>
+        <table class="flow-table flow-sequence" aria-labelledby="mode-flow-title">
+          <thead><tr><th scope="col">模式</th><th scope="col">頁面順序</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">初級 · 改對用詞</th><td>選擇題目 → 題目語音播放 → 分步作答 → 作答錄音中 → 改對用詞（核對文字稿）→ 朗讀短講（示範）→ 短講錄音中</td></tr>
+          <tr><th scope="row">中級 · AI 潤色</th><td>選擇題目 → 題目語音播放 → 分步作答 → 作答錄音中 → AI 潤色（核對文字稿）→ 朗讀短講（示範）→ 短講錄音中</td></tr>
+          <tr><th scope="row">高級 · AI 潤色後朗讀</th><td>選擇題目 → 題目語音播放 → 準備演講 → 演講倒計時 → 首次錄音中 → AI 潤色（核對文字稿）→ 朗讀短講（示範）→ 再次錄音中</td></tr>
+          <tr><th scope="row">高級 · 直接短講</th><td>選擇題目 → 題目語音播放 → 準備演講 → 演講倒計時 → 演講錄音中</td></tr>
+          </tbody>
+        </table>
+      <p class="flow-note">四種模式在最後一次錄音後提交評分，並顯示報告生成提示。</p>
+      <h2 id="mode-difference-title">步驟差異對照</h2>
+      <div class="flow-table-scroll" tabindex="0" role="region" aria-labelledby="mode-difference-title">
+        <table class="flow-table flow-differences" aria-labelledby="mode-difference-title">
+          <thead><tr><th scope="col">步驟</th><th scope="col">初級 · 改對用詞</th><th scope="col">中級 · AI 潤色</th><th scope="col">高級 · AI 潤色後朗讀</th><th scope="col">高級 · 直接短講</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">選擇題目</th><td>選擇初級題目</td><td>選擇獨立的中級題目，素材較長</td><td>選擇高級題目</td><td>選擇高級題目</td></tr>
+          <tr><th scope="row">作答／準備</th><td>分步作答、作答錄音</td><td>按四步作答、作答錄音</td><td>準備演講、倒計時</td><td>準備演講、倒計時</td></tr>
+          <tr><th scope="row">核對講稿</th><td class="flow-change">改對用詞，無 AI 潤色</td><td class="flow-change">核對文字稿，可用 AI 潤色</td><td class="flow-change">首次錄音後核對文字稿，可用 AI 潤色</td><td>無此步驟</td></tr>
+          <tr><th scope="row">朗讀短講</th><td class="flow-change">朗讀及示範</td><td class="flow-change">朗讀及示範</td><td class="flow-change">朗讀及示範</td><td>無此步驟</td></tr>
+          <tr><th scope="row">演講錄音</th><td>一次正式錄音</td><td>一次正式錄音</td><td class="flow-change">首次錄音後再錄一次</td><td>一次直接錄音</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <p class="legend">紅色表示本次調整</p>
+    <div id="modes"></div>
+  </main>
   <dialog id="preview" aria-label="放大查看頁面"><img alt=""><button type="button">關閉</button></dialog>
   <script>
     const root=document.querySelector('#modes')
@@ -61,7 +104,7 @@
         board.id=section.id
         const head=document.createElement('div')
         head.className='mode-head'
-        const title=document.createElement('h1')
+        const title=document.createElement('h2')
         title.textContent=section.title
         const count=document.createElement('span')
         count.className='count'
