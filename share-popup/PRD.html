@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分享贈堂首頁彈窗｜PRD</title><link rel="stylesheet" href="assets/review-nav.css?v=20261203-nav2">
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:72px 20px 40px;background:#f7f9fc;color:#243247;font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif}.prd-layout{max-width:1180px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px}.toc strong{display:block;font-size:12px;line-height:18px;margin:0 10px 8px}.toc a{display:block;padding:8px 10px;color:#526176;text-decoration:none;font-size:12px;line-height:18px;border-radius:4px}.toc a.sub{padding-left:22px}.toc a:hover,.toc a:focus-visible,.toc a.active{color:#3563ff;background:#f5f8ff}.document{min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:28px 32px}h1{font-size:23px;margin:0 0 2px}h2{font-size:18px;margin:28px 0 12px;scroll-margin-top:64px}h3{font-size:15px;margin:18px 0 8px;scroll-margin-top:64px}.meta{color:#66758a;font-size:12px;margin:0 0 8px}.intro{margin:0 0 18px}ol,ul{padding-left:22px;margin:8px 0}li+li{margin-top:4px}table{width:100%;border-collapse:collapse}th,td{padding:10px;border:1px solid #e2e8f0;text-align:left;vertical-align:top}th{background:#f7f9fc}a:focus-visible{outline:2px solid #3563ff;outline-offset:2px}@media(max-width:899px){body{padding:64px 12px 28px}.prd-layout{display:block}.toc{position:static;display:flex;overflow-x:auto;white-space:nowrap;margin-bottom:12px}.toc strong,.toc a.sub{display:none}.toc a{flex:none}.document{padding:18px}}
+  </style>
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+<div class="prd-layout">
+  <nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#ports">一、涉及端口 · 選單 · 功能點</a><a href="#checks">二、PRD 走查提醒</a><a href="#rules">三、業務規則</a><a class="sub" href="#backend">3.1 後台配置</a><a class="sub" href="#app">3.2 App 彈窗</a><a href="#acceptance">四、驗收</a></nav>
+  <main class="document"><h1>分享贈堂首頁彈窗</h1><p class="meta">PRD · V0.4 · 更新日期 2026-12-03</p><p class="intro">後台配置彈窗文案；符合提醒條件的學生／家長從 App 首頁彈窗進入海報分享頁。</p>
+    <h2 id="ports">一、涉及端口 · 選單 · 功能點</h2><ol><li><strong>運營後台｜彈窗管理 → 分享贈堂</strong>：以單條統一配置管理啟用開關、App 首頁彈窗標題、正文與海報圖片。</li><li><strong>中文路 App｜首頁 → 分享贈堂</strong>：展示彈窗；點「去分享」進入海報分享頁。</li></ol>
+    <h2 id="checks">二、PRD 走查提醒</h2><ul><li>歷史數據：已有分享與贈堂記錄是否受影響？</li><li>舊 App 兼容：舊版本能否展示新增彈窗？</li><li>關聯範圍：老用戶有待分享堂數、同時命中其他首頁彈窗時，展示先後順序待確認；彈窗圖片更換後配套分享文案如何維護？</li><li>異常與邊界：文案未配置或保存失敗時如何處理？</li></ul>
+    <h2 id="rules">三、業務規則</h2><h3 id="backend">3.1 後台配置</h3><p>在獨立的「彈窗管理」功能中，通過「彈窗配置」進入單條統一配置，設置啟用開關、標題、正文與一張海報圖片；彈窗正文最多 100 字，後台提示使用簡短文案並顯示字數，超出上限不可保存；默認沿用現有首張海報。保存成功後供 App 讀取，停用時不展示。此處不使用既有「贈課海報配置」作為彈窗圖片的操作入口。</p><h3 id="app">3.2 App 彈窗</h3><p>每月 <strong>1 至 10 日（含首尾）</strong>，用戶待分享堂數大於 0 且當月未分享時，每天首次進入 App 首頁展示一次彈窗，最多覆蓋這 10 天。已展示或關閉後，當天再次進入首頁不再彈出；次日仍未分享可再展示。點擊任一海報分享渠道後視為當月已分享，當月不再展示。點「去分享」僅進入海報頁，不視為已分享。</p><p>彈窗展示後台文案及配置的海報；關閉後停留首頁，點「去分享」進入海報分享頁，默認選中同一張海報。在海報大圖上左右滑動可切換海報，預覽、選中圓點和配套文案同步更新。海報選擇、渠道分享及贈堂判斷沿用現有規則；點擊彈窗本身不算分享成功。</p>
+    <h2 id="acceptance">四、驗收</h2><table><thead><tr><th scope="col">項目</th></tr></thead><tbody><tr><td>運營後台｜彈窗管理 → 分享贈堂：可從獨立「彈窗配置」入口一次保存啟用開關、標題、正文及海報圖片；正文有 100 字上限與字數提示，超出不可保存；App 首頁顯示保存的文案與海報，停用時不展示。</td></tr><tr><td>中文路 App｜每月 1 至 10 日、待分享堂數大於 0 且當月未分享時，當天首次進入首頁展示一次；當天再次進入或關閉後不重彈，次日仍未分享可再彈，最多覆蓋 10 天。日期超出範圍、待分享堂數為 0 或當月已分享時不展示。</td></tr><tr><td>中文路 App｜首頁 → 分享贈堂：彈窗顯示現有首張海報；關閉後停留首頁；點「去分享」進入分享頁並默認選中該海報，未直接產生分享或贈堂記錄。</td></tr><tr><td>中文路 App｜海報分享頁：在大圖上左滑進入下一張、右滑返回上一張；海報預覽、選中圓點與配套文案跟隨當前海報更新。</td></tr></tbody></table>
+  </main>
+</div>
+<script src="assets/review-nav.js?v=20261203-nav2"></script>
+<script>const links=[...document.querySelectorAll('.toc a')];function setActive(){let active=links[0];for(const link of links){const heading=document.querySelector(link.getAttribute('href'));if(heading&&heading.getBoundingClientRect().top<110)active=link}links.forEach(link=>link.classList.toggle('active',link===active))}addEventListener('scroll',setActive,{passive:true});setActive()</script>
+</body></html>

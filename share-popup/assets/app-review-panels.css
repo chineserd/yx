@@ -1,0 +1,22 @@
+/* 復用既有分享頁的預覽目錄與右側需求面板位置；便簽只列本次需求。 */
+.app-preview-nav{position:fixed;top:60px;left:8px;width:196px;max-height:calc(100vh - 72px);overflow-y:auto;padding:8px;border:1px solid #dce8f0;border-radius:10px;background:#fff;z-index:100;font:12px/18px -apple-system,BlinkMacSystemFont,"PingFang HK",sans-serif;box-shadow:0 8px 24px #1b355012}
+.app-preview-nav strong{display:block;margin:6px 0 2px;padding:8px;border-top:1px solid #dce8f0;color:#526574;font-size:12px}
+.app-preview-nav button{display:block;width:100%;min-height:44px;background:transparent;border:0;border-radius:6px;text-align:left;padding:6px 8px;color:#526574;font:inherit;cursor:pointer;white-space:nowrap}
+.app-preview-nav .child-link{margin-left:10px;width:calc(100% - 10px);border-left:1px solid #dce8f0;border-radius:0 6px 6px 0}
+.app-preview-nav .directory-toggle{min-height:28px;width:auto;margin:0 0 6px auto;padding:3px 6px;color:#3563ff;text-align:right}
+.app-preview-nav.collapsed{width:auto}
+.app-preview-nav.collapsed .app-preview-pages{display:none}
+.app-preview-nav button[aria-current]{background:#dff2ff;color:#008ecc;font-weight:600}
+.app-preview-nav button:focus-visible{outline:2px solid #3563ff}
+.review-app{padding-left:212px!important}
+.review-app.preview-nav-collapsed{padding-left:52px!important}
+.student-requirements{position:fixed;top:108px;right:16px;z-index:90;width:260px;max-height:calc(100vh - 124px);overflow:auto;padding:16px;border:1px solid #e8cf8e;border-radius:10px;background:#fff9e9;box-shadow:0 8px 24px #6f521b1c;color:#334155;font:12px/1.55 -apple-system,BlinkMacSystemFont,"PingFang HK",sans-serif}
+.student-requirements h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:15px;color:#60460d}
+.student-requirements h2 span{padding:1px 5px;border-radius:4px;background:#e53935;color:#fff;font-size:11px;white-space:nowrap}
+.student-requirements ol{margin:0;padding-left:21px}
+.student-requirements li{padding:9px 0;border-top:1px solid #eadcae}
+.student-requirements li::marker{color:#a56b25;font-weight:700}
+.student-requirements li strong{font-size:12px}
+.student-requirements li p{margin:3px 0 0;color:#526176}
+@media(max-width:1120px){.review-app{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:76px 28px 24px!important}.student-requirements{right:8px;width:200px}#phone{flex:none}}
+@media(max-width:650px){.review-app{padding:56px 0 16px!important}.app-preview-nav,.app-preview-nav.collapsed{position:static;order:0;width:calc(100vw - 16px);margin:0 8px 8px}.app-preview-nav .directory-toggle{display:none}.app-preview-nav .app-preview-pages{display:flex;align-items:center}.app-preview-nav strong{display:none}.app-preview-nav button,.app-preview-nav .child-link{display:inline-block;width:auto;min-height:44px;margin:0 8px 0 0;border-left:0}#phone{order:1}.student-requirements{position:static;order:2;width:min(390px,calc(100vw - 28px));max-height:none;margin:20px auto}}

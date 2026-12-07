@@ -1,0 +1,17 @@
+.home-popup-config{margin:0 0 20px;padding:18px 20px;border:1px solid #e5e7eb;border-radius:8px;background:#fff}
+.home-popup-config h3{margin:0 0 16px;font-size:16px;line-height:24px;font-weight:600;color:#1f2937}
+.home-popup-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}
+.home-popup-fields label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#374151}
+.home-popup-fields input,.home-popup-fields textarea{width:100%;min-height:40px;padding:8px 11px;border:1px solid #d9d9d9;border-radius:6px;background:#fff;color:#262626;font-family:inherit;font-size:14px;line-height:1.5}
+.home-popup-fields textarea{min-height:96px;resize:vertical}
+.popup-enabled-field{display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;font-size:14px;color:#374151;cursor:pointer}.popup-enabled-field input{width:18px;height:18px;accent-color:#1677ff}
+.popup-poster-field{margin-top:18px;font-size:14px;color:#374151}.popup-poster-preview{display:flex;align-items:flex-end;gap:18px;margin-top:8px}.popup-poster-preview img{display:block;width:150px;max-height:220px;object-fit:contain;border:1px solid #d9d9d9;border-radius:6px;background:#fff}.popup-poster-preview label{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid #d9d9d9;border-radius:6px;color:#1677ff;background:#fff;cursor:pointer}
+.home-popup-fields input:focus,.home-popup-fields textarea:focus{outline:2px solid #1677ff;outline-offset:1px}
+.home-popup-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
+.home-popup-actions a{color:#1677ff;text-decoration:none;font-size:14px}
+.home-popup-actions a:hover{text-decoration:underline}
+#homePopupSaveStatus{font-size:13px;color:#389e0d}
+#homePopupSaveStatus.error{color:#cf1322}
+@media(max-width:720px){.home-popup-fields{grid-template-columns:1fr}.popup-poster-preview{flex-wrap:wrap}}
+
+.home-popup-fields .field-hint{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:18px;color:#66758a}.home-popup-fields .field-hint.over-limit{color:#c52d35}

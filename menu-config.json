@@ -2,7 +2,7 @@
   "meta": {
     "title": "中文路需求原型汇总",
     "subtitle": "Product Prototype Overview · 产品经理维护",
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-07",
     "owner": "PM",
     "version": "1.0"
   },
@@ -142,6 +142,28 @@
       "showEmpty": true,
       "items": [
         {
+          "id": "LOCAL-b5e20ebc7e7d",
+          "status": "in-progress",
+          "title": "中文路-免费领课",
+          "folderName": "中文路-免费领课",
+          "localSource": "03 评审中/中文路-免费领课",
+          "previewUrl": "./free-course/",
+          "businessCategory": "未分类",
+          "updatedAt": "2026-12-02",
+          "createdAt": "2026-12-02"
+        },
+        {
+          "id": "LOCAL-a55f61db830b",
+          "status": "in-progress",
+          "title": "分享赠堂-弹窗提醒",
+          "folderName": "分享赠堂-弹窗提醒",
+          "localSource": "03 评审中/分享赠堂-弹窗提醒",
+          "previewUrl": "./share-popup/",
+          "businessCategory": "中文路",
+          "updatedAt": "2026-12-03",
+          "createdAt": "2026-12-03"
+        },
+        {
           "id": "LOCAL-e7d1efe5f6a0",
           "status": "in-progress",
           "title": "分享邀请与渠道统计",
@@ -151,6 +173,16 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-12-02",
           "createdAt": "2026-10-29"
+        },
+        {
+          "id": "LOCAL-9d8db06da7de",
+          "status": "in-progress",
+          "title": "寫作備課",
+          "folderName": "寫作備課",
+          "localSource": "03 评审中/寫作備課",
+          "previewUrl": "./writing-prep/",
+          "updatedAt": "2026-12-07",
+          "createdAt": "2026-12-03"
         },
         {
           "id": "LOCAL-bae5c9f41141",
@@ -182,17 +214,6 @@
           "localSource": "03 评审中/班级作文报告（班级报告+ 课堂点评）",
           "createdAt": "2026-10-08",
           "businessCategory": "未分类"
-        },
-        {
-          "id": "LOCAL-b5e20ebc7e7d",
-          "status": "in-progress",
-          "title": "中文路-免费领课",
-          "folderName": "中文路-免费领课",
-          "localSource": "03 评审中/中文路-免费领课",
-          "previewUrl": "./free-course/",
-          "businessCategory": "未分类",
-          "updatedAt": "2026-12-02",
-          "createdAt": "2026-12-02"
         }
       ],
       "displayTitle": "📝 03 评审中"
@@ -264,6 +285,16 @@
           "previewUrl": "./2026.10/xuesheng-paiming-yu-shengji/",
           "updatedAt": "2026-11-23",
           "createdAt": "2026-09-17"
+        },
+        {
+          "id": "REQ-LISTENING-PAPER-LIBRARY",
+          "title": "聆聽與拼音-試卷庫 區分 公共和校本庫",
+          "folderName": "聆聽與拼音-試卷庫 區分 公共和校本庫",
+          "createdAt": "2026-10-12",
+          "updatedAt": "2026-11-23",
+          "status": "review",
+          "previewUrl": "./2026.10/lingting-pinyin-shijuanku/",
+          "localSource": "04 迭代记录/2026.10/中文路/聆聽與拼音-試卷庫 區分 公共和校本庫"
         },
         {
           "id": "LOCAL-fc415689ec50",
@@ -344,16 +375,6 @@
           "previewUrl": "./mandarin-tc/",
           "updatedAt": "2026-11-24",
           "createdAt": "2026-11-23"
-        },
-        {
-          "id": "REQ-LISTENING-PAPER-LIBRARY",
-          "title": "聆聽與拼音-試卷庫 區分 公共和校本庫",
-          "folderName": "聆聽與拼音-試卷庫 區分 公共和校本庫",
-          "createdAt": "2026-10-12",
-          "updatedAt": "2026-11-23",
-          "status": "review",
-          "previewUrl": "./2026.10/lingting-pinyin-shijuanku/",
-          "localSource": "04 迭代记录/2026.10/中文路/聆聽與拼音-試卷庫 區分 公共和校本庫"
         }
       ],
       "expanded": false,
@@ -368,6 +389,17 @@
       "color": "green",
       "showEmpty": true,
       "items": [
+        {
+          "id": "LOCAL-8a99c8a5b6eb",
+          "status": "in-progress",
+          "title": "作文-写后指导",
+          "folderName": "作文-写后指导",
+          "localSource": "05待评审/作文-写后指导",
+          "previewUrl": "./essay-after/",
+          "businessCategory": "未分类",
+          "updatedAt": "2026-11-30",
+          "createdAt": "2026-09-03"
+        },
         {
           "id": "LOCAL-system-notices",
           "status": "in-progress",
@@ -402,6 +434,17 @@
           "createdAt": "2026-10-23"
         },
         {
+          "id": "REQ-CHINESE-OPTIMIZATIONS-DEC",
+          "status": "in-progress",
+          "title": "中文科-优化汇总 12 月上旬",
+          "folderName": "中文科-优化汇总 12 月上旬",
+          "localSource": "05待评审/中文科-优化汇总 12 月上旬",
+          "previewUrl": "./chinese-optimizations-dec/",
+          "businessCategory": "未分类",
+          "updatedAt": "2026-12-07",
+          "createdAt": "2026-12-02"
+        },
+        {
           "id": "LOCAL-ffcbc3195da4",
           "status": "in-progress",
           "title": "分享赠课-人工审核与添加赠课",
@@ -424,15 +467,15 @@
           "createdAt": "2026-11-23"
         },
         {
-          "id": "LOCAL-8a99c8a5b6eb",
+          "id": "LOCAL-07dff58e21e0",
           "status": "in-progress",
-          "title": "作文-写后指导",
-          "folderName": "作文-写后指导",
-          "localSource": "05待评审/作文-写后指导",
-          "previewUrl": "./essay-after/",
+          "title": "作文比赛-后台-OMS",
+          "folderName": "作文比赛-后台-OMS",
+          "localSource": "05待评审/作文比赛-后台-OMS",
+          "previewUrl": "./qida-essay-contest/",
           "businessCategory": "未分类",
-          "updatedAt": "2026-11-30",
-          "createdAt": "2026-09-03"
+          "updatedAt": "2026-12-07",
+          "createdAt": "2026-12-04"
         },
         {
           "id": "LOCAL-6cf4d2104cf6",

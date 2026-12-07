@@ -1,0 +1,40 @@
+#phone{height:100vh;--app-red:#E80202;--app-bg:#FAFAFA;--app-card:#FFFFFF;--app-text:#333333;--app-muted:#666666;--app-selected:#FFF4F4}
+.rd-home{padding:0 16px 24px;background:#fafafa}.rd-home-head{display:flex;align-items:center;justify-content:space-between;padding:8px 0 16px}.rd-home-head strong{font-size:18px}.rd-home-head strong span{display:block;font-size:12px;font-weight:400;color:#888;margin-top:2px}
+.rd-banner{position:relative;overflow:hidden;min-height:165px;background:linear-gradient(120deg,#f52943,#e3072e);border-radius:12px;padding:22px;color:#fff}.rd-banner small{font-size:12px;letter-spacing:1px}.rd-banner>strong{display:block;font-size:37px;line-height:44px;letter-spacing:-1px;margin-top:5px;position:relative;z-index:1}.rd-banner strong span{font-size:13px;letter-spacing:0;margin-left:8px}.rd-banner p{font-size:13px;margin:12px 0 0;position:relative;z-index:1}.rd-banner-mark{position:absolute;right:-10px;bottom:-35px;transform:rotate(-15deg);font-size:120px;font-weight:800;opacity:.1}
+.rd-shortcuts{display:flex;justify-content:space-between;padding:22px 6px 18px}.rd-shortcuts>div,.rd-shortcuts>button{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;border:0;background:transparent;padding:0;color:#666;font-size:12px}.rd-shortcut-icon{width:44px;height:44px;display:block;flex:none;border-radius:50%;background-repeat:no-repeat}.shortcut-homework,.shortcut-report,.shortcut-schedule{background-image:url("home-shortcut-icons-source-41.png");background-size:390px 243px}.shortcut-homework{position:relative;background-position:-27px -48px}.shortcut-homework::after{content:"";position:absolute;left:28px;top:-2px;width:16px;height:16px;border-radius:50%;background:#ECE0FF}.shortcut-report{background-position:-118px -48px}.shortcut-schedule{background-position:-210px -48px}.shortcut-notice svg{display:block;width:44px;height:44px}
+.rd-section-title{margin:22px 0 13px;font-size:16px;font-weight:600;border-left:3px solid #ec2341;padding-left:9px;line-height:18px}
+.rd-course{background:white;border-radius:10px;padding:18px;box-shadow:0 4px 18px #00000004}.rd-course-tag{background:#fff0f2;color:#e91b39;border-radius:4px;padding:3px 9px;font-size:12px}.rd-course h3{font-size:17px;margin:14px 0 5px}.rd-course p{font-size:13px;color:#888;margin:0 0 18px}.rd-course>div{display:flex;align-items:center;justify-content:space-between}.rd-course>div strong{font-size:18px}.rd-course>div span{font-size:12px;color:#888}
+.rd-learning{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rd-learning>div{position:relative;overflow:hidden;border-radius:10px;background:#eaf4ff;padding:16px 12px;height:112px;color:#367bbb}.rd-learning>div+div{background:#eeebff;color:#6e5ac4}.rd-learning strong{display:block;font-size:14px}.rd-learning span{font-size:11px;display:block;margin-top:4px}.rd-learning b{position:absolute;right:12px;bottom:-10px;font-size:46px;opacity:.15}
+.rd-bottom{height:78px;flex-shrink:0;background:#fff;border-top:1px solid #f1f1f1;display:flex;justify-content:space-around;padding:8px 0 18px}.rd-bottom>span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;line-height:14px;color:#999;min-width:44px}.rd-bottom svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;flex:none}.rd-bottom .current{color:#ec2341}
+#phone .rd-home{padding-top:0}
+#phone .rd-home-head strong,#phone .rd-course h3{color:var(--app-text)}
+#phone .rd-home-head strong span,#phone .rd-course p,#phone .rd-course>div span{color:var(--app-muted)}
+#phone .rd-home-head i,#phone .rd-section-title{border-color:var(--app-red)}
+#phone .rd-home-head i{background:var(--app-red)}
+#phone .rd-section-title{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;font-size:18px;font-weight:600;line-height:normal;color:#333333}
+#phone .rd-course{box-shadow:none;border-radius:12px}
+#phone .rd-course-tag{color:var(--app-red);background:var(--app-selected)}
+#phone .rd-bottom>span{font-size:12px;color:var(--app-muted)}
+#phone .rd-bottom .current{color:var(--app-red)}
+
+/* 首页及弹窗直接沿用满意度调查 App 的红色首页与对话框结构。 */
+#phone .home-page{background:#FAFAFA;padding-bottom:0}
+#phone .home-page.active{display:flex;flex-direction:column;height:100%;min-height:0;max-height:none;overflow:hidden}
+#phone .home-page .statusbar{flex:none}
+#phone .home-page .rd-home{flex:1;overflow-y:auto;min-height:0;padding-top:8px}
+#phone .home-page .rd-bottom{height:78px}
+#phone .home-popup-layer{position:absolute;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.65)}
+#phone .home-popup-layer[hidden]{display:none}
+#phone .home-popup-layer .phone-dialog{position:relative;width:320px;max-width:100%;max-height:100%;overflow:auto;border-radius:16px;padding:24px;background:linear-gradient(180deg,#FFF4F4 0,#FFFFFF 96px);color:#333;box-shadow:0 18px 48px rgba(0,0,0,.18)}
+#phone .home-popup-layer h2{font-size:18px;line-height:26px;margin:26px 8px 16px;color:#333;overflow-wrap:anywhere}
+#phone .home-popup-layer p{font-size:16px;line-height:24px;color:#666;margin:0 0 24px;white-space:pre-wrap;overflow-wrap:anywhere}
+#phone .home-popup-layer .home-popup-poster{display:block;width:auto;max-width:100%;height:auto;max-height:260px;object-fit:contain;margin:0 auto 20px;border-radius:6px}
+#phone .home-popup-layer .phone-close{position:absolute;right:12px;top:8px;width:44px;height:44px;border:0;background:transparent;color:#666;font-size:26px;padding:0}
+#phone .home-popup-layer .phone-primary{display:block;width:100%;min-height:44px;border:0;border-radius:22px;background:#E80202;color:white;font-size:16px;font-weight:600}
+#phone .home-popup-layer .phone-primary:focus-visible,#phone .home-popup-layer .phone-close:focus-visible{outline:2px solid #E80202;outline-offset:3px}
+#phone .home-popup-layer .phone-primary:hover{background:#CC0202}
+#phone .home-popup-layer .phone-primary:active{background:#B80202}
+@media(max-width:420px){#phone .home-popup-layer{padding:16px}}
+
+#phone .home-page .rd-bottom>button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:#666;font-size:12px;line-height:14px}
+#phone .home-page .rd-bottom>button svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}

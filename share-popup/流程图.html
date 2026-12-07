@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>分享贈堂流程</title>
+  <link rel="stylesheet" href="assets/review-nav.css?v=20261203-nav2">
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding-top:48px;background:#f3f5f8;color:#243247;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif}
+    main{max-width:1240px;margin:auto;padding:24px 20px 48px}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 16px}h3{font-size:15px;margin:0 0 8px}p{margin:0}a{color:#1677ff}a:focus-visible{outline:2px solid #1677ff;outline-offset:3px}
+    .intro{color:#66758a;margin-bottom:20px}.board{background:#fff;border:1px solid #e2e7ee;border-radius:10px;padding:20px;margin-bottom:18px}.lane{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:12px}.lane:last-child{margin-bottom:0}.lane-name{display:grid;place-items:center;border-radius:8px;background:#edf3ff;color:#174ea6;font-weight:700;text-align:center;padding:10px}.lane:nth-of-type(2) .lane-name{background:#fff2f0;color:#b42318}.lane:nth-of-type(3) .lane-name{background:#f0fbf5;color:#167544}.lane:nth-of-type(4) .lane-name{background:#f8f3ff;color:#6941a8}
+    .nodes{display:flex;align-items:stretch;gap:8px;min-width:0}.node{flex:1;min-width:0;padding:14px;border:1px solid #d5e1f1;border-radius:8px;background:#f8fbff}.node strong{display:block;font-size:14px;line-height:1.4}.node p{margin-top:7px;color:#526176;font-size:13px}.node a{display:inline-block;margin-top:7px;font-size:12px}.arrow{align-self:center;flex:none;color:#7189a6;font-size:25px;font-weight:700}.handoff{display:flex;align-items:center;gap:8px;margin:0 0 12px 118px;color:#526176;font-size:12px}.handoff::before{content:"↓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#eaf2ff;color:#1677ff;font-size:17px;font-weight:700}
+    .branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.branch .node{background:#fff}.branch .yes{border-color:#a8d5b7}.branch .no{border-color:#f1c9a5}.tag{display:inline-block;margin-bottom:7px;padding:2px 7px;border-radius:4px;background:#eef3f9;color:#526176;font-size:11px;font-weight:700}.yes .tag{background:#e9f8ee;color:#167544}.no .tag{background:#fff5e8;color:#995b0a}
+    .pending{border-left:3px solid #d48806;background:#fff9ed;padding:13px 16px;margin-top:14px}.pending strong{display:block;margin-bottom:5px}.pending ul{margin:4px 0 0;padding-left:20px}.pending li+li{margin-top:4px}.source-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.source-list a{display:block;padding:13px;border:1px solid #e2e7ee;border-radius:8px;text-decoration:none}.source-list a:hover{background:#f5f8ff}.source-list strong{display:block;color:#243247}.source-list span{display:block;color:#66758a;font-size:12px;margin-top:4px}
+    @media(max-width:850px){.lane{grid-template-columns:1fr;gap:6px}.lane-name{place-items:start}.nodes{flex-direction:column}.arrow{align-self:center;transform:rotate(90deg)}.handoff{margin-left:0}.source-list{grid-template-columns:1fr}.branch{grid-template-columns:1fr}}
+  </style>
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+  <main>
+    <h1>分享贈堂流程</h1>
+    <p class="intro">本需求包含後台彈窗管理、學生／家長 App 首頁彈窗及海報分享頁。</p>
+
+    <section class="board" aria-labelledby="main-flow">
+      <h2 id="main-flow">主流程</h2>
+      <div class="lane"><div class="lane-name">運營後台</div><div class="nodes">
+        <div class="node"><strong>彈窗管理 → 分享贈堂</strong><p>從「彈窗配置」一次保存啟用開關、標題、100 字以內的正文及海報圖片；正文建議簡短，不進入既有贈課海報配置。</p><a href="admin.html">查看彈窗管理</a></div>
+      </div></div>
+      <div class="handoff">保存的統一彈窗配置供 App 首頁讀取；停用時不展示</div>
+      <div class="lane"><div class="lane-name">學生／家長 App</div><div class="nodes">
+        <div class="node"><strong>每天首次進入中文路首頁</strong><p>檢查是否為每月 1 至 10 日、待分享堂數大於 0、當月未分享，且當天尚未展示彈窗。</p><a href="index.html?screen=home">查看首頁</a></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><strong>條件全部符合 → 展示彈窗</strong><p>當天標記為已展示；顯示後台保存的標題、正文及配置海報，主操作為「去分享」。</p><a href="index.html?screen=home">查看彈窗</a></div>
+      </div></div>
+      <div class="branch" aria-label="彈窗操作分支"><div class="node no"><span class="tag">關閉</span><strong>停留首頁</strong><p>當天再次進入首頁不再彈出；次日仍符合條件可再展示。</p></div><div class="node yes"><span class="tag">點擊「去分享」</span><strong>進入海報分享頁</strong><p>默認選中彈窗預覽的海報；大圖左右滑動切換海報，預覽、圓點及配套文案同步更新。進入頁面不算已點擊分享。</p><a href="index.html?screen=share">查看海報分享頁</a></div></div>
+      <div class="handoff">點擊任一海報分享渠道後視為當月已分享，當月不再展示首頁彈窗</div>
+    </section>
+
+    <section class="board" aria-labelledby="exceptions"><h2 id="exceptions">配置與操作分支</h2>
+      <div class="branch"><div class="node no"><span class="tag">日期超出 1 至 10 日／待分享堂數為 0／當月已分享／當天已展示</span><strong>停留首頁</strong><p>不顯示分享贈堂彈窗。</p></div><div class="node yes"><span class="tag">條件符合且文案可讀</span><strong>按保存內容展示</strong><p>彈窗標題、正文取自後台；不將海報分享文案代入彈窗。</p></div></div>
+      <div class="pending"><strong>待評審決定</strong><ul><li>老用戶有待分享堂數、同時命中其他首頁彈窗時的展示先後順序。</li><li>正式彈窗標題、正文與按鈕文案；目前原型展示的文字取自既有分享需求，僅供評審。</li></ul></div>
+    </section>
+
+  </main>
+  <script src="assets/review-nav.js?v=20261203-nav2"></script>
+</body>
+</html>
