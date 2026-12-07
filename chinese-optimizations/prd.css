@@ -1,0 +1,29 @@
+.prd-layout{max-width:1440px;margin:0 auto;padding:64px 24px 48px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+.prd-toc{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
+.prd-toc strong{display:block;font-size:12px;line-height:18px;color:#334155;margin:2px 10px 8px}
+.prd-toc a{display:block;padding:8px 10px;border-radius:4px;color:#64748b;font-size:12px;line-height:18px;text-decoration:none}
+.prd-toc a.sub{padding-left:22px}
+.prd-toc a:hover,.prd-toc a:focus-visible,.prd-toc a.current{color:#3563ff;background:#f5f8ff}
+.prd-document{min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px 24px 32px;color:#334155;font-size:14px;line-height:1.6}
+.prd-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.prd-head h1{font-size:18px;line-height:1.5;margin:0;color:#1e293b}
+.prd-head p{margin:0;color:#64748b}
+.prd-head .prd-version{flex-basis:100%;font-size:12px;line-height:18px;color:#758298}
+.prd-section{border-top:1px solid #e2e8f0;padding-top:18px;margin-top:22px;scroll-margin-top:64px}
+.prd-section:first-of-type{margin-top:0}
+.prd-section h2{font-size:16px;line-height:1.5;margin:0 0 12px;color:#1e293b}
+.prd-section h3{font-size:14px;line-height:1.6;margin:18px 0 6px;color:#1e293b;scroll-margin-top:64px}
+.prd-section p{margin:0 0 8px}
+.prd-section ol,.prd-section ul{margin:0;padding-left:22px}
+.prd-section li{margin:0 0 10px}
+.prd-section li:last-child{margin-bottom:0}
+.prd-section a{color:#245ee8;text-decoration:none}
+.prd-section a:hover,.prd-section a:focus-visible{text-decoration:underline}
+.prd-section .path{font-weight:600;color:#1e293b}
+.prd-section .rule{padding:0 0 14px;border-bottom:1px solid #edf2f7}
+.prd-section .rule:last-child{padding-bottom:0;border-bottom:0}
+.prd-section .rule a{font-size:12px}
+.prd-acceptance{width:100%;border-collapse:collapse;table-layout:fixed}
+.prd-acceptance th,.prd-acceptance td{text-align:left;padding:10px 12px;vertical-align:top;border:1px solid #e2e8f0;font-size:14px;line-height:1.6}
+.prd-acceptance th{background:#f5f8ff;font-weight:600}
+@media(max-width:899px){.prd-layout{display:block;padding:64px 16px 32px}.prd-toc{position:static;max-height:none;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;gap:2px;margin-bottom:12px;white-space:nowrap;padding:6px}.prd-toc strong{margin:0 8px;flex:none}.prd-toc a{flex:none}.prd-toc a.sub{display:none}.prd-document{padding:16px}.prd-section,.prd-section h3{scroll-margin-top:60px}}

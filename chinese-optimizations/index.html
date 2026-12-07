@@ -21,6 +21,7 @@
     <div class="prototype-name"><small>需求名稱</small><strong>中文科－優化匯總</strong></div>
     <a class="preview-tab current" id="backend-port" href="#landscape-import" aria-current="page">後台</a>
     <a class="preview-tab" id="student-port" href="#idea-selection">學生端</a>
+    <a class="preview-tab" href="./prd.html">PRD</a>
     <a class="history-link" href="../">歷史需求彙總頁</a>
   </nav>
 
@@ -47,8 +48,7 @@
 
       <div class="workspace">
         <section class="source-panel" aria-labelledby="source-heading">
-          <div class="panel-heading"><h2 id="source-heading">作文題目</h2><span>校本庫</span></div>
-          <h3>想想別人</h3>
+          <div class="panel-heading"><h2 id="source-heading">想想別人</h2><span>校本庫</span></div>
           <div class="full-prompt" id="full-prompt">以下段落節錄自詩歌《想想別人》:
 當你與人爭鬥時想想別人，
 別忘了那些想要和平的人。
@@ -61,14 +61,12 @@
         </section>
 
         <section class="output-panel" aria-labelledby="output-heading">
-          <div class="panel-heading"><h2 id="output-heading">作文報告</h2><span>列印預覽</span></div>
+          <div class="panel-heading"><h2 id="output-heading">作文報告 <button type="button" class="demand-badge demand-card-trigger" aria-label="查看導出報告題幹需求說明">需求</button></h2><span>列印預覽</span></div>
           <article class="report-page" aria-label="作文報告列印頁">
             <header class="report-header">
               <h2>作文原稿與批註</h2>
               <div class="student-meta"><span>姓名：陳嘉瑩</span><span>班級：1A</span><span>學號：880012</span></div>
-              <div class="topic-title">題目：想想別人</div>
-              <div class="prompt-label">題幹：<button type="button" class="demand-badge demand-card-trigger" aria-label="查看導出報告題幹需求說明">需求</button></div>
-              <div class="report-prompt" id="report-prompt-text" aria-label="報告題幹"></div>
+              <div class="topic-title report-prompt">題目：<span id="report-prompt-text" aria-label="報告題目內容"></span></div>
             </header>
             <div class="report-body"><div class="manuscript"><h3>作文原稿</h3><p>在日常生活中，我們常常只顧自己的感受，忘記身邊的人也有需要。當我想起一次與同學爭執的經歷，才明白「想想別人」不只是一句提醒，更是一種要付諸行動的態度。</p><p>那天，我們因小組報告的分工起了爭執。我一直認為自己的安排最好，沒有聽完對方的想法。後來我發現，同學也在為整組的表現努力，只是考慮的角度不同。</p></div><aside class="annotations"><h3>旁批</h3><p><b>01</b> 開篇能帶出題目，並以生活經歷說明自己的體會。</p><p><b>02</b> 可再補充雙方如何化解分歧，讓轉變更具體。</p></aside></div>
             <footer class="report-footer">第 1 頁</footer>

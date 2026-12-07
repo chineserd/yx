@@ -1,6 +1,7 @@
 const source = document.querySelector('#full-prompt');
 const reportPrompt = document.querySelector('#report-prompt-text');
-reportPrompt.textContent = source.textContent.replace(/\s+/g, ' ').trim();
+const promptLines = source.textContent.trim().split(/\r?\n/);
+reportPrompt.textContent = promptLines.slice(0, 3).join('\n') + (promptLines.length > 3 ? '...' : '');
 document.querySelector('#print-report').addEventListener('click', () => window.print());
 
 function selectPoint(id) {
