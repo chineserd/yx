@@ -26,7 +26,7 @@
       <a href="#review">二、PRD 走查提醒</a>
       <a href="#rules">三、業務規則</a>
       <a class="sub" href="#rule-01">3.1 橫圖提醒與旋轉</a>
-      <a class="sub" href="#rule-02">3.2 導出報告題幹</a>
+      <a class="sub" href="#rule-02">3.2 作文報告－題目</a>
       <a class="sub" href="#rule-03">3.3 題目年份</a>
       <a class="sub" href="#rule-04">3.4 公開考試題庫</a>
       <a class="sub" href="#rule-05">3.5 字數要求</a>
@@ -40,14 +40,14 @@
       <header class="prd-head">
         <h1>中文科－優化匯總</h1>
         <p>集中查看八項功能優化的操作規則與驗收要求。</p>
-        <div class="prd-version">PRD · V1.2 · 更新日期 2026-12-07</div>
+        <div class="prd-version">PRD · V1.3 · 更新日期 2026-12-07</div>
       </header>
 
       <section id="scope" class="prd-section" aria-labelledby="scope-title">
         <h2 id="scope-title">一、涉及端口 · 選單 · 功能點</h2>
         <ol>
           <li><a class="path" href="./index.html#landscape-import">後台｜任務管理 → 批量上傳 → 橫圖提醒與旋轉</a>：分類展示已選檔案，橫向圖片及 PDF 頁面可預覽、旋轉核對。</li>
-          <li><a class="path" href="./index.html#report-prompt">後台｜任務管理 → 作文報告 → 導出報告題幹</a>：報告內題目內容保留原文格式，超過三行時截斷並顯示「...」。</li>
+          <li><a class="path" href="./index.html#report-prompt">後台｜任務管理 → 作文報告 → 題目</a>：報告內題目內容保留原文格式，超過三行時截斷並顯示「...」。</li>
           <li><a class="path" href="./index.html#topic-year">後台｜作文題庫 → 題目年份</a>：列表、篩選、懸浮及詳情展示題目年份。</li>
           <li><a class="path" href="./index.html#exam-library">後台｜作文題庫 → 公開考試題庫</a>：題庫分頁使用「公開考試題庫」名稱。</li>
           <li><a class="path" href="./index.html#topic-entry">後台｜發佈任務 → 字數要求</a>：字數可輸入或選擇預設數字。</li>
@@ -75,7 +75,7 @@
           <a href="./index.html#landscape-import">查看對應原型 →</a>
         </div>
         <div class="rule">
-          <h3 id="rule-02">3.2 導出報告題幹</h3>
+          <h3 id="rule-02">3.2 作文報告－題目</h3>
           <p>來源卡片以題名作標題，保留完整作文題目內容。作文報告在「題目：」後直接顯示對應的作文題目內容，不另顯示題名或「題幹：」標籤；內容保留原有換行順序，超過 3 行時只顯示前 3 行，並在末尾顯示「...」。完整題目仍保留在作文題庫。</p>
           <a href="./index.html#report-prompt">查看對應原型 →</a>
         </div>
@@ -117,7 +117,7 @@
           <thead><tr><th scope="col">項目</th></tr></thead>
           <tbody>
             <tr><td>後台｜任務管理 → 批量上傳＋橫圖提醒與旋轉：切換多圖和 PDF 情境，核對分類數量；預覽並旋轉橫圖後，卡片移至可導入區，讀取失敗顯示原因。</td></tr>
-            <tr><td>後台｜任務管理 → 作文報告＋導出報告題幹：來源卡片以題名作標題；報告「題目：」後直接接原文前 3 行，核對換行及超出時的「...」，且沒有獨立題名或「題幹：」標籤。</td></tr>
+            <tr><td>後台｜任務管理 → 作文報告 → 題目：來源卡片以題名作標題；報告「題目：」後直接接原文前 3 行，核對換行及超出時的「...」，且沒有獨立題名或「題幹：」標籤。</td></tr>
             <tr><td>後台｜作文題庫＋題目年份：以「所有年份」查看有年份題目，再選「-」查看未填年份題目；列表、懸浮和詳情顯示一致。</td></tr>
             <tr><td>後台｜作文題庫＋公開考試題庫：切換題庫分頁，名稱為「公開考試題庫」，所展示題目屬於對應分類。</td></tr>
             <tr><td>後台｜發佈任務＋字數要求：輸入 650、選擇 800，再輸入 0；正確數字回填，錯誤數字顯示提示，「字或以上」保持獨立。</td></tr>
