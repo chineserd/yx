@@ -154,7 +154,7 @@ if (primaryReportContext) {
     if (!typoRow) return;
     const shortfall = shortfallFor();
     typoRow.classList.add("primary-rule-dimension");
-    typoRow.innerHTML = `<div class="dimension-header"><label for="primary-typo-deduction">錯別字扣分</label><div class="dimension-numbers"><span class="primary-deduction-sign" aria-hidden="true">${scoreDraft.typoDeduction > 0 ? "−" : ""}</span><input id="primary-typo-deduction" type="number" min="0" max="5" step="1" value="${scoreDraft.typoDeduction || 0}" aria-label="錯別字扣分"><small>/ 5 分</small><em class="primary-inline-demand">需求</em></div><small class="primary-candidate-count">疑似錯別字 <strong>${primaryStudent?.typoCount ?? 0}</strong> 字</small><button type="button" class="primary-rule-toggle" data-primary-rule="typo" aria-controls="primary-typo-rules" aria-label="展開錯別字扣分規則" aria-expanded="${expandedPrimaryRules.has("typo")}">${expandedPrimaryRules.has("typo") ? "⌃" : "⌄"}</button></div><div id="primary-typo-rules" class="primary-rule-body" ${expandedPrimaryRules.has("typo") ? "" : "hidden"}><div class="primary-rule-inline"><span>同字重複只算一次，老師可調整。</span>${viewSettingsButton}</div></div>`;
+    typoRow.innerHTML = `<div class="dimension-header"><label for="primary-typo-deduction">錯別字扣分</label><div class="dimension-numbers"><span class="primary-deduction-sign" aria-hidden="true">${scoreDraft.typoDeduction > 0 ? "−" : ""}</span><input id="primary-typo-deduction" type="number" min="0" max="5" step="0.5" value="${scoreDraft.typoDeduction || 0}" aria-label="錯別字扣分"><small>/ 5 分</small><em class="primary-inline-demand">需求</em></div><small class="primary-candidate-count">疑似錯別字 <strong>${primaryStudent?.typoCount ?? 0}</strong> 字</small><button type="button" class="primary-rule-toggle" data-primary-rule="typo" aria-controls="primary-typo-rules" aria-label="展開錯別字扣分規則" aria-expanded="${expandedPrimaryRules.has("typo")}">${expandedPrimaryRules.has("typo") ? "⌃" : "⌄"}</button></div><div id="primary-typo-rules" class="primary-rule-body" ${expandedPrimaryRules.has("typo") ? "" : "hidden"}><div class="primary-rule-inline"><span>每個錯字扣 0.5 分，最多扣 5 分；同字重複只算一次，老師可調整。</span>${viewSettingsButton}</div></div>`;
     if (shortfall != null) {
       const wordRow = document.createElement("section");
       wordRow.className = "score-dimension primary-rule-dimension primary-word-dimension";
@@ -168,13 +168,15 @@ if (primaryReportContext) {
   };
   $("#score-panel").addEventListener("input", (event) => {
     if (event.target.id !== "primary-typo-deduction") return;
-    const value = Math.min(5, Math.max(0, Math.floor(Number(event.target.value) || 0)));
-    event.target.value = String(value);
+    const value = Math.min(5, Math.max(0, Math.round((Number(event.target.value) || 0) * 2) / 2));
     event.target.previousElementSibling.textContent = value > 0 ? "−" : "";
     scoreDraft.typoDeduction = value;
     scoreDraft.typoManual = true;
     markDirty();
     $("#score-panel .total-badge strong").textContent = totalScore(scoreDraft);
+  });
+  $("#score-panel").addEventListener("change", (event) => {
+    if (event.target.id === "primary-typo-deduction") event.target.value = String(scoreDraft.typoDeduction);
   });
   $("#score-panel").addEventListener("click", (event) => {
     const toggle = event.target.closest("[data-primary-rule]");
