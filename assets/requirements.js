@@ -158,5 +158,8 @@ window.addEventListener('prototype-config',event=>acceptConfig(event.detail));
 if(typeof config!=='undefined'&&config)acceptConfig(config);
 $('refresh-requirements').addEventListener('click',refresh);
 document.querySelector('.search-box').hidden=false;
-refresh();setInterval(()=>{if(!document.hidden)refresh();},30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+if (!$('requirements-panel').hidden) {
+  refresh();
+  setInterval(()=>{if(!document.hidden)refresh();},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+}
