@@ -196,6 +196,7 @@ body.primary-embedded .primary-rule-dimension{padding:16px 0}
 body.primary-embedded .primary-rule-dimension .dimension-header>label{flex-basis:104px}
 body.primary-embedded .primary-rule-dimension .dimension-numbers{min-width:0;flex-wrap:wrap}
 body.primary-embedded .primary-rule-dimension .dimension-numbers input{width:52px;box-sizing:border-box}
+body.primary-embedded .primary-rule-dimension .primary-deduction-sign{display:inline-block;flex:0 0 10px;color:#c52b37;font-size:18px;font-weight:700;text-align:center}
 body.primary-embedded .primary-rule-dimension .primary-candidate-count{margin-left:auto;color:#7c8798}
 body.primary-embedded .primary-rule-dimension .primary-candidate-count strong{color:#c52b37;font-size:14px}
 body.primary-embedded .primary-rule-dimension .primary-rule-toggle{flex:0 0 28px;cursor:pointer}
