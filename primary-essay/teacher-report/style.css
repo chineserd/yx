@@ -219,7 +219,9 @@ body.primary-embedded #score-panel .score-insights:last-child h2{color:#28649b}
 body.primary-embedded #score-panel .score-insights ul{margin:0;padding-left:18px}
 body.primary-embedded #score-panel .score-insights li{margin:0 0 7px;padding-left:2px;font-size:13px;line-height:1.7}
 body.primary-embedded #score-panel .score-insights li:last-child{margin-bottom:0}
-body.primary-embedded .primary-rule-dimension .dimension-header>label{flex:1 1 0;min-width:88px}
+body.primary-embedded #score-panel .score-dimension .dimension-header>label{flex:0 0 150px;min-width:0}
+body.primary-embedded #score-panel .primary-rule-dimension .dimension-header>label{flex:0 0 170px;min-width:0}
+body.primary-embedded #score-panel .score-dimension label .table-demand-badge{margin-left:4px;padding:0 3px;font-size:9px;line-height:14px}
 body.primary-embedded .primary-rule-dimension .dimension-numbers{flex:0 0 auto;flex-wrap:nowrap}
 body.primary-embedded .primary-rule-dimension .primary-candidate-count{flex:0 0 auto;margin-left:auto;white-space:nowrap;color:#7c8798}
 body.primary-embedded .primary-rule-dimension .dimension-header{gap:8px}
@@ -236,8 +238,33 @@ body.primary-embedded .primary-export-progress .progress-track i{display:block;h
 body.primary-embedded .primary-export-progress small{display:block;margin-top:7px;color:#708198;font-size:11px}
 @media(max-width:850px){body.primary-embedded .analysis-grid{grid-template-columns:1fr}body.primary-embedded .primary-rule-dimension .dimension-header{flex-wrap:wrap}body.primary-embedded .primary-rule-dimension .primary-candidate-count{margin-left:0}}
 body.primary-embedded .analysis-grid>div:first-child{display:block!important}
-body.primary-embedded .score-mode{display:flex}
-body.primary-embedded .score-mode [hidden]{display:none}
-body.primary-embedded .score-mode[hidden]{display:none}
 .primary-print-counts{margin:0 0 10px!important;padding:4px 0;color:#52657c;font:12px/1.5 "PingFang TC","Microsoft JhengHei",sans-serif}
 .primary-download-badge{font-style:normal}
+
+/* 小學報告下載：沿用原稿和評語資料，套用新版 PDF 的紙張層次。 */
+body.primary-embedded .report-sheet{position:relative;background:#fff;padding:40px 46px 45px;outline:0}
+body.primary-embedded .report-sheet::after{content:"第 " attr(data-report-page) " / " attr(data-report-total) " 頁";position:absolute;right:46px;bottom:24px;color:#7f8790;font-size:11px}
+body.primary-embedded .unified-report-heading,body.primary-embedded .score-print-heading{border-bottom:2px solid #2a87b9;padding-bottom:9px;margin-bottom:13px}
+body.primary-embedded .unified-report-heading h1,body.primary-embedded .score-print-heading h1{color:#237eae;font:700 21px/1.4 "PingFang TC","Microsoft JhengHei",sans-serif;text-align:center}
+body.primary-embedded .sheet-heading-details .print-student-meta,body.primary-embedded .score-print-heading>p{display:flex;gap:3px 16px;font-size:11px;line-height:1.5}
+body.primary-embedded .annotated-layout{grid-template-columns:minmax(0,68%) minmax(0,32%);gap:18px;align-content:start}
+body.primary-embedded .manuscript-column{align-items:flex-start;justify-content:flex-start}
+body.primary-embedded .marginal-column{border:0;padding:0;min-width:0}
+body.primary-embedded .marginal-column h3{margin:0 0 10px;color:#237eae;font:700 13px/1.5 "PingFang TC","Microsoft JhengHei",sans-serif;text-align:left}
+body.primary-embedded .marginal-note{margin:0 0 9px;padding:9px 10px;border:1px dashed #2e95d3;border-radius:3px;background:#f8fcff;color:#30465a;font:12px/1.5 "PingFang TC","Microsoft JhengHei",sans-serif}
+body.primary-embedded .marginal-note.praise{border:1px solid #79a55a;background:#f9fcf6}
+body.primary-embedded .marginal-note>span{font:700 13px/1.4 "PingFang TC","Microsoft JhengHei",sans-serif;color:#2e95d3}
+body.primary-embedded .marginal-note.praise>span{color:#568a38}
+body.primary-embedded .sheet-typo-legend{font-size:11px;color:#a65b5f}
+body.primary-embedded .report-sheet.score-report-sheet{height:1123px;min-height:1123px;padding:40px 46px 45px;gap:9px;font:13px/1.45 "PingFang TC","Microsoft JhengHei",sans-serif}
+body.primary-embedded .score-report-sheet h2{color:#276a68;font-size:14px}
+body.primary-embedded .score-print-overall,body.primary-embedded .score-print-dimensions,body.primary-embedded .score-print-insights{border:1px solid #a9c8cb;border-radius:3px;padding:11px 12px;background:#fff}
+body.primary-embedded .score-print-overall{min-height:100px}
+body.primary-embedded .score-print-total{float:right;margin:0 0 6px 12px;padding:10px 12px;min-width:120px;border-radius:8px;background:#edf5f1;color:#315f54}
+body.primary-embedded .score-print-total-line strong{font-size:29px;color:#315f54}
+body.primary-embedded .score-print-dimension{border-bottom:1px solid #d7e3e6;padding:7px 0}
+body.primary-embedded .score-print-dimension h3{color:#273e4b}
+body.primary-embedded .score-print-insights li{line-height:1.5;margin-bottom:5px}
+body.primary-embedded .score-print-footer{display:none}
+@media(max-width:850px){body.primary-embedded #score-panel .score-dimension .dimension-header>label{flex-basis:108px}body.primary-embedded #score-panel .primary-rule-dimension .dimension-header>label{flex-basis:130px}}
+@media print{body.primary-embedded .report-sheet{padding:10.6mm 12.2mm 12mm!important}body.primary-embedded .report-sheet::after{right:12.2mm;bottom:6.3mm}}

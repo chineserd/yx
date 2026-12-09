@@ -100,7 +100,7 @@ if (primaryReportContext) {
     const minimum = wordMinimum(primaryTask);
     const count = primaryStudent.wordCount;
     const comparison = count == null ? "" : Number(count) < minimum ? "&lt;" : "≥";
-    $(".counts").innerHTML = `<em class="word-count-requirement">需求</em> 總字數 <b>${count ?? "—"}</b> 字 ${minimum ? `${comparison} ${minimum} 字（字數要求：${minimum} 字以上）` : "（任務未設定最低字數）"}`;
+    $(".counts").innerHTML = `總字數 <b>${count ?? "—"}</b> 字 ${minimum ? `${comparison} ${minimum} 字（字數要求：${minimum} 字以上）` : "（任務未設定最低字數）"}`;
   };
   const originalSetMode = setMode;
   setMode = function(modeName) { originalSetMode(modeName); updateCounts(); };
@@ -146,6 +146,9 @@ if (primaryReportContext) {
   renderScore = function() {
     oldRenderScore();
     if (!isPrimaryTask(primaryTask)) return;
+    [...$("#score-panel").querySelectorAll(".score-dimension:not(.typo-score-dimension) .dimension-header > label")].forEach((label) => {
+      if (["用字", "標點", "書寫"].includes(label.textContent.trim())) label.insertAdjacentHTML("beforeend", '<em class="table-demand-badge">需求</em>');
+    });
     const typoRow = $("#score-panel .typo-score-dimension");
     if (!typoRow) return;
     const shortfall = shortfallFor();
@@ -237,9 +240,7 @@ if (primaryReportContext) {
     taskItems[0].className = task.classLabel || taskItems[0].className;
     const records = task.studentRecords || [];
     if (records.length) selectStudent(records.find((record) => record.id === studentId) || records[0]);
-    $("#task-view .overview-title h1").innerHTML = `${esc(taskHeadingName(task))} - 成績概覽 ${isPrimaryTask(task) ? '<em class="table-demand-badge">需求</em>' : ""}`;
-    $(".heading h1 .table-demand-badge").style.display = isPrimaryTask(task) ? "" : "none";
-    $("#paper-preview-title .table-demand-badge").style.display = isPrimaryTask(task) ? "" : "none";
+    $("#task-view .overview-title h1").textContent = `${taskHeadingName(task)} - 成績概覽`;
     document.querySelectorAll(".primary-download-badge").forEach((badge) => { badge.style.display = isPrimaryTask(task) ? "" : "none"; });
     $("#task-view .overview-title small").textContent = `${task.startAt || "—"}　｜　${task.classLabel || "—"}（${String(task.progressCount || "").split("/")[1] || records.length}人） · ${task.grade || "—"}`;
     const all = Number(String(task.progressCount || "").split("/")[1]) || records.length;
@@ -263,7 +264,9 @@ if (primaryReportContext) {
       const average = records.length ? records.reduce((sum, record) => sum + Number(dimensionsFor(task, record)[index]?.score || 0), 0) / records.length : 0;
       const percent = item.max ? average / item.max * 100 : 0;
       const color = percent < 50 ? "red" : percent < 70 ? "blue" : "green";
-      return `<div class="dimension-bar ${color}"><div>${esc(item.name || item.label)} <small>平均: ${Number(percent.toFixed(1))}%</small></div><div class="dimension-track"></div><div class="dimension-counts">平均 ${Number(average.toFixed(1))} / ${item.max}</div></div>`;
+      const label = item.name || item.label;
+      const badge = isPrimaryTask(task) && ["用字", "標點", "書寫"].includes(label) ? '<em class="table-demand-badge primary-overview-field-badge">需求</em>' : "";
+      return `<div class="dimension-bar ${color}"><div>${esc(label)}${badge} <small>平均: ${Number(percent.toFixed(1))}%</small></div><div class="dimension-track"></div><div class="dimension-counts">平均 ${Number(average.toFixed(1))} / ${item.max}</div></div>`;
     }).join("") : '<p class="primary-no-score">目前沒有已批改作文，暫無維度得分。</p>';
     const radar = $(".radar");
     radar.hidden = !records.length || !dimensionItems.length;
@@ -381,6 +384,36 @@ if (primaryReportContext) {
     const score = scoreFor(primaryTask, record)?.total ?? record.score;
     return score !== null && score !== undefined && score !== "" && Number.isFinite(Number(score));
   });
+  const formatPrimaryPrintMarkup = (markup) => {
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = markup;
+    [...wrapper.querySelectorAll(".score-report-sheet")].forEach((scorePage) => {
+      scorePage.querySelector(".score-print-heading h1").textContent = "作文評語匯總";
+      const continuation = document.createElement("article");
+      continuation.className = "report-sheet score-report-sheet score-report-continuation";
+      const heading = scorePage.querySelector(".score-print-heading").cloneNode(true);
+      continuation.append(heading);
+      const dimensions = scorePage.querySelector(".score-print-dimensions");
+      const rows = [...dimensions.querySelectorAll(":scope > .score-print-dimension")];
+      if (rows.length > 4) {
+        const later = dimensions.cloneNode(false);
+        later.innerHTML = "<h2>分項評分與評語（續）</h2>";
+        rows.slice(4).forEach((row) => later.append(row));
+        continuation.append(later);
+      }
+      [...scorePage.querySelectorAll(":scope > .score-print-insights")].forEach((section) => continuation.append(section));
+      scorePage.querySelector(".score-print-footer")?.remove();
+      scorePage.after(continuation);
+    });
+    const allSheets = [...wrapper.querySelectorAll(".report-sheet")];
+    allSheets.forEach((sheet, index) => {
+      sheet.dataset.reportPage = String(index + 1);
+      sheet.dataset.reportTotal = String(allSheets.length);
+      sheet.querySelector(".sheet-heading-details > span")?.remove();
+      sheet.querySelector(".score-print-footer")?.remove();
+    });
+    return wrapper.innerHTML;
+  };
   makePrintPage = function() {
     const selected = primaryStudent;
     const records = printAllReports ? printableRecords() : selected ? [selected] : [];
@@ -390,7 +423,7 @@ if (primaryReportContext) {
       return copiedMakePrintPage();
     }).join("");
     if (selected && primaryStudent !== selected) selectStudent(selected);
-    return markup;
+    return formatPrimaryPrintMarkup(markup);
   };
   const oldOpenPaperPreview = openPaperPreview;
   openPaperPreview = function() {
