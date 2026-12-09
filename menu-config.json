@@ -58,6 +58,8 @@
     {
       "id": "ready-development",
       "title": "01 开发中-上线后，移入04迭代记录",
+      "displayTitle": "✅ 01 已完成开发",
+      "displayNote": "（APP 上线后移入 04）",
       "subtitle": "",
       "color": "blue",
       "items": [
@@ -73,28 +75,6 @@
           "createdAt": "2026-11-26"
         },
         {
-          "id": "LOCAL-f22d65f34152",
-          "status": "in-progress",
-          "title": "个人短讲-C 端-高级模式(中文路 app)",
-          "folderName": "个人短讲-C 端-高级模式(中文路 app)",
-          "localSource": "01 开发中-上线后，移入04迭代记录/中文路/个人短讲-C 端-高级模式(中文路 app)",
-          "previewUrl": "./short-speech-c/",
-          "updatedAt": "2026-11-27",
-          "createdAt": "2026-11-23",
-          "businessCategory": "中文路"
-        },
-        {
-          "id": "LOCAL-e99ab3dfd7bb",
-          "status": "in-progress",
-          "title": "考点管理(后台中文路+后台普通话科+app)",
-          "folderName": "考点管理(后台中文路+后台普通话科+app)",
-          "localSource": "01 开发中-上线后，移入04迭代记录/中文路/考点管理(后台中文路+后台普通话科+app)",
-          "previewUrl": "./2026.09/%E8%80%83%E7%82%B9%E7%AE%A1%E7%90%86/",
-          "businessCategory": "中文路",
-          "updatedAt": "2026-11-27",
-          "createdAt": "2026-09-29"
-        },
-        {
           "id": "LOCAL-90274600248b",
           "status": "in-progress",
           "title": "课后学习报告（正式报告）",
@@ -107,13 +87,12 @@
         }
       ],
       "expanded": true,
-      "showEmpty": true,
-      "displayTitle": "✅ 01 已完成开发",
-      "displayNote": "（APP 上线后移入 04）"
+      "showEmpty": true
     },
     {
       "id": "ready-for-development",
       "title": "02 可开发-进入排期",
+      "displayTitle": "🔥 02 可开发（进入排期）",
       "subtitle": "",
       "color": "blue",
       "items": [
@@ -141,28 +120,17 @@
         }
       ],
       "expanded": true,
-      "showEmpty": true,
-      "displayTitle": "🔥 02 可开发（进入排期）"
+      "showEmpty": true
     },
     {
       "id": "in-review",
       "title": "03 评审中",
+      "displayTitle": "📝 03 评审中",
       "subtitle": "",
       "expanded": true,
       "color": "green",
       "showEmpty": true,
       "items": [
-        {
-          "id": "LOCAL-b5e20ebc7e7d",
-          "status": "in-progress",
-          "title": "中文路-免费领课",
-          "folderName": "中文路-免费领课",
-          "localSource": "03 评审中/中文路-免费领课",
-          "previewUrl": "./free-course/",
-          "businessCategory": "未分类",
-          "updatedAt": "2026-12-02",
-          "createdAt": "2026-12-02"
-        },
         {
           "id": "LOCAL-a55f61db830b",
           "status": "in-progress",
@@ -184,54 +152,13 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-12-02",
           "createdAt": "2026-10-29"
-        },
-        {
-          "id": "LOCAL-9d8db06da7de",
-          "status": "in-progress",
-          "title": "寫作備課",
-          "folderName": "寫作備課",
-          "localSource": "03 评审中/寫作備課",
-          "previewUrl": "./writing-prep/",
-          "updatedAt": "2026-12-07",
-          "createdAt": "2026-12-03"
-        },
-        {
-          "id": "LOCAL-bae5c9f41141",
-          "status": "in-progress",
-          "title": "满意度调查",
-          "folderName": "满意度调查",
-          "localSource": "03 评审中/满意度调查",
-          "previewUrl": "./satisfaction/",
-          "updatedAt": "2026-11-30",
-          "createdAt": "2026-10-27",
-          "businessCategory": "中文路"
-        },
-        {
-          "id": "REQ-CHINESE-REPORT",
-          "title": "班级作文报告（班级报告+ 课堂点评）",
-          "folderName": "班级作文报告（班级报告+ 课堂点评）",
-          "status": "in-progress",
-          "previewUrl": "./class-report/",
-          "updatedAt": "2026-11-27",
-          "requirementBindings": [
-            {
-              "names": [
-                "班级作文点评",
-                "班級作文點評"
-              ],
-              "backend": "#/tasks"
-            }
-          ],
-          "localSource": "03 评审中/班级作文报告（班级报告+ 课堂点评）",
-          "createdAt": "2026-10-08",
-          "businessCategory": "未分类"
         }
-      ],
-      "displayTitle": "📝 03 评审中"
+      ]
     },
     {
       "id": "iteration-history",
       "title": "04 迭代记录",
+      "displayTitle": "🗂️ 04 迭代记录（已归档）",
       "subtitle": "",
       "color": "blue",
       "items": [
@@ -386,28 +313,59 @@
           "previewUrl": "./mandarin-tc/",
           "updatedAt": "2026-11-24",
           "createdAt": "2026-11-23"
+        },
+        {
+          "id": "LOCAL-f22d65f34152",
+          "status": "in-progress",
+          "title": "个人短讲-C 端-高级模式(中文路 app)",
+          "folderName": "个人短讲-C 端-高级模式(中文路 app)",
+          "localSource": "04 迭代记录/2026.12/中文路/个人短讲-C 端-高级模式(中文路 app)",
+          "previewUrl": "./short-speech-c/",
+          "updatedAt": "2026-11-27",
+          "createdAt": "2026-11-23"
+        },
+        {
+          "id": "LOCAL-e99ab3dfd7bb",
+          "status": "in-progress",
+          "title": "考点管理(后台中文路+后台普通话科+app)",
+          "folderName": "考点管理(后台中文路+后台普通话科+app)",
+          "localSource": "04 迭代记录/2026.12/中文路/考点管理(后台中文路+后台普通话科+app)",
+          "previewUrl": "./2026.09/%E8%80%83%E7%82%B9%E7%AE%A1%E7%90%86/",
+          "updatedAt": "2026-11-27",
+          "createdAt": "2026-09-29"
         }
       ],
       "expanded": false,
-      "showEmpty": true,
-      "displayTitle": "🗂️ 04 迭代记录（已归档）"
+      "showEmpty": true
     },
     {
       "id": "pending-review",
       "title": "05待评审",
+      "displayTitle": "⏳ 05 待评审",
       "subtitle": "",
       "expanded": true,
       "color": "green",
       "showEmpty": true,
       "items": [
         {
+          "id": "REQ-CHINESE-OPTIMIZATIONS-DEC",
+          "status": "in-progress",
+          "title": "中文科-优化汇总 12 月上旬",
+          "folderName": "中文科-优化汇总 12 月上旬",
+          "localSource": "05待评审/中文科/中文科-优化汇总 12 月上旬",
+          "previewUrl": "./chinese-optimizations-dec/",
+          "businessCategory": "中文科",
+          "updatedAt": "2026-12-07",
+          "createdAt": "2026-12-02"
+        },
+        {
           "id": "LOCAL-8a99c8a5b6eb",
           "status": "in-progress",
           "title": "作文-写后指导",
           "folderName": "作文-写后指导",
-          "localSource": "05待评审/作文-写后指导",
+          "localSource": "05待评审/中文科/作文-写后指导",
           "previewUrl": "./essay-after/",
-          "businessCategory": "未分类",
+          "businessCategory": "中文科",
           "updatedAt": "2026-11-30",
           "createdAt": "2026-09-03"
         },
@@ -434,6 +392,17 @@
           "createdAt": "2026-11-05"
         },
         {
+          "id": "LOCAL-9d8db06da7de",
+          "status": "in-progress",
+          "title": "寫作備課",
+          "folderName": "寫作備課",
+          "localSource": "05待评审/中文科/寫作備課",
+          "previewUrl": "./writing-prep/",
+          "updatedAt": "2026-12-07",
+          "createdAt": "2026-12-03",
+          "businessCategory": "中文科"
+        },
+        {
           "id": "LOCAL-a75acdc450c6",
           "status": "in-progress",
           "title": "（个人）作文综合报告",
@@ -445,14 +414,14 @@
           "createdAt": "2026-10-23"
         },
         {
-          "id": "REQ-CHINESE-OPTIMIZATIONS-DEC",
+          "id": "LOCAL-b5e20ebc7e7d",
           "status": "in-progress",
-          "title": "中文科-优化汇总 12 月上旬",
-          "folderName": "中文科-优化汇总 12 月上旬",
-          "localSource": "05待评审/中文科-优化汇总 12 月上旬",
-          "previewUrl": "./chinese-optimizations-dec/",
-          "businessCategory": "未分类",
-          "updatedAt": "2026-12-07",
+          "title": "中文路-免费领课",
+          "folderName": "中文路-免费领课",
+          "localSource": "05待评审/中文路/中文路-免费领课",
+          "previewUrl": "./free-course/",
+          "businessCategory": "中文路",
+          "updatedAt": "2026-12-02",
           "createdAt": "2026-12-02"
         },
         {
@@ -465,6 +434,17 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-12-02",
           "createdAt": "2026-11-23"
+        },
+        {
+          "id": "LOCAL-bae5c9f41141",
+          "status": "in-progress",
+          "title": "满意度调查",
+          "folderName": "满意度调查",
+          "localSource": "05待评审/中文路/满意度调查",
+          "previewUrl": "./satisfaction/",
+          "updatedAt": "2026-11-30",
+          "createdAt": "2026-10-27",
+          "businessCategory": "中文路"
         },
         {
           "id": "LOCAL-watch-video-20261123",
@@ -498,9 +478,28 @@
           "businessCategory": "普通话科",
           "updatedAt": "2026-11-24",
           "createdAt": "2026-10-22"
+        },
+        {
+          "id": "REQ-CHINESE-REPORT",
+          "title": "班级作文报告（班级报告+ 课堂点评）",
+          "folderName": "班级作文报告（班级报告+ 课堂点评）",
+          "status": "in-progress",
+          "previewUrl": "./class-report/",
+          "updatedAt": "2026-11-27",
+          "requirementBindings": [
+            {
+              "names": [
+                "班级作文点评",
+                "班級作文點評"
+              ],
+              "backend": "#/tasks"
+            }
+          ],
+          "localSource": "05待评审/班级作文报告（班级报告+ 课堂点评）",
+          "createdAt": "2026-10-08",
+          "businessCategory": "未分类"
         }
-      ],
-      "displayTitle": "⏳ 05 待评审"
+      ]
     },
     {
       "id": "pending-business-confirmation",
@@ -516,118 +515,7 @@
       "id": "hidden-history",
       "title": "历史入口",
       "expanded": false,
-      "items": [
-        {
-          "id": "REQ-KAODIAN-GL",
-          "title": "考点管理 · 中文路后台",
-          "subtitle": "在线试题管理 → 考点管理后台，含港澳题库+考点联动、需求标识、标签映射、停用恢复",
-          "version": "V0.3",
-          "status": "in-progress",
-          "tags": [
-            "B端",
-            "学校"
-          ],
-          "previewUrl": "/2026.09/考点管理/",
-          "extras": [
-            {
-              "label": "港澳题库+考点联动",
-              "url": "/2026.09/考点管理/#view-tiku"
-            },
-            {
-              "label": "考点管理后台",
-              "url": "/2026.09/考点管理/#view-kaodian"
-            }
-          ],
-          "branch": "feature/REQ-KAODIAN-GL",
-          "updatedAt": "2026-09-28",
-          "hidden": true
-        },
-        {
-          "id": "REQ-APP-KAODIAN-FILTER",
-          "title": "App-学生-考点筛选",
-          "subtitle": "拼音考点标签同步开放到学生端，支持学生自主筛选考点练习",
-          "version": "V0.1",
-          "status": "in-progress",
-          "tags": [
-            "C端",
-            "学校"
-          ],
-          "previewUrl": "/2026.09/考点管理/App-学生-考点筛选/",
-          "extras": [],
-          "branch": "feature/REQ-APP-KAODIAN-FILTER",
-          "updatedAt": "2026-09-28",
-          "hidden": true
-        },
-        {
-          "id": "REQ-VIP-001",
-          "title": "黄金会员续费",
-          "subtitle": "线下会员续费全流程，含财务审核 + 学员确认",
-          "version": "V0.1",
-          "status": "review",
-          "tags": [
-            "C端",
-            "会员",
-            "续费"
-          ],
-          "previewUrl": "#",
-          "extras": [],
-          "branch": "feature/REQ-VIP-001-v0.1",
-          "updatedAt": "2026-09-17",
-          "hidden": true
-        },
-        {
-          "id": "REQ-002",
-          "title": "AI 智能分类 · 拖拽分配",
-          "subtitle": "作文图片 AI 自动分类，老师拖拽分配到学生",
-          "version": "V0.1",
-          "status": "in-progress",
-          "tags": [
-            "B端",
-            "AI整理",
-            "拖拽"
-          ],
-          "previewUrl": "http://a.localhost:4173/mockup-ai-classify.html",
-          "extras": [],
-          "branch": "explore/REQ-AI-classify",
-          "updatedAt": "2026-09-24",
-          "hidden": true
-        },
-        {
-          "id": "REQ-003",
-          "title": "DSE 作文批改",
-          "subtitle": "香港 DSE 考试作文 AI 评分",
-          "version": "V0.0",
-          "status": "designing",
-          "tags": [
-            "B端",
-            "学校",
-            "DSE"
-          ],
-          "previewUrl": "#",
-          "extras": [],
-          "branch": "",
-          "updatedAt": "2026-09-10",
-          "hidden": true
-        },
-        {
-          "id": "REQ-XYZ-001",
-          "title": "订单全链路",
-          "subtitle": "线下订单 + 财务审核 + 学员确认",
-          "version": "V1.0",
-          "status": "delivered",
-          "tags": [
-            "B端",
-            "财务",
-            "订单"
-          ],
-          "previewUrl": "#",
-          "extras": [],
-          "branch": "main",
-          "deliveredAt": "2026-08-15",
-          "updatedAt": "2026-08-15",
-          "hidden": true
-        }
-      ]
+      "items": []
     }
   ]
 }

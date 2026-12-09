@@ -12,7 +12,7 @@
       let job=await response.json();
       while(job.running){await new Promise(resolve=>setTimeout(resolve,1200));response=await fetch('/__local/sync',{cache:'no-store'});if(!response.ok)throw new Error('同步状态读取失败');job=await response.json();}
       if(!job.result?.ok)throw new Error(job.result?.error||'同步未完成');
-      await load();document.getElementById('refresh-requirements').click();
+      await load();await window.refreshMeetingRecords?.();document.getElementById('refresh-requirements').click();
       status.textContent='';status.hidden=true;
     }catch(error){status.hidden=false;status.textContent='更新失败，上一版预览仍保留。'+error.message;}
     finally{busy=false;button.disabled=false;button.classList.remove('is-syncing');label.textContent='刷新';}

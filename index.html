@@ -74,10 +74,70 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
   .tool-btn:hover { background: #f9fafb; }
   .tool-btn.primary { background: #111827; color: #fff; border-color: #111827; }
 
-  .overview-tabs { display:flex; gap:24px; margin:0 0 20px; border-bottom:1px solid #dce2e9; position:sticky; top:var(--topbar-height,68px); z-index:49; background:#f4f5f7; }
+  .overview-tabs { display:flex; gap:24px; margin:0 0 20px; padding-left:28px; border-bottom:1px solid #dce2e9; position:sticky; top:var(--topbar-height,68px); z-index:49; background:#f4f5f7; }
   .overview-tab { min-height:42px; padding:0 2px; border:0; border-bottom:2px solid transparent; background:none; color:#657186; font-size:14px; font-family:inherit; font-weight:600; cursor:pointer; }
   .overview-tab[aria-selected="true"] { border-bottom-color:#bd2434; color:#b51d2e; }
   .overview-tab:hover { color:#b51d2e; }
+  .prototype-stage-bar { position:sticky; top:calc(var(--topbar-height, 68px) + 43px); z-index:48; background:#fff; }
+  .prototype-stage-tabs { display:flex; gap:24px; padding-left:28px; overflow-x:auto; border-bottom:1px solid #e1e5eb; background:#fff; scrollbar-width:thin; }
+  .prototype-stage-tab { display:inline-flex; align-items:center; gap:7px; flex:none; min-height:48px; padding:0 2px; border:0; border-bottom:2px solid transparent; background:transparent; color:#4b5563; font:500 14px system-ui,sans-serif; white-space:nowrap; cursor:pointer; }
+  .prototype-stage-tab[aria-selected="true"] { color:#1677ff; border-bottom-color:#1677ff; font-weight:600; }
+  .prototype-stage-count { display:inline-block; min-width:20px; padding:1px 6px; border-radius:10px; background:#eef1f5; color:#657186; font-size:11px; font-weight:600; line-height:18px; text-align:center; }
+  .prototype-stage-tab[aria-selected="true"] .prototype-stage-count { background:#e7f1ff; color:#1677ff; }
+  .prototype-stage-tab:hover { color:#1677ff; }
+  .prototype-stage-tab:focus-visible { outline:2px solid #1677ff; outline-offset:-4px; }
+  .prototype-filters { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:14px 0; }
+  .prototype-filters .search-box { width:280px; background:#fff; }
+  .prototype-filters select { width:180px; height:34px; padding:0 10px; border:1px solid #d9dfe7; border-radius:5px; background:#fff; color:#374151; font:13px system-ui,sans-serif; }
+  .prototype-filters .tool-btn { border-radius:5px; }
+  .prototype-table-wrap { overflow-x:auto; border:1px solid #e5e7eb; border-radius:8px; background:#fff; }
+  .prototype-table { width:100%; min-width:980px; border-collapse:collapse; table-layout:fixed; color:#27364b; font-family:inherit; font-size:13px; font-weight:400; }
+  .prototype-table th,.prototype-table td { padding:12px 14px; border-bottom:1px solid #e9edf2; text-align:left; vertical-align:middle; line-height:1.5; }
+  .prototype-table .prototype-stage-gap td { height:14px; padding:0; border:0; background:#f4f5f7; }
+  .prototype-table th { background:#f8f9fb; color:#4b5563; font-size:13px; font-weight:600; white-space:nowrap; }
+  .prototype-table tr:last-child td { border-bottom:0; }
+  .prototype-table tbody tr:hover { background:#f8fbff; }
+  .prototype-table th:nth-child(1) { width:18%; }
+  .prototype-table th:nth-child(2) { width:41%; }
+  .prototype-table th:nth-child(3) { width:11%; }
+  .prototype-table th:nth-child(4) { width:14%; }
+  .prototype-table th:nth-child(5) { width:16%; }
+  .prototype-project { white-space:nowrap; }
+  .prototype-project-label,.prototype-stage-label { display:inline-block; padding:2px 7px; border:1px solid #dce5ef; border-radius:3px; background:#f8fafc; color:#52627a; font-size:12px; font-weight:400; line-height:1.5; }
+  .prototype-project-label[data-project="普通话科"] { background:#f5faf9; color:#52627a; border-color:#d8e8e5; }
+  .prototype-project-label[data-project="中文科"] { background:#fdf8fa; color:#52627a; border-color:#f0e0e5; }
+  .prototype-project-label[data-project="中文路"] { background:#fbf9f6; color:#52627a; border-color:#eadfd5; }
+  .prototype-project-label[data-project="DSE"] { background:#fafbf5; color:#52627a; border-color:#e4e9d3; }
+  .prototype-project-label[data-project="未分类"] { background:#f7f9fb; color:#52627a; border-color:#e0e6ed; }
+  .prototype-title { color:#202d40; font-weight:600; overflow-wrap:anywhere; }
+  .prototype-table[data-color-mode="stage"] tbody tr[data-stage="ready-for-development"] td { background:#e0edff; }
+  .prototype-table[data-color-mode="stage"] tbody tr[data-stage="ready-development"] td { background:#dff0e4; }
+  .prototype-table[data-color-mode="stage"] tbody tr[data-stage="in-review"] td { background:#ffedc8; }
+  .prototype-table[data-color-mode="project"] tbody tr[data-project="普通话科"] td { background:#dff2ef; }
+  .prototype-table[data-color-mode="project"] tbody tr[data-project="中文科"] td { background:#f9e6ee; }
+  .prototype-table[data-color-mode="project"] tbody tr[data-project="中文路"] td { background:#fae8dc; }
+  .prototype-table[data-color-mode="project"] tbody tr[data-project="DSE"] td { background:#eef2dc; }
+  .prototype-table[data-color-mode="project"] tbody tr[data-project="未分类"] td { background:#edf0f4; }
+  .prototype-title a { color:#202d40; text-decoration:none; }
+  .prototype-title a:hover { text-decoration:underline; }
+  .prototype-title a:focus-visible { outline:2px solid #1677ff; outline-offset:3px; }
+  .prototype-link { color:#426588; font-weight:400; text-decoration:none; white-space:nowrap; }
+  .prototype-link:hover { text-decoration:underline; }
+  .prototype-updated { color:#475569; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .prototype-stage-label[data-stage="ready-for-development"] { border-color:#bdd5ff; color:#1761bb; background:#f1f6ff; }
+  .prototype-stage-label[data-stage="ready-development"] { border-color:#c9d9c5; color:#357446; background:#f4faf2; }
+  .prototype-stage-label[data-stage="in-review"] { border-color:#f1d69d; color:#9a6610; background:#fffbf1; }
+  .prototype-stage-label[data-stage="pending-review"] { border-color:#d9dce5; color:#596579; background:#f8f9fb; }
+  .prototype-stage-note { display:block; margin-top:3px; color:#b42330; font-size:11px; }
+  .prototype-empty { padding:34px 16px !important; text-align:center !important; color:#687386; }
+  @media(max-width:700px) { .prototype-stage-tabs { gap:18px; } .prototype-filters .search-box { flex:1 1 100%; width:100%; } .prototype-filters select { flex:1 1 140px; width:auto; } }
+  .meeting-filters { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin:0 0 16px; }
+  .meeting-filter { display:flex; align-items:center; gap:8px; color:#52627a; font-size:13px; font-weight:600; }
+  .meeting-filter select,.meeting-filter input { height:36px; padding:0 12px; border:1px solid #dce2e9; border-radius:8px; background:#fff; color:#202d40; font:400 13px system-ui,sans-serif; }
+  .meeting-filter select { min-width:156px; cursor:pointer; }
+  .meeting-filter input { width:260px; min-width:0; }
+  .meeting-filter input::placeholder { color:#9ca3af; }
+  .meeting-filter select:focus-visible,.meeting-filter input:focus-visible { outline:2px solid #b92333; outline-offset:2px; }
   .meeting-table-wrap { overflow-x:auto; background:#fff; border:1px solid #e3e6eb; border-radius:12px; box-shadow:0 2px 8px rgba(20,34,55,.04); }
   .meeting-table { width:100%; min-width:540px; border-collapse:collapse; table-layout:fixed; }
   .meeting-table th,.meeting-table td { padding:15px 20px; border-bottom:1px solid #edf0f3; text-align:left; vertical-align:middle; line-height:1.5; }
@@ -91,7 +151,7 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
   .meeting-table a { color:#b51d2e; font-weight:600; text-decoration:none; white-space:nowrap; }
   .meeting-table a:hover { text-decoration:underline; }
   .meeting-table .meeting-state { padding:28px 20px; color:#687386; text-align:center; font-weight:400; }
-  @media(max-width:700px) { .meeting-table th,.meeting-table td { padding:13px 14px; } .meeting-table th:first-child { width:130px; } .meeting-table th:last-child { width:110px; } }
+  @media(max-width:700px) { .meeting-filter:last-child { flex:1 1 100%; } .meeting-filter input { flex:1; width:100%; } .meeting-table th,.meeting-table td { padding:13px 14px; } .meeting-table th:first-child { width:130px; } .meeting-table th:last-child { width:110px; } }
 
   /* ── 主体 ── */
   main {
@@ -313,6 +373,7 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
     color: #9ca3af; font-size: 13px;
   }
   .empty-icon { font-size: 32px; margin-bottom: 8px; opacity: .5; }
+  .empty a { display:inline-block; margin-top:12px; color:#b51d2e; font-weight:600; }
 
   /* ── 底部说明 ── */
   footer {
@@ -431,9 +492,6 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
     <div class="brand-copy"><span class="brand-text">中文路需求原型汇总</span><span class="brand-hint">查看前请刷新，获取最新原型</span></div>
   </div>
   <div class="topbar-tools">
-    <div class="search-box">
-      <input id="search" type="search" placeholder="搜索需求标题" />
-    </div>
     <button id="sync-local" class="tool-btn" type="button" aria-label="刷新原型汇总" title="刷新原型汇总"><svg class="sync-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span class="sync-label">刷新</span></button>
     <button id="home-logout" class="tool-btn" type="button" hidden>退出登录</button>
   </div>
@@ -442,7 +500,7 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
 <main>
   <p id="local-sync-status" role="status" hidden style="color:#52627a;line-height:1.6;overflow-wrap:anywhere"></p>
   <nav class="overview-tabs" aria-label="汇总内容">
-    <button id="tab-prototypes" class="overview-tab" type="button" aria-selected="true" aria-controls="timeline">原型汇总</button>
+    <button id="tab-prototypes" class="overview-tab" type="button" aria-selected="true" aria-controls="prototype-panel">原型汇总</button>
     <button id="tab-meetings" class="overview-tab" type="button" aria-selected="false" aria-controls="meeting-panel" hidden>会议记录</button>
   </nav>
   <section id="requirements-panel" aria-label="需求更新记录" hidden>
@@ -450,9 +508,22 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
     <div id="requirements-content"></div>
   </section>
 
-  <div id="timeline"></div>
+  <section id="prototype-panel" aria-label="原型汇总">
+    <div class="prototype-stage-bar"><nav id="prototype-stage-tabs" class="prototype-stage-tabs" aria-label="按阶段筛选原型"></nav></div>
+    <div class="prototype-filters" role="search" aria-label="筛选原型">
+      <div class="search-box"><input id="search" type="search" placeholder="搜索需求标题" aria-label="搜索需求标题"></div>
+      <select id="prototype-project" aria-label="筛选项目分类"><option value="">全部项目</option></select>
+      <select id="prototype-month" aria-label="筛选迭代月份" hidden><option value="">全部月份</option></select>
+      <button id="prototype-reset" class="tool-btn" type="button">重置</button>
+    </div>
+    <div id="timeline" class="prototype-table-wrap" aria-live="polite"></div>
+  </section>
 
   <section id="meeting-panel" aria-label="会议记录" hidden>
+    <div class="meeting-filters" role="search" aria-label="筛选会议记录">
+      <label class="meeting-filter" for="meeting-month">月份 <select id="meeting-month"><option value="">全部月份</option></select></label>
+      <label class="meeting-filter" for="meeting-title-search">标题 <input id="meeting-title-search" type="search" placeholder="搜索会议标题" autocomplete="off"></label>
+    </div>
     <div class="meeting-table-wrap">
       <table class="meeting-table" aria-label="会议记录列表">
         <thead><tr><th scope="col">日期</th><th scope="col">标题</th><th scope="col">打开记录</th></tr></thead>
@@ -544,204 +615,242 @@ const STATUS_LABEL = {
 };
 
 const BUSINESS_CATEGORIES = ['普通话科', '中文科', '中文路', 'DSE'];
-const HISTORY_PROJECTS = ['中文科', '中文路'];
-const CATEGORY_COLORS = ['#7097be', '#7b9d8b', '#b19a72', '#9789b7', '#94a3b8'];
-function businessCategory(item) {
-  const pathCategory = (item.localSource || '').split('/')[1];
-  if (BUSINESS_CATEGORIES.includes(pathCategory)) return pathCategory;
+const STAGE_ORDER = ['ready-development', 'ready-for-development', 'in-review', 'iteration-history', 'pending-review'];
+const FOCUS_STAGE_IDS = new Set(['ready-development', 'ready-for-development', 'in-review']);
+const PROJECT_ORDER = [...BUSINESS_CATEGORIES, '未分类'];
+let config = null;
+let searchQuery = '';
+let selectedStage = 'focus';
+let projectFilter = '';
+let historyMonth = '';
+
+function requirementTitle(item) {
+  return item.folderName || item.title || '未命名需求';
+}
+function requirementDate(item) {
+  return /^\d{4}-\d{2}-\d{2}/.test(item.createdAt || '') ? item.createdAt : '';
+}
+function stageLabel(group) {
+  return (group.displayTitle || group.title || '').replace(/^[^\d]*/, '').trim();
+}
+function projectFor(item, group) {
+  const parts = (item.localSource || '').split('/');
+  if (group.id === 'iteration-history') return ['中文科', '中文路'].includes(parts[2]) ? parts[2] : '未分类';
+  if (BUSINESS_CATEGORIES.includes(parts[1])) return parts[1];
   return BUSINESS_CATEGORIES.includes(item.businessCategory) ? item.businessCategory : '未分类';
 }
-function categoryOrder(items) {
-  const names = new Set(items.filter(item => !item.hidden).map(businessCategory));
-  return [...names].sort((a, b) => {
-    if (a === '未分类') return 1;
-    if (b === '未分类') return -1;
-    return a.localeCompare(b, 'zh-CN');
+function monthFor(item) {
+  const month = (item.localSource || '').split('/')[1];
+  return /^\d{4}\.\d{2}$/.test(month || '') ? month : '';
+}
+function allRows() {
+  if (!config) return [];
+  return STAGE_ORDER.flatMap(id => {
+    const group = config.groups.find(group => group.id === id);
+    if (!group || group.hidden) return [];
+    const items = group.items.filter(item => item.hidden !== true);
+    items.sort((a, b) => {
+      if (id === 'iteration-history') {
+        const monthOrder = monthFor(b).localeCompare(monthFor(a));
+        if (monthOrder) return monthOrder;
+      }
+      if (['ready-for-development', 'ready-development', 'pending-review'].includes(id)) {
+        return requirementTitle(a).localeCompare(requirementTitle(b), 'zh-CN', { numeric: true });
+      }
+      return requirementDate(b).localeCompare(requirementDate(a)) ||
+        requirementTitle(a).localeCompare(requirementTitle(b), 'zh-CN', { numeric: true });
+    });
+    return items.map(item => ({ item, group }));
   });
 }
-let config = null;
-let searchQuery = "";
-let historyProject = 'all';
-
-function historyProjectFor(item) {
-  const parts = (item.localSource || '').split('/');
-  return parts[0] === '04 迭代记录' && HISTORY_PROJECTS.includes(parts[2]) ? parts[2] : '未分类';
+function matchesSelectedStage(group) {
+  return selectedStage === 'focus' ? FOCUS_STAGE_IDS.has(group.id) : group.id === selectedStage;
 }
-
-async function load() {
-  const res = await fetch("menu-config.json", { cache: "no-cache" });
-  config = await res.json();
-  const order = ['ready-development', 'ready-for-development', 'in-review', 'iteration-history', 'pending-review'];
-  const rank = g => order.includes(g.id) ? order.indexOf(g.id) : order.length;
-  config.groups = config.groups.map(g => ({ ...g, expanded: g.expanded === true }))
-    .sort((a, b) => rank(a) - rank(b));
-  config.groups.forEach(g => { if (['ready-development', 'ready-for-development', 'pending-review'].includes(g.id)) g.categoryOrder = categoryOrder(g.items); });
-  render();
-  window.dispatchEvent(new CustomEvent("prototype-config", {detail:config}));
-}
-
-function render() {
-  renderTimeline();
-}
-
-function requirementDate(item) {
-  return /^\d{4}-\d{2}-\d{2}/.test(item.createdAt || "") ? item.createdAt : "";
-}
-function requirementTitle(item) {
-  return item.folderName || item.title;
-}
-function newestFirst(a, b) {
-  return requirementDate(b).localeCompare(requirementDate(a));
-}
-function folderNameFirst(a, b) {
-  return requirementTitle(a).localeCompare(requirementTitle(b), 'zh-CN', { numeric: true });
-}
-
-function matchesFilter(item) {
-  // 临时隐藏的需求不出现在目录或搜索结果中；保留配置便于恢复。
-  if (item.hidden === true) return false;
-  // 仅按卡片实际显示的需求标题搜索。
-  if (searchQuery) {
-    const q = searchQuery.toLowerCase();
-    if (!requirementTitle(item).toLowerCase().includes(q)) return false;
-  }
-  return true;
-}
-
-function renderGroupItems(group) {
-  if (!group.items.length) return `<p class="req-subtitle">暂无原型</p>`;
-  if (['ready-development', 'ready-for-development', 'pending-review'].includes(group.id)) {
-    const categories = (group.categoryOrder || categoryOrder(group.items))
-      .filter(name => group.items.some(item => businessCategory(item) === name));
-    const layout = categories.length <= 2 ? 'is-horizontal' : 'is-vertical';
-    return `<div class="category-grid ${layout}">${categories.map(name => {
-      const items = group.items.filter(item => businessCategory(item) === name);
-      const color = CATEGORY_COLORS[BUSINESS_CATEGORIES.includes(name) ? BUSINESS_CATEGORIES.indexOf(name) : 4];
-      const panelWidth = 20 + items.length * 320 + Math.max(0, items.length - 1) * 10;
-      return `<section class="category-panel" aria-label="${name}" style="--category-color:${color};--panel-width:${panelWidth}px">
-        <h2 class="category-title"><span class="category-dot" aria-hidden="true"></span>${name}<span class="category-count">${items.length} 项</span></h2>
-        <div class="req-grid">${items.map(renderCard).join('')}</div>
-      </section>`;
-    }).join('')}</div>`;
-  }
-  if (group.id !== 'iteration-history') {
-    return `<div class="req-grid">${group.items.map(renderCard).join('')}</div>`;
-  }
-  const filters = `<div class="history-project-filter" role="group" aria-label="按项目筛选迭代记录">${[
-    ['all', '全部项目'], ...HISTORY_PROJECTS.map(name => [name, name])
-  ].map(([value, label]) => `<button type="button" data-history-project="${value}" aria-pressed="${historyProject === value}">${label}</button>`).join('')}</div>`;
-  const months = new Map();
-  for (const item of group.items) {
-    const month = (item.localSource || '').split('/')[1];
-    const key = /^\d{4}\.\d{2}$/.test(month || '') ? month : '未分类';
-    if (!months.has(key)) months.set(key, []);
-    months.get(key).push(item);
-  }
-  return filters + ([...months.keys()].sort((a, b) => b.localeCompare(a)).map(month => `
-    <details class="month-group" open>
-      <summary>${month} · ${months.get(month).length} 项</summary>
-      <div class="history-category-list">${[...HISTORY_PROJECTS, '未分类'].map(project => {
-        const items = months.get(month).filter(item => historyProjectFor(item) === project);
-        return items.length ? `<details class="history-category" open>
-          <summary>${project} · ${items.length} 项</summary>
-          <div class="req-grid">${items.sort(newestFirst).map(renderCard).join('')}</div>
-        </details>` : '';
-      }).join('')}</div>
-    </details>`).join('') || '<p class="req-subtitle">该项目暂无迭代记录</p>');
-}
-
-const cardResizeObserver = new ResizeObserver(entries => {
-  for (const entry of entries) fitCardTitle(entry.target);
-});
-function fitCardTitle(card) {
-  const title = card.querySelector('.req-title');
-  if (!title || !title.clientWidth) return;
-  title.style.display = 'block';
-  title.style.maxHeight = 'none';
-  title.style.fontSize = '16px';
-  // Long titles become smaller before the final two-line ellipsis.
-  if (title.scrollHeight > 22) title.style.fontSize = '14px';
-  for (let size = 13; title.scrollHeight > 43 && size >= 12; size--) {
-    title.style.fontSize = `${size}px`;
-  }
-  title.style.display = '';
-  title.style.maxHeight = '';
-  title.title = title.textContent;
-}
-
-function renderTimeline() {
-  cardResizeObserver.disconnect();
-  const wrap = document.getElementById("timeline");
-  const matchedGroups = config.groups
-    .map(g => ({ ...g, items: g.items.filter(item => matchesFilter(item) &&
-      (g.id !== 'iteration-history' || historyProject === 'all' || historyProjectFor(item) === historyProject)).sort(
-      ['ready-development', 'ready-for-development', 'pending-review'].includes(g.id) ? folderNameFirst : newestFirst
-    ) }))
-    .filter(g => !g.hidden && (g.items.length > 0 || (g.showEmpty && !searchQuery)));
-
-  if (matchedGroups.length === 0) {
-    wrap.innerHTML = `<div class="empty">
-      <div class="empty-icon">📭</div>
-      没有匹配的需求。试试调整搜索词。
-    </div>`;
-    return;
-  }
-
-  wrap.innerHTML = matchedGroups.map(g => {
-    const itemsHtml = renderGroupItems(g);
-    return `
-      <section class="time-group ${g.expanded ? "expanded" : ""} color-${g.color || "blue"}" data-group-id="${g.id}">
-        <div class="time-head" onclick="toggleGroup(this.parentElement)">
-          <span class="caret">▶</span>
-          <span class="time-title">
-            ${g.displayTitle || g.title}${g.displayNote ? `<span class="time-note">${g.displayNote}</span>` : ''}
-            <span class="badge">${g.items.length} 项</span>
-          </span>
-          <span class="time-meta">${g.subtitle}</span>
-        </div>
-        <div class="time-body">
-          ${itemsHtml}
-        </div>
-      </section>
-    `;
-  }).join("");
-  wrap.querySelectorAll(".req-card").forEach(card => cardResizeObserver.observe(card));
-  wrap.querySelectorAll("[data-history-project]").forEach(button => button.addEventListener("click", () => {
-    historyProject = button.dataset.historyProject;
-    renderTimeline();
+function renderStageTabs() {
+  const tabs = document.getElementById('prototype-stage-tabs');
+  const groups = STAGE_ORDER.map(id => config.groups.find(group => group.id === id)).filter(group => group && !group.hidden);
+  const definitions = [{ id: 'focus', label: '重点', count: allRows().filter(({ group }) => FOCUS_STAGE_IDS.has(group.id)).length },
+    ...groups.map(group => ({ id: group.id, label: stageLabel(group), count: group.items.filter(item => item.hidden !== true).length }))];
+  tabs.replaceChildren(...definitions.map(definition => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'prototype-stage-tab';
+    const label = document.createElement('span');
+    label.textContent = definition.label;
+    const count = document.createElement('span');
+    count.className = 'prototype-stage-count';
+    count.textContent = String(definition.count);
+    button.append(label, count);
+    button.setAttribute('aria-label', definition.label + ' ' + definition.count + ' 条');
+    button.setAttribute('aria-selected', String(selectedStage === definition.id));
+    button.addEventListener('click', () => {
+      selectedStage = definition.id;
+      render();
+    });
+    return button;
   }));
 }
+function updateFilterOptions() {
+  const rows = allRows();
+  const projects = new Set(rows.filter(({ group }) => matchesSelectedStage(group))
+    .map(({ item, group }) => projectFor(item, group)));
+  const projectSelect = document.getElementById('prototype-project');
+  projectSelect.replaceChildren(new Option('全部项目', ''), ...PROJECT_ORDER.filter(project => projects.has(project))
+    .map(project => new Option(project, project)));
+  if (!projects.has(projectFilter)) projectFilter = '';
+  projectSelect.value = projectFilter;
 
-function toggleGroup(group) {
-  group.classList.toggle("expanded");
-  const source = config.groups.find(item => item.id === group.dataset.groupId);
-  if (source) source.expanded = group.classList.contains("expanded");
+  const monthSelect = document.getElementById('prototype-month');
+  const months = [...new Set(rows.filter(({ group }) => group.id === 'iteration-history')
+    .map(({ item }) => monthFor(item)).filter(Boolean))].sort().reverse();
+  monthSelect.replaceChildren(new Option('全部月份', ''), ...months.map(month =>
+    new Option(month.replace('.', '年') + '月', month)));
+  if (!months.includes(historyMonth)) historyMonth = '';
+  monthSelect.value = historyMonth;
+  monthSelect.hidden = selectedStage !== 'iteration-history';
 }
-
-function renderCard(item) {
-  const previewDisabled = !item.previewUrl || item.previewUrl === "#";
-  const previewHtml = previewDisabled
-    ? `<span class="req-link disabled">原型未上传</span>`
-    : `<a class="req-link primary" href="${item.previewUrl}" target="_blank">原型 ↗</a>`;
-
-  return `
-    <div class="req-card">
-      <div class="req-card-head">
-        <h3 class="req-title">${requirementTitle(item)}</h3>
-        ${previewHtml}
-      </div>
-      <div class="req-meta">更新 ${item.updatedAt}</div>
-    </div>
-  `;
+function renderTable() {
+  const wrap = document.getElementById('timeline');
+  const table = document.createElement('table');
+  table.className = 'prototype-table';
+  table.dataset.colorMode = selectedStage === 'focus' ? 'stage' : 'project';
+  table.setAttribute('aria-label', '需求原型列表');
+  const head = document.createElement('thead');
+  const headingRow = document.createElement('tr');
+  for (const heading of ['阶段', '需求（名称可点击）', '原型', '项目分类', '更新']) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = heading;
+    headingRow.append(cell);
+  }
+  head.append(headingRow);
+  const body = document.createElement('tbody');
+  const rows = allRows().filter(({ item, group }) =>
+    matchesSelectedStage(group) &&
+    (!projectFilter || projectFor(item, group) === projectFilter) &&
+    (!searchQuery || requirementTitle(item).toLocaleLowerCase().includes(searchQuery)) &&
+    (selectedStage !== 'iteration-history' || !historyMonth || monthFor(item) === historyMonth));
+  if (selectedStage !== 'focus') {
+    rows.sort((a, b) => PROJECT_ORDER.indexOf(projectFor(a.item, a.group)) -
+      PROJECT_ORDER.indexOf(projectFor(b.item, b.group)));
+  }
+  if (!rows.length) {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = 5;
+    cell.className = 'prototype-empty';
+    cell.textContent = '没有符合条件的需求，请调整筛选条件。';
+    row.append(cell);
+    body.append(row);
+  }
+  let previousStage = null;
+  for (const { item, group } of rows) {
+    if (selectedStage === 'focus' && previousStage && previousStage !== group.id) {
+      const gap = document.createElement('tr');
+      gap.className = 'prototype-stage-gap';
+      gap.setAttribute('aria-hidden', 'true');
+      const space = document.createElement('td');
+      space.colSpan = 5;
+      gap.append(space);
+      body.append(gap);
+    }
+    previousStage = group.id;
+    const row = document.createElement('tr');
+    row.dataset.stage = group.id;
+    row.dataset.project = projectFor(item, group);
+    const title = document.createElement('td');
+    title.className = 'prototype-title';
+    title.title = requirementTitle(item);
+    const project = document.createElement('td');
+    project.className = 'prototype-project';
+    const projectLabel = document.createElement('span');
+    projectLabel.className = 'prototype-project-label';
+    projectLabel.dataset.project = row.dataset.project;
+    projectLabel.textContent = projectLabel.dataset.project;
+    project.append(projectLabel);
+    const preview = document.createElement('td');
+    let url = null;
+    try { url = new URL(item.previewUrl, location.href); } catch (_) {}
+    if (item.previewUrl && item.previewUrl !== '#' && url && /^https?:$/.test(url.protocol)) {
+      const titleLink = document.createElement('a');
+      titleLink.href = url.href;
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener noreferrer';
+      titleLink.textContent = requirementTitle(item);
+      title.append(titleLink);
+      const link = document.createElement('a');
+      link.className = 'prototype-link';
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = '原型 →';
+      link.setAttribute('aria-label', '在新标签页打开原型：' + requirementTitle(item));
+      preview.append(link);
+    } else {
+      title.textContent = requirementTitle(item);
+      preview.textContent = '原型未上传';
+    }
+    const updated = document.createElement('td');
+    updated.className = 'prototype-updated';
+    updated.textContent = item.updatedAt || '—';
+    const stage = document.createElement('td');
+    const label = document.createElement('span');
+    label.className = 'prototype-stage-label';
+    label.dataset.stage = group.id;
+    label.textContent = stageLabel(group);
+    stage.append(label);
+    if (group.displayNote) {
+      const note = document.createElement('small');
+      note.className = 'prototype-stage-note';
+      note.textContent = group.displayNote;
+      stage.append(note);
+    }
+    row.append(stage, title, preview, project, updated);
+    body.append(row);
+  }
+  table.append(head, body);
+  wrap.replaceChildren(table);
 }
-
-// 搜索框监听
-document.getElementById("search").addEventListener("input", e => {
-  searchQuery = e.target.value.trim();
-  renderTimeline();
+function render() {
+  if (!config) return;
+  renderStageTabs();
+  updateFilterOptions();
+  renderTable();
+}
+async function load() {
+  if (location.protocol === 'file:') {
+    document.getElementById('timeline').textContent = '本地文件无法读取原型目录，请打开局域网汇总页。';
+    return;
+  }
+  const response = await fetch('menu-config.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error('原型目录不可用');
+  config = await response.json();
+  render();
+  window.dispatchEvent(new CustomEvent('prototype-config', { detail: config }));
+}
+document.getElementById('search').addEventListener('input', event => {
+  searchQuery = event.target.value.trim().toLocaleLowerCase();
+  renderTable();
 });
-
-load().catch(() => { document.getElementById("requirements-sync").textContent="原型目录读取失败，请刷新重试。"; });
+document.getElementById('prototype-project').addEventListener('change', event => {
+  projectFilter = event.target.value;
+  renderTable();
+});
+document.getElementById('prototype-month').addEventListener('change', event => {
+  historyMonth = event.target.value;
+  renderTable();
+});
+document.getElementById('prototype-reset').addEventListener('click', () => {
+  selectedStage = 'focus';
+  projectFilter = '';
+  historyMonth = '';
+  searchQuery = '';
+  document.getElementById('search').value = '';
+  render();
+});
+load().catch(() => {
+  document.getElementById('timeline').textContent = '原型目录读取失败，请刷新重试。';
+});
 </script>
 <script type="module" src="./assets/requirements.js"></script>
 <script src="./assets/meeting-records.js"></script>
