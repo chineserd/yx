@@ -240,6 +240,7 @@ body.primary-embedded .primary-export-progress small{display:block;margin-top:7p
 body.primary-embedded .analysis-grid>div:first-child{display:block!important}
 .primary-print-counts{margin:0 0 10px!important;padding:4px 0;color:#52657c;font:12px/1.5 "PingFang TC","Microsoft JhengHei",sans-serif}
 .primary-download-badge{font-style:normal}
+.table-demand-badge.demand-v2{border-color:#b9cef6;background:#edf4ff;color:#2456b8;white-space:nowrap}
 
 /* 小學報告下載：沿用原稿和評語資料，套用新版 PDF 的紙張層次。 */
 body.primary-embedded .report-sheet{position:relative;background:#fff;padding:40px 46px 45px;outline:0}

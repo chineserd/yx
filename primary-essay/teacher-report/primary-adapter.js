@@ -7,6 +7,7 @@ if (primaryReportContext) {
   let primaryStudent = primaryReportInitial.student;
   let printAllReports = false;
   const expandedPrimaryRules = new Set();
+  const viewSettingsButton = '<button class="primary-open-settings" type="button">查看教學設定 <span class="table-demand-badge demand-v2">需求V2</span></button>';
   const send = (type, extra = {}) => parent.postMessage({ type, ...extra }, location.origin);
   const fullFor = (task) => (task?.scoringDimensions || primaryReportContext.scoringPlans?.[task?.scoringPlan]?.dimensions || primaryReportContext.scoringPlans?.general?.dimensions || []).reduce((sum, item) => sum + Number(item.max || 0), 0);
   const sourceFor = (task) => task?.scoringDimensions || primaryReportContext.scoringPlans?.[task?.scoringPlan]?.dimensions || primaryReportContext.scoringPlans?.general?.dimensions || [];
@@ -153,11 +154,11 @@ if (primaryReportContext) {
     if (!typoRow) return;
     const shortfall = shortfallFor();
     typoRow.classList.add("primary-rule-dimension");
-    typoRow.innerHTML = `<div class="dimension-header"><label for="primary-typo-deduction">錯別字扣分</label><div class="dimension-numbers"><input id="primary-typo-deduction" type="number" min="0" max="5" step="1" value="${scoreDraft.typoDeduction || 0}" aria-label="錯別字扣分"><small>/ 5 分</small><em class="primary-inline-demand">需求</em></div><small class="primary-candidate-count">疑似錯別字 <strong>${primaryStudent?.typoCount ?? 0}</strong> 字</small><button type="button" class="primary-rule-toggle" data-primary-rule="typo" aria-controls="primary-typo-rules" aria-label="展開錯別字扣分規則" aria-expanded="${expandedPrimaryRules.has("typo")}">${expandedPrimaryRules.has("typo") ? "⌃" : "⌄"}</button></div><div id="primary-typo-rules" class="primary-rule-body" ${expandedPrimaryRules.has("typo") ? "" : "hidden"}><div class="primary-rule-inline"><span>同字重複只算一次，老師可調整。</span><button class="primary-open-settings" type="button">查看教學設定</button></div></div>`;
+    typoRow.innerHTML = `<div class="dimension-header"><label for="primary-typo-deduction">錯別字扣分</label><div class="dimension-numbers"><input id="primary-typo-deduction" type="number" min="0" max="5" step="1" value="${scoreDraft.typoDeduction || 0}" aria-label="錯別字扣分"><small>/ 5 分</small><em class="primary-inline-demand">需求</em></div><small class="primary-candidate-count">疑似錯別字 <strong>${primaryStudent?.typoCount ?? 0}</strong> 字</small><button type="button" class="primary-rule-toggle" data-primary-rule="typo" aria-controls="primary-typo-rules" aria-label="展開錯別字扣分規則" aria-expanded="${expandedPrimaryRules.has("typo")}">${expandedPrimaryRules.has("typo") ? "⌃" : "⌄"}</button></div><div id="primary-typo-rules" class="primary-rule-body" ${expandedPrimaryRules.has("typo") ? "" : "hidden"}><div class="primary-rule-inline"><span>同字重複只算一次，老師可調整。</span>${viewSettingsButton}</div></div>`;
     if (shortfall != null) {
       const wordRow = document.createElement("section");
       wordRow.className = "score-dimension primary-rule-dimension primary-word-dimension";
-      wordRow.innerHTML = `<div class="dimension-header"><label for="primary-short-deduction">字數不足扣分</label><div class="dimension-numbers"><input id="primary-short-deduction" type="number" value="${scoreDraft.shortDeduction || 0}" aria-label="字數不足扣分" aria-readonly="true" readonly><small>分</small><em class="primary-inline-demand">需求</em></div><small class="primary-candidate-count">${shortfall ? `還差 <strong>${shortfall}</strong> 字` : "已達字數要求"}</small><button type="button" class="primary-rule-toggle" data-primary-rule="short" aria-controls="primary-short-rules" aria-label="展開字數不足扣分規則" aria-expanded="${expandedPrimaryRules.has("short")}">${expandedPrimaryRules.has("short") ? "⌃" : "⌄"}</button></div><div id="primary-short-rules" class="primary-rule-body" ${expandedPrimaryRules.has("short") ? "" : "hidden"}><div class="primary-rule-inline primary-word-rule-inline"><span>已寫 ${Number(primaryStudent.wordCount)} 字／最低要求 ${wordMinimum(primaryTask)} 字</span><button class="primary-open-settings" type="button">查看教學設定</button></div></div>`;
+      wordRow.innerHTML = `<div class="dimension-header"><label for="primary-short-deduction">字數不足扣分</label><div class="dimension-numbers"><input id="primary-short-deduction" type="number" value="${scoreDraft.shortDeduction || 0}" aria-label="字數不足扣分" aria-readonly="true" readonly><small>分</small><em class="primary-inline-demand">需求</em></div><small class="primary-candidate-count">${shortfall ? `還差 <strong>${shortfall}</strong> 字` : "已達字數要求"}</small><button type="button" class="primary-rule-toggle" data-primary-rule="short" aria-controls="primary-short-rules" aria-label="展開字數不足扣分規則" aria-expanded="${expandedPrimaryRules.has("short")}">${expandedPrimaryRules.has("short") ? "⌃" : "⌄"}</button></div><div id="primary-short-rules" class="primary-rule-body" ${expandedPrimaryRules.has("short") ? "" : "hidden"}><div class="primary-rule-inline primary-word-rule-inline"><span>已寫 ${Number(primaryStudent.wordCount)} 字／最低要求 ${wordMinimum(primaryTask)} 字</span>${viewSettingsButton}</div></div>`;
       typoRow.after(wordRow);
     }
     const badge = $("#score-panel .total-badge strong");
@@ -265,7 +266,7 @@ if (primaryReportContext) {
       const percent = item.max ? average / item.max * 100 : 0;
       const color = percent < 50 ? "red" : percent < 70 ? "blue" : "green";
       const label = item.name || item.label;
-      const badge = isPrimaryTask(task) && ["用字", "標點", "書寫"].includes(label) ? '<em class="table-demand-badge primary-overview-field-badge">需求</em>' : "";
+      const badge = isPrimaryTask(task) && ["用字", "標點", "書寫"].includes(label) ? '<em class="table-demand-badge primary-overview-field-badge demand-v2">需求V2</em>' : "";
       return `<div class="dimension-bar ${color}"><div>${esc(label)}${badge} <small>平均: ${Number(percent.toFixed(1))}%</small></div><div class="dimension-track"></div><div class="dimension-counts">平均 ${Number(average.toFixed(1))} / ${item.max}</div></div>`;
     }).join("") : '<p class="primary-no-score">目前沒有已批改作文，暫無維度得分。</p>';
     const radar = $(".radar");
