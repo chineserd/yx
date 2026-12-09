@@ -140,7 +140,7 @@ if (primaryReportContext) {
     const q = $("#student-search").value.trim().toLowerCase();
     const list = records.filter((record) => record.name.toLowerCase().includes(q) || String(record.id).includes(q));
     const full = fullFor(primaryTask);
-    $("#student-rows").innerHTML = list.map((record, index) => `<tr><td>${index + 1}</td><td>${esc(record.name)}</td><td>${totalFor(primaryTask, record)}</td><td>${full}</td><td>${esc(record.submittedAt || "—")}</td><td><span class="status-tag completed">已完成</span></td><td><span class="status-tag completed">已批改</span></td><td><button class="detail-link" data-primary-student="${record.id}">查看詳情</button></td></tr>`).join("") || `<tr><td colspan="8">${records.length ? "沒有符合條件的學生" : "目前沒有學生作文報告"}</td></tr>`;
+    $("#student-rows").innerHTML = list.map((record, index) => `<tr><td>${index + 1}</td><td>${esc(record.name)}</td><td>${totalFor(primaryTask, record)}</td><td>${full}</td><td>${esc(record.submittedAt || "—")}</td><td><span class="status-tag completed">已批改</span></td><td><button class="detail-link" data-primary-student="${record.id}">查看詳情</button></td></tr>`).join("") || `<tr><td colspan="7">${records.length ? "沒有符合條件的學生" : "目前沒有學生作文報告"}</td></tr>`;
   };
   const oldRenderScore = renderScore;
   renderScore = function() {
