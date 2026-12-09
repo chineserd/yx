@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分享赠堂｜统计文案与规则调整</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+<script defer src="/assets/overview-backlink.js"></script>
+</head>
+<body>
+  <header class="review-header">
+    <div><p class="eyebrow">评审中 · 需求点展示</p><h1>分享赠堂｜统计文案与规则调整</h1><p>左侧按确认截图展示页面，右侧对应本次需求点。</p></div>
+    <a href="需求点.md">查看完整需求点</a>
+  </header>
+  <main class="review-layout">
+    <section class="prototype" aria-label="赠课统计页面预览">
+      <nav class="tabs" aria-label="赠课页面"><span>赠课审核</span><strong>赠课统计</strong></nav>
+      <div class="summary-area">
+        <div class="summary-head"><p>学员赠课汇总，累计额度不随筛选变化，当期获赠按筛选区间统计</p><button type="button" class="plain-link" id="helpButton">ⓘ 统计说明</button></div>
+        <div class="stats-cards">
+          <article class="stat-card remaining"><h2>剩余赠课数</h2><strong>275</strong><p>可继续通过分享获得的课次数</p></article>
+          <article class="stat-card lifetime" data-requirement="R05"><h2>累计已获赠堂数</h2><strong>61</strong><p>历史所有已赠堂数累加，跨月不归零</p></article>
+          <article class="stat-card current" data-requirement="R02"><h2>统计时间内已获赠课数</h2><div class="stat-number" data-requirement="R03"><strong id="periodCount">61</strong><span id="periodRangeLabel">（12月1日—12月7日）</span></div><p>默认按当月展示，可修改筛选统计时间<br>内查询已获赠课数累计</p></article>
+          <article class="stat-card expired"><h2>已过期赠课数</h2><strong>2</strong><p>产品过期后未获赠课次数</p></article>
+          <article class="stat-card total"><h2>可获赠课总数</h2><strong>338</strong><p>已购所有产品上限累加</p></article>
+        </div>
+      </div>
+      <form class="filters" id="statsFilters">
+        <div class="filter-row four">
+          <label>学员姓名<input name="name" placeholder="请输入学员姓名"></label>
+          <label>学员编号<input name="code" placeholder="请输入学员编号"></label>
+          <label>所属学管<select name="manager"><option value="">全部学管</option><option>彭分兰</option></select></label>
+          <label>所属顾问<select name="advisor"><option value="">全部顾问</option><option>谢丽莎</option><option>卢行飞</option><option>彭分兰</option></select></label>
+        </div>
+        <div class="filter-row time-row">
+          <div class="date-filter" data-requirement="R01"><span class="filter-label">统计时间</span><select id="periodMode" aria-label="统计时间方式"><option value="custom">自定义</option><option value="week">按周</option><option value="month">按月</option></select><div class="date-pair"><input id="dateStart" type="date" aria-label="开始日期" required><span>～</span><input id="dateEnd" type="date" aria-label="结束日期" required></div></div>
+          <fieldset class="share-status"><legend>当月分享状态</legend><label><input type="radio" name="share" value="all">全部</label><label><input type="radio" name="share" value="shared">已分享</label><label><input type="radio" name="share" value="unshared" checked>未分享</label></fieldset>
+          <label class="remaining-filter">剩余赠课数 &gt;<input name="remaining" type="number" min="0" step="1" placeholder="请输入课次数"></label>
+        </div>
+        <div class="actions" data-requirement="R04"><p id="filterError" data-requirement="R06" role="alert" aria-live="polite"></p><button class="primary" type="submit">查询</button><button type="reset">重置</button></div>
+      </form>
+      <section class="results" aria-label="学员赠课统计列表">
+        <div class="results-head"><strong>学员赠课统计</strong><span id="resultCount"></span></div>
+        <div class="table-scroll"><table><thead><tr><th>学员姓名</th><th>学员编号</th><th>所属学管</th><th>所属顾问</th><th>剩余赠课数</th><th>累计已获赠堂数</th><th>统计时间内已获赠课数</th><th>最近分享月份</th><th>已过期赠课数</th><th>可获赠课总数</th></tr></thead><tbody id="statsRows"></tbody></table></div>
+      </section>
+    </section>
+    <aside class="requirements" aria-label="对应需求卡片">
+      <div class="requirements-heading"><h2>对应需求点</h2><span>点击卡片定位左侧内容</span></div>
+      <button class="req-card" type="button" data-target="R01"><span>R01 · 默认时间</span><strong>默认选「自定义」</strong><p>进入页面时自动填入当月 1 日至今天。例如今天是 12 月 7 日，显示 12 月 1 日—12 月 7 日。</p></button>
+      <button class="req-card" type="button" data-target="R02"><span>R02 · 统计口径</span><strong>按实际赠课到账日期汇总</strong><p>统计所选日期内实际到账的课数，包含开始日和结束日；不等于分享次数。</p></button>
+      <button class="req-card" type="button" data-target="R03"><span>R03 · 卡片展示</span><strong>课数旁显示对应日期</strong><p>标题为「统计时间内已获赠课数」。例如 61（12月1日—12月7日），数字和日期始终属于同一次查询。</p></button>
+      <button class="req-card" type="button" data-target="R04"><span>R04 · 查询联动</span><strong>日期和课数一起更新</strong><p>修改统计时间并点击「查询」后更新卡片。尚未查询时保留上一次结果；重置后回到本月 1 日至今天。</p></button>
+      <button class="req-card" type="button" data-target="R05"><span>R05 · 累计区分</span><strong>历史累计不随日期改变</strong><p>「累计已获赠堂数」保持历史累计。它已包含统计时间内的课数，两项不可相加。</p></button>
+      <button class="req-card" type="button" data-target="R06"><span>R06 · 日期校验</span><strong>无效日期不覆盖结果</strong><p>开始日期晚于结束日期或日期不完整时提示错误，卡片保留上一次成功查询的课数与日期。</p></button>
+      <details class="reference"><summary>查看确认截图</summary><img src="assets/确认截图.png" alt="用户确认的赠课统计截图，标出课数旁日期及下方统计时间"></details>
+    </aside>
+  </main>
+  <dialog id="helpDialog"><div class="dialog-head"><h2>统计说明</h2><button type="button" id="closeHelp" aria-label="关闭">×</button></div><p>统计时间内已获赠课数按实际赠课到账日期计算，包含开始日和结束日。数字旁日期与下方已查询的统计时间一致。</p><p>累计已获赠堂数为历史累计，不随统计时间变化。</p></dialog>
+</body>
+</html>

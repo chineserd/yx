@@ -93,7 +93,7 @@ if (location.hostname === 'chineserd.github.io' && /^\/yx\/(?:index\.html)?$/.te
   .prototype-table-wrap { overflow-x:auto; border:1px solid #e5e7eb; border-radius:8px; background:#fff; }
   .prototype-table { width:100%; min-width:980px; border-collapse:collapse; table-layout:fixed; color:#27364b; font-family:inherit; font-size:13px; font-weight:400; }
   .prototype-table th,.prototype-table td { padding:12px 14px; border-bottom:1px solid #e9edf2; text-align:left; vertical-align:middle; line-height:1.5; }
-  .prototype-table .prototype-stage-gap td { height:14px; padding:0; border:0; background:#f4f5f7; }
+  .prototype-table .prototype-stage-gap td,.prototype-table .prototype-project-gap td { height:14px; padding:0; border:0; background:#f4f5f7; }
   .prototype-table th { background:#f8f9fb; color:#4b5563; font-size:13px; font-weight:600; white-space:nowrap; }
   .prototype-table tr:last-child td { border-bottom:0; }
   .prototype-table tbody tr:hover { background:#f8fbff; }
@@ -664,13 +664,14 @@ function allRows() {
   });
 }
 function matchesSelectedStage(group) {
-  return selectedStage === 'focus' ? FOCUS_STAGE_IDS.has(group.id) : group.id === selectedStage;
+  return selectedStage === 'all' || (selectedStage === 'focus' ? FOCUS_STAGE_IDS.has(group.id) : group.id === selectedStage);
 }
 function renderStageTabs() {
   const tabs = document.getElementById('prototype-stage-tabs');
   const groups = STAGE_ORDER.map(id => config.groups.find(group => group.id === id)).filter(group => group && !group.hidden);
   const definitions = [{ id: 'focus', label: '重点', count: allRows().filter(({ group }) => FOCUS_STAGE_IDS.has(group.id)).length },
-    ...groups.map(group => ({ id: group.id, label: stageLabel(group), count: group.items.filter(item => item.hidden !== true).length }))];
+    ...groups.map(group => ({ id: group.id, label: stageLabel(group), count: group.items.filter(item => item.hidden !== true).length })),
+    { id: 'all', label: '全部', count: allRows().length }];
   tabs.replaceChildren(...definitions.map(definition => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -730,7 +731,9 @@ function renderTable() {
     (!projectFilter || projectFor(item, group) === projectFilter) &&
     (!searchQuery || requirementTitle(item).toLocaleLowerCase().includes(searchQuery)) &&
     (selectedStage !== 'iteration-history' || !historyMonth || monthFor(item) === historyMonth));
-  if (selectedStage !== 'focus') {
+  if (selectedStage === 'all') {
+    rows.sort((a, b) => (b.item.updatedAt || '').localeCompare(a.item.updatedAt || ''));
+  } else if (selectedStage !== 'focus') {
     rows.sort((a, b) => PROJECT_ORDER.indexOf(projectFor(a.item, a.group)) -
       PROJECT_ORDER.indexOf(projectFor(b.item, b.group)));
   }
@@ -744,10 +747,14 @@ function renderTable() {
     body.append(row);
   }
   let previousStage = null;
+  let previousProject = null;
   for (const { item, group } of rows) {
-    if (selectedStage === 'focus' && previousStage && previousStage !== group.id) {
+    const projectName = projectFor(item, group);
+    const stageChanged = selectedStage === 'focus' && previousStage && previousStage !== group.id;
+    const projectChanged = selectedStage !== 'focus' && selectedStage !== 'all' && previousProject && previousProject !== projectName;
+    if (stageChanged || projectChanged) {
       const gap = document.createElement('tr');
-      gap.className = 'prototype-stage-gap';
+      gap.className = stageChanged ? 'prototype-stage-gap' : 'prototype-project-gap';
       gap.setAttribute('aria-hidden', 'true');
       const space = document.createElement('td');
       space.colSpan = 5;
@@ -755,9 +762,10 @@ function renderTable() {
       body.append(gap);
     }
     previousStage = group.id;
+    previousProject = projectName;
     const row = document.createElement('tr');
     row.dataset.stage = group.id;
-    row.dataset.project = projectFor(item, group);
+    row.dataset.project = projectName;
     const title = document.createElement('td');
     title.className = 'prototype-title';
     title.title = requirementTitle(item);

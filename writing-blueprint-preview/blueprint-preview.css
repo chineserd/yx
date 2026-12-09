@@ -1,0 +1,62 @@
+.writing-guidance-preview-row{display:flex;align-items:flex-start;justify-content:flex-start;gap:16px;width:100%}
+.writing-guidance-preview-row .writing-publish-guidance-main{flex:0 1 auto;min-width:0}
+.writing-guidance-preview-button{flex:none;align-self:flex-start;min-height:32px;padding:0 12px;border:1px solid #b8cdfb;border-radius:6px;background:#f5f8ff;color:#2365f6;font:600 12px/18px var(--font-sans);cursor:pointer}
+.writing-guidance-preview-button:hover{background:#eaf1ff}
+.writing-guidance-preview-button:focus-visible,.writing-blueprint-drawer-close:focus-visible{outline:2px solid #2365f6;outline-offset:2px}
+.writing-blueprint-drawer{position:fixed;inset:0 0 0 auto;box-sizing:border-box;width:min(720px,100vw - 48px);max-width:none;height:100dvh;max-height:100dvh;margin:0;padding:0;overflow:hidden;border:0;border-radius:0;background:#f7f9fc;box-shadow:-8px 0 24px rgba(15,35,75,.12);color:#26364c;font-family:var(--font-sans)}
+.writing-blueprint-drawer::backdrop{background:rgba(0,0,0,.45)}
+.writing-blueprint-drawer[open]{display:flex;flex-direction:column}
+.writing-blueprint-drawer-header{display:flex;flex:none;flex-wrap:wrap;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:10px 24px;border-bottom:1px solid #e5eaf2;background:#fff}
+.writing-blueprint-drawer-header h2{margin:0;color:#262626;font-size:16px;font-weight:600;line-height:24px}
+.writing-blueprint-drawer-close{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:4px;background:transparent;color:#667085;font-size:24px;line-height:1;cursor:pointer}
+.writing-blueprint-drawer-close:hover{background:#f1f5f9;color:#26364c}
+.writing-blueprint-drawer-toolbar{display:flex;flex:none;align-items:center;gap:8px;margin-left:auto}
+.writing-blueprint-drawer-toolbar[hidden],.writing-blueprint-paper[hidden],.writing-blueprint-loading[hidden]{display:none!important}
+.task-writing-requirement-drawer [data-requirement-words-row][hidden]{display:none!important}
+.writing-blueprint-drawer-toolbar button{min-height:32px;padding:0 11px;border:1px solid #cad8ee;border-radius:6px;background:#fff;color:#2365f6;font:600 12px/18px var(--font-sans);cursor:pointer}
+.writing-blueprint-drawer-toolbar button:hover{background:#f2f6ff}
+.writing-blueprint-drawer-toolbar button:disabled{opacity:.55;cursor:wait}
+.writing-blueprint-drawer-toolbar button:focus-visible,.task-blueprint-preview-button:focus-visible{outline:2px solid #2365f6;outline-offset:2px}
+.writing-blueprint-action-status{flex-basis:100%;color:#667085;font-size:12px;line-height:18px;text-align:right}
+.writing-blueprint-action-status:empty{display:none}
+.task-blueprint-preview-button[hidden]{display:none!important}
+.writing-blueprint-drawer-body{flex:1;min-height:0;overflow:auto;padding:16px 24px 24px}
+.writing-blueprint-loading{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:260px;padding:24px;color:#26364c;text-align:center}
+.writing-blueprint-loading strong{margin-top:16px;font-size:16px;line-height:24px}
+.writing-blueprint-loading p{margin:6px 0 0;color:#667085;font-size:13px;line-height:20px}
+.writing-blueprint-spinner{width:32px;height:32px;border:3px solid #dce7ff;border-top-color:#2365f6;border-radius:50%;animation:writing-blueprint-spin .7s linear infinite}
+@keyframes writing-blueprint-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.writing-blueprint-spinner{animation:none}}
+.writing-blueprint-paper{padding:24px;border:1px solid #e1e6ee;background:#fff;box-shadow:0 4px 18px rgba(31,54,85,.06)}
+.writing-blueprint-paper h3{margin:0 0 20px;padding-bottom:16px;border-bottom:2px solid #3c4858;color:#262626;font-size:25px;line-height:32px}
+.writing-blueprint-paper section{margin-top:24px;padding-top:20px;border-top:1px solid #e7eaf0}
+.writing-blueprint-paper section:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.writing-blueprint-paper h4{margin:0 0 12px;color:#303946;font-size:16px;line-height:24px}
+.writing-blueprint-paper p,.writing-blueprint-paper dd,.writing-blueprint-paper li{font-size:13px;line-height:21px}
+.writing-blueprint-topic{margin:0;padding:14px 16px;background:#f5f6f8;font-weight:600}
+.writing-blueprint-paper dl{margin:0}
+.writing-blueprint-paper dl>div{display:flex;gap:14px;margin:8px 0}
+.writing-blueprint-paper dt{flex:none;min-width:52px;color:#748091;font-size:13px;line-height:21px}
+.writing-blueprint-paper dd{margin:0}
+.writing-blueprint-material{position:relative;margin:10px 0;padding:14px 16px;border:1px solid #e0e5ec;border-radius:4px}
+.writing-blueprint-material strong{display:block;padding-right:80px;font-size:14px;line-height:21px}
+.writing-blueprint-material small{position:absolute;right:16px;top:15px;color:#8a95a4;font-size:12px}
+.writing-blueprint-material p{margin:8px 0 0}
+.writing-blueprint-use{padding-top:8px;border-top:1px solid #edf0f4;color:#657282}
+.writing-blueprint-paper ol{margin:0;padding:0;list-style:none;counter-reset:blueprint-step}
+.writing-blueprint-paper li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f4;counter-increment:blueprint-step}
+.writing-blueprint-paper li::before{content:counter(blueprint-step,decimal-leading-zero);color:#8793a3}
+.writing-blueprint-paper li strong{flex:none;min-width:34px}
+.writing-blueprint-techniques>div{display:block!important;margin:0 0 14px!important}
+.writing-blueprint-techniques dt{min-width:0!important;margin-bottom:3px;color:#303946!important;font-weight:600}
+@media(max-width:960px){.writing-blueprint-drawer{width:100%}.writing-blueprint-drawer-body{padding:16px}.writing-blueprint-paper{padding:20px}}
+@media(max-width:620px){.writing-guidance-preview-row{flex-direction:column;gap:8px}.writing-guidance-preview-button{align-self:flex-start}.writing-blueprint-drawer-header{padding:12px 16px}.writing-blueprint-drawer-header h2{order:1;flex:1}.writing-blueprint-drawer-close{order:2}.writing-blueprint-drawer-toolbar{order:3;width:100%;margin-left:0;justify-content:flex-end;flex-wrap:wrap}.writing-blueprint-action-status{order:4}.writing-blueprint-paper{padding:16px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body>*:not(#writingBlueprintDrawer){display:none!important}
+ #writingBlueprintDrawer{position:static!important;display:block!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;box-shadow:none!important}
+ #writingBlueprintDrawer .writing-blueprint-drawer-header,#writingBlueprintDrawer .writing-blueprint-drawer-toolbar{display:none!important}
+ #writingBlueprintDrawer .writing-blueprint-drawer-body{display:block!important;overflow:visible!important;padding:0!important}
+ #writingBlueprintDrawer .writing-blueprint-paper{box-shadow:none!important;border:0!important;padding:0!important}
+ #writingBlueprintDrawer .writing-blueprint-material{break-inside:avoid}
+}
