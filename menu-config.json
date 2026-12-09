@@ -2,7 +2,7 @@
   "meta": {
     "title": "中文路需求原型汇总",
     "subtitle": "Product Prototype Overview · 产品经理维护",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-09",
     "owner": "PM",
     "version": "1.0"
   },
@@ -61,6 +61,17 @@
       "subtitle": "",
       "color": "blue",
       "items": [
+        {
+          "id": "REQ-PRIMARY-ESSAY",
+          "status": "in-progress",
+          "title": "作文批改（小学版）",
+          "folderName": "作文批改（小学版）",
+          "localSource": "01 开发中-上线后，移入04迭代记录/中文科/作文批改（小学版）",
+          "previewUrl": "./primary-essay/",
+          "updatedAt": "2026-12-09",
+          "businessCategory": "中文科",
+          "createdAt": "2026-11-26"
+        },
         {
           "id": "LOCAL-f22d65f34152",
           "status": "in-progress",
