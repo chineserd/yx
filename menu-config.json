@@ -85,17 +85,6 @@
           "businessCategory": "未分类"
         },
         {
-          "id": "REQ-PRIMARY-ESSAY",
-          "status": "in-progress",
-          "title": "作文批改（小学版）",
-          "folderName": "作文批改（小学版）",
-          "localSource": "02 可开发-进入排期/中文科/作文批改（小学版）",
-          "previewUrl": "./primary-essay/",
-          "updatedAt": "2026-12-09",
-          "businessCategory": "中文科",
-          "createdAt": "2026-11-26"
-        },
-        {
           "id": "REQ-CHINESE-OPTIMIZATIONS",
           "status": "in-progress",
           "title": "中文科-优化汇总",
@@ -116,6 +105,26 @@
           "updatedAt": "2026-12-14",
           "createdAt": "2026-12-14",
           "businessCategory": "中文路"
+        },
+        {
+          "id": "REQ-CHINESE-REPORT",
+          "title": "班级作文报告（班级报告+ 课堂点评）",
+          "folderName": "班级作文报告（班级报告+ 课堂点评）",
+          "status": "in-progress",
+          "previewUrl": "./class-report/",
+          "updatedAt": "2026-12-11",
+          "requirementBindings": [
+            {
+              "names": [
+                "班级作文点评",
+                "班級作文點評"
+              ],
+              "backend": "#/tasks"
+            }
+          ],
+          "localSource": "02 可开发-进入排期/中文科/班级作文报告（班级报告+ 课堂点评）",
+          "createdAt": "2026-10-08",
+          "businessCategory": "中文科"
         }
       ],
       "expanded": true,
@@ -362,6 +371,17 @@
           "previewUrl": "./learning-report/",
           "updatedAt": "2026-12-07",
           "createdAt": "2026-09-16"
+        },
+        {
+          "id": "REQ-PRIMARY-ESSAY",
+          "status": "launched",
+          "title": "作文批改（小学版）",
+          "folderName": "作文批改（小学版）",
+          "localSource": "04 迭代记录/2026.12/中文科/作文批改（小学版）",
+          "previewUrl": "./primary-essay/",
+          "updatedAt": "2026-12-09",
+          "businessCategory": "中文科",
+          "createdAt": "2026-11-26"
         }
       ],
       "expanded": false,
@@ -507,26 +527,6 @@
           "businessCategory": "普通话科",
           "updatedAt": "2026-11-24",
           "createdAt": "2026-10-22"
-        },
-        {
-          "id": "REQ-CHINESE-REPORT",
-          "title": "班级作文报告（班级报告+ 课堂点评）",
-          "folderName": "班级作文报告（班级报告+ 课堂点评）",
-          "status": "in-progress",
-          "previewUrl": "./class-report/",
-          "updatedAt": "2026-11-27",
-          "requirementBindings": [
-            {
-              "names": [
-                "班级作文点评",
-                "班級作文點評"
-              ],
-              "backend": "#/tasks"
-            }
-          ],
-          "localSource": "05待评审/班级作文报告（班级报告+ 课堂点评）",
-          "createdAt": "2026-10-08",
-          "businessCategory": "未分类"
         },
         {
           "id": "LOCAL-teacher-leave-20261208",
