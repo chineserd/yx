@@ -62,19 +62,7 @@
       "displayNote": "（APP 上线后移入 04）",
       "subtitle": "",
       "color": "blue",
-      "items": [
-        {
-          "id": "LOCAL-90274600248b",
-          "status": "in-progress",
-          "title": "课后学习报告（正式报告）",
-          "folderName": "课后学习报告（正式报告）",
-          "localSource": "01 开发中-上线后，移入04迭代记录/中文路/课后学习报告（正式报告）",
-          "previewUrl": "./learning-report/",
-          "updatedAt": "2026-12-07",
-          "createdAt": "2026-09-16",
-          "businessCategory": "中文路"
-        }
-      ],
+      "items": [],
       "expanded": true,
       "showEmpty": true
     },
@@ -364,6 +352,16 @@
           "previewUrl": "./2026.09/考点管理/",
           "updatedAt": "2026-12-01",
           "createdAt": "2026-09-29"
+        },
+        {
+          "id": "LOCAL-90274600248b",
+          "status": "launched",
+          "title": "课后学习报告（正式报告）",
+          "folderName": "课后学习报告（正式报告）",
+          "localSource": "04 迭代记录/2026.12/中文路/课后学习报告（正式报告）",
+          "previewUrl": "./learning-report/",
+          "updatedAt": "2026-12-07",
+          "createdAt": "2026-09-16"
         }
       ],
       "expanded": false,
