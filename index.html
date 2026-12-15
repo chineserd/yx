@@ -615,7 +615,7 @@ const STATUS_LABEL = {
 };
 
 const BUSINESS_CATEGORIES = ['普通话科', '中文科', '中文路', 'DSE'];
-const STAGE_ORDER = ['ready-development', 'ready-for-development', 'in-review', 'iteration-history', 'pending-review'];
+const STAGE_ORDER = ['ready-development', 'ready-for-development', 'in-review', 'pending-review', 'iteration-history'];
 const FOCUS_STAGE_IDS = new Set(['ready-development', 'ready-for-development', 'in-review']);
 const PROJECT_ORDER = [...BUSINESS_CATEGORIES, '未分类'];
 let config = null;
@@ -732,7 +732,8 @@ function renderTable() {
     (!searchQuery || requirementTitle(item).toLocaleLowerCase().includes(searchQuery)) &&
     (selectedStage !== 'iteration-history' || !historyMonth || monthFor(item) === historyMonth));
   if (selectedStage === 'all') {
-    rows.sort((a, b) => (b.item.updatedAt || '').localeCompare(a.item.updatedAt || ''));
+    rows.sort((a, b) => STAGE_ORDER.indexOf(a.group.id) - STAGE_ORDER.indexOf(b.group.id) ||
+      PROJECT_ORDER.indexOf(projectFor(a.item, a.group)) - PROJECT_ORDER.indexOf(projectFor(b.item, b.group)));
   } else if (selectedStage !== 'focus') {
     rows.sort((a, b) => PROJECT_ORDER.indexOf(projectFor(a.item, a.group)) -
       PROJECT_ORDER.indexOf(projectFor(b.item, b.group)));
@@ -750,7 +751,7 @@ function renderTable() {
   let previousProject = null;
   for (const { item, group } of rows) {
     const projectName = projectFor(item, group);
-    const stageChanged = selectedStage === 'focus' && previousStage && previousStage !== group.id;
+    const stageChanged = (selectedStage === 'focus' || selectedStage === 'all') && previousStage && previousStage !== group.id;
     const projectChanged = selectedStage !== 'focus' && selectedStage !== 'all' && previousProject && previousProject !== projectName;
     if (stageChanged || projectChanged) {
       const gap = document.createElement('tr');
