@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>协议同意记录 · 中文路后台管理系统</title>
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="consent-logs.css">
+  <script src="consent-store.js" defer></script>
+  <script src="consent-logs.js" defer></script>
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+  <header class="preview-header" lang="zh-HK">
+    <div class="preview-title">
+      <span>需求名稱</span>
+      <strong>中文路-新增隱私與用戶協議（後台登錄頁+用戶候選記錄）</strong>
+    </div>
+    <nav class="preview-tabs" aria-label="原型端口" lang="zh-CN">
+      <a href="./index.html">后台-登录页面</a>
+      <a href="./consent-logs.html" aria-current="page">后台-同意记录</a>
+      <a href="./app-login.html">APP 登入</a>
+    </nav>
+    <a class="preview-back" id="preview-back" href="../">← 返回原型匯總</a>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="后台菜单">
+      <p class="admin-brand">中文路后台管理系统</p>
+      <nav class="admin-menu" aria-label="系统监控">
+        <p class="admin-menu-group">系统监控</p>
+        <a class="admin-menu-link" href="./consent-logs.html" aria-current="page">协议同意记录 <span class="demand-mark">需求</span></a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <nav class="breadcrumbs" aria-label="当前位置">
+        <span>系统监控</span><span aria-hidden="true">/</span><span aria-current="page">协议同意记录</span>
+      </nav>
+      <h1>协议同意记录</h1>
+
+      <form class="admin-card filters" id="log-filter" role="search" aria-label="筛选同意记录">
+        <label for="search-account">账号</label>
+        <input id="search-account" type="search" placeholder="请输入账号" autocomplete="off">
+        <div class="filter-actions">
+          <button class="admin-button admin-primary" type="submit">查询</button>
+          <button class="admin-button" type="reset">重置</button>
+        </div>
+      </form>
+
+      <section class="admin-card log-list" aria-label="协议同意记录列表">
+        <aside class="field-note" id="time-field-note" aria-labelledby="time-note-title">
+          <strong id="time-note-title">同意时间 · 需求说明</strong>
+          <button class="field-note-close" type="button" aria-label="关闭需求说明">×</button>
+          <p>此字段取账号的注册时间。</p>
+        </aside>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="协议同意记录表格">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">账号</th>
+                <th scope="col">已同意协议</th>
+                <th scope="col" aria-sort="descending">
+                  同意时间 <button class="demand-mark column-mark" id="time-note-toggle" type="button" aria-label="同意时间字段需求说明" aria-controls="time-field-note" aria-expanded="true">需求</button>
+                </th>
+                <th scope="col">入口</th>
+              </tr>
+            </thead>
+            <tbody id="log-rows"></tbody>
+          </table>
+        </div>
+        <p class="log-state" id="log-state" role="status"></p>
+        <footer class="list-footer">
+          <span id="log-total" role="status"></span>
+          <nav class="pagination" aria-label="分页">
+            <button class="admin-button page-button" id="page-prev" type="button" aria-label="上一页">‹</button>
+            <span class="page-number" id="page-current" aria-current="page">1</span>
+            <button class="admin-button page-button" id="page-next" type="button" aria-label="下一页">›</button>
+          </nav>
+        </footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

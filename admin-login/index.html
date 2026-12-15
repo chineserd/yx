@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中文路后台管理系统 · 登录</title>
+  <link rel="stylesheet" href="login.css">
+  <script src="consent-store.js" defer></script>
+  <script src="login.js" defer></script>
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+  <header class="preview-header" lang="zh-HK">
+    <div class="preview-title">
+      <span>需求名稱</span>
+      <strong>中文路-新增隱私與用戶協議（後台登錄頁+用戶候選記錄）</strong>
+    </div>
+    <nav class="preview-tabs" aria-label="原型端口" lang="zh-CN">
+      <a href="./index.html" aria-current="page">后台-登录页面</a>
+      <a href="./consent-logs.html">后台-同意记录</a>
+      <a href="./app-login.html">APP 登入</a>
+    </nav>
+    <a class="preview-back" id="preview-back" href="../">← 返回原型匯總</a>
+  </header>
+
+  <main class="login-page">
+    <div class="brand-backdrop" aria-hidden="true">
+      <div class="brand-art-left"></div>
+      <div class="brand-art-bottom"></div>
+    </div>
+    <span class="brand-logo" role="img" aria-label="中文路 ChineseRd"></span>
+    <div class="brand-copy">
+      <p class="welcome" lang="en"><span>W</span>elcome</p>
+      <h1>中文路后台管理系统</h1>
+      <p class="tagline">让服务更智能</p>
+    </div>
+    <div class="landscape" aria-hidden="true"></div>
+
+    <section class="login-card" aria-label="登录中文路后台管理系统">
+      <div class="login-tabs" role="tablist" aria-label="登录方式">
+        <button type="button" role="tab" id="account-tab" aria-selected="true" aria-controls="account-panel">账号登录</button>
+        <button type="button" role="tab" id="wechat-tab" aria-selected="false" aria-controls="wechat-panel" tabindex="-1">企业微信登录</button>
+      </div>
+
+      <div id="account-panel" role="tabpanel" aria-labelledby="account-tab">
+        <form id="account-form" novalidate autocomplete="off">
+          <div class="fields">
+            <div>
+              <label class="field field-tinted">
+                <span class="field-icon user-icon" aria-hidden="true"></span>
+                <span class="sr-only">账号</span>
+                <input id="account" type="text" value="admin" placeholder="请输入账号" autocomplete="off" spellcheck="false" required aria-describedby="account-error">
+              </label>
+              <p class="field-error" id="account-error" hidden></p>
+            </div>
+            <div>
+              <label class="field field-tinted">
+                <span class="field-icon lock-icon" aria-hidden="true"></span>
+                <span class="sr-only">密码</span>
+                <input id="password" type="password" placeholder="••••••" autocomplete="off" required aria-describedby="password-error">
+              </label>
+              <p class="field-error" id="password-error" hidden></p>
+            </div>
+            <div>
+              <div class="field captcha-field">
+                <label class="captcha-label">
+                  <span class="field-icon captcha-icon" aria-hidden="true">⬡</span>
+                  <span class="sr-only">算术验证码</span>
+                  <input id="answer" type="text" inputmode="numeric" placeholder="请输入右侧运算答案" required aria-describedby="captcha-expression answer-error">
+                </label>
+                <button class="captcha-refresh" id="captcha-refresh" type="button" aria-label="换一道验证码">
+                  <span id="captcha-expression" aria-live="polite">9+2=?</span>
+                </button>
+              </div>
+              <p class="field-error" id="answer-error" hidden></p>
+            </div>
+          </div>
+          <button class="login-submit" type="submit">登 录</button>
+          <div class="policy-links">
+            <input type="checkbox" id="consent" required aria-labelledby="consent-label" aria-describedby="consent-error">
+            <span id="consent-label">
+              <label for="consent">我已阅读并同意</label>
+              <a href="https://www.chineserd.com.hk/privacypolicys/?selectId=1" target="_blank" rel="noopener noreferrer">服务协议</a>
+              <label for="consent">和</label>
+              <a href="https://www.chineserd.com.hk/privacypolicys/?selectId=0" target="_blank" rel="noopener noreferrer">隐私政策</a>
+            </span>
+          </div>
+          <p class="field-error consent-error" id="consent-error" hidden></p>
+          <p class="form-result" id="form-result" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <div id="wechat-panel" class="wechat-panel" role="tabpanel" aria-labelledby="wechat-tab" tabindex="0" hidden>
+        <p>企业微信登录暂不可用</p>
+      </div>
+    </section>
+
+    <footer class="copyright">Copyright 2018–2023 ChineseRd. All Rights Reserved. 粤ICP备19003638号</footer>
+  </main>
+</body>
+</html>

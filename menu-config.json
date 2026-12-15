@@ -62,7 +62,18 @@
       "displayNote": "（APP 上线后移入 04）",
       "subtitle": "",
       "color": "blue",
-      "items": [],
+      "items": [
+        {
+          "id": "LOCAL-admin-login",
+          "status": "in-progress",
+          "title": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
+          "folderName": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
+          "previewUrl": "./admin-login/",
+          "updatedAt": "2026-12-15",
+          "createdAt": "2026-12-15",
+          "businessCategory": "中文路"
+        }
+      ],
       "expanded": true,
       "showEmpty": true
     },
