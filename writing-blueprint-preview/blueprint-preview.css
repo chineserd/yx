@@ -1,6 +1,7 @@
 .writing-guidance-preview-row{display:flex;align-items:flex-start;justify-content:flex-start;gap:16px;width:100%}
 .writing-guidance-preview-row .writing-publish-guidance-main{flex:0 1 auto;min-width:0}
 .writing-guidance-preview-button{flex:none;align-self:flex-start;min-height:32px;padding:0 12px;border:1px solid #b8cdfb;border-radius:6px;background:#f5f8ff;color:#2365f6;font:600 12px/18px var(--font-sans);cursor:pointer}
+.writing-guidance-preview-button[hidden]{display:none!important}
 .writing-guidance-preview-button:hover{background:#eaf1ff}
 .writing-guidance-preview-button:focus-visible,.writing-blueprint-drawer-close:focus-visible{outline:2px solid #2365f6;outline-offset:2px}
 .writing-blueprint-drawer{position:fixed;inset:0 0 0 auto;box-sizing:border-box;width:min(720px,100vw - 48px);max-width:none;height:100dvh;max-height:100dvh;margin:0;padding:0;overflow:hidden;border:0;border-radius:0;background:#f7f9fc;box-shadow:-8px 0 24px rgba(15,35,75,.12);color:#26364c;font-family:var(--font-sans)}

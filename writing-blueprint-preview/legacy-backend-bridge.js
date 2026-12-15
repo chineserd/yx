@@ -7,12 +7,12 @@
   const ensureBackendEntry=()=>{
     const navigation=window.performance?.getEntriesByType?.('navigation')?.[0];
     if(!embedded&&!location.hash){
-      history.replaceState(null,'',`${location.pathname}${location.search}#/backend/publish-essay`);
+      history.replaceState(null,'',`${location.pathname}${location.search}#/backend/composition-bank`);
     }
   };
   const shell=`
     <nav class="preview-nav legacy-preview-nav" aria-label="需求预览导航">
-      <span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">寫前指導－增加預覽寫作藍圖</span></span>
+      <span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">作文題庫－寫前指導－體驗入口</span></span>
       <a class="current" href="#/backend" data-view-link="backend">後台</a>
       <a href="prd.html" data-view-link="prd">PRD</a>
       <a class="history-link" href="/">歷史需求彙總頁</a>
@@ -21,16 +21,24 @@
       <header class="admin-topbar">
         <button type="button" id="toggleWritingSidebar" class="admin-menu-toggle" aria-label="收合侧栏" aria-expanded="true" aria-controls="writingSidebar">☰</button>
         <span class="admin-brand-mark" aria-hidden="true">中</span><strong>中文路</strong>
-        <div class="admin-topbar-context"><span>中文科</span><span>繁体中文</span><span class="admin-account"><span aria-hidden="true">师</span>教师</span></div>
+        <div class="admin-topbar-context">
+          <span class="admin-topbar-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-.7 5.5-.4 8 1v12c-2.5-1.4-5-1.7-8-1zm16 0c-3-.7-5.5-.4-8 1v12c2.5-1.4 5-1.7 8-1z"/></svg>中文科<i class="admin-topbar-caret"></i></span>
+          <span class="admin-topbar-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-2.5 2.5-4 5.5-4 9s1.5 6.5 4 9m0-18c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9"/></svg>繁體中文<i class="admin-topbar-caret"></i></span>
+          <span class="admin-topbar-icon" aria-label="通知"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14l-2-2V9a5 5 0 0 0-10 0v6zm5 3h4"/></svg></span>
+          <span class="admin-topbar-item">幫助中心<i class="admin-topbar-caret"></i></span>
+          <span class="admin-account"><span aria-hidden="true">A</span>admin</span>
+          <span class="admin-topbar-icon" aria-label="外觀"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.6-3.2 1.9 1.9 0 0 1 1.5-3.1H19a2 2 0 0 0 2-2A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="15" cy="7.5" r=".8"/><circle cx="18" cy="11" r=".8"/></svg></span>
+          <button type="button" class="admin-topbar-icon admin-topbar-reload" id="writingReloadButton" aria-label="刷新頁面" title="刷新頁面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8v5h-5M4 16v-5h5M5.5 9a7 7 0 0 1 12-2l2.5 6M18.5 15a7 7 0 0 1-12 2L4 11"/></svg></button>
+        </div>
       </header>
       <aside class="admin-sidebar" id="writingSidebar" aria-label="中文科菜单">
         <button type="button" class="admin-menu-group" id="toggleWritingGroup" aria-expanded="true" aria-controls="writingMenuItems"><span class="admin-menu-icon" aria-hidden="true">♙</span><span class="admin-menu-label">学生管理</span><span class="admin-menu-chevron" aria-hidden="true">⌃</span></button>
         <nav id="writingMenuItems" aria-label="中文科菜单">
           <a href="#/backend/learning-analysis" class="admin-menu-static" title="此功能暂未开放"><span class="admin-menu-icon" aria-hidden="true">⌁</span><span class="admin-menu-label">学情分析</span></a>
-          <a href="#/backend/publish-essay" class="admin-menu-static" title="发布任务"><span class="admin-menu-icon" aria-hidden="true">♧</span><span class="admin-menu-label">发布任务 <span class="requirement-badge">需求</span></span></a>
+          <a href="#/backend/publish-essay" class="admin-menu-static" title="发布任务"><span class="admin-menu-icon" aria-hidden="true">♧</span><span class="admin-menu-label">发布任务</span></a>
           <a href="#/backend/tasks" class="admin-menu-static" data-task-management title="任务管理"><span class="admin-menu-icon" aria-hidden="true">▣</span><span class="admin-menu-label">任务管理</span></a>
           <a href="#/backend/reading" class="admin-menu-static" title="此功能暂未开放"><span class="admin-menu-icon" aria-hidden="true">▤</span><span class="admin-menu-label">阅读</span></a>
-          <a href="#/backend/composition-bank" class="admin-menu-static" title="作文题库仅保留入口"><span class="admin-menu-icon" aria-hidden="true">✎</span><span class="admin-menu-label">作文题库</span></a>
+          <a href="#/backend/composition-bank" class="admin-menu-static" title="作文題庫"><span class="admin-menu-icon" aria-hidden="true">✎</span><span class="admin-menu-label">作文題庫 <span class="requirement-badge">需求</span></span></a>
           <a href="#/backend/settings" class="admin-menu-static" title="此功能暂未开放"><span class="admin-menu-icon" aria-hidden="true">⚙</span><span class="admin-menu-label">设置</span></a>
           <a href="#/backend/notifications" class="admin-menu-static" title="此功能暂未开放"><span class="admin-menu-icon" aria-hidden="true">♧</span><span class="admin-menu-label">通知</span></a>
           <a href="#/backend/help" class="admin-menu-static" title="此功能暂未开放"><span class="admin-menu-icon" aria-hidden="true">⊙</span><span class="admin-menu-label">帮助中心</span></a>
@@ -41,6 +49,7 @@
         <nav class="admin-breadcrumb" id="writingBreadcrumb" aria-label="面包屑" hidden></nav>
         <header class="admin-title" hidden><h1 id="writingPageTitle" tabindex="-1">发布任务</h1><a class="admin-button" id="writingPageBack" href="#/backend" hidden>返回</a></header>
         <section hidden id="studentWritingReport"></section>
+        <section hidden id="compositionBankPage"></section>
         <section class="writing-task-type-entry" id="writingPublishEntry">
           <header class="writing-task-type-header"><button type="button" class="writing-task-type-back" id="writingPublishEntryBack" aria-label="返回">‹</button><h1>发布新任务</h1><div class="writing-task-type-dots" aria-hidden="true"><i class="is-current"></i><i></i><i></i></div></header>
           <div class="writing-task-type-body"><h2>选择任务类型</h2><div class="writing-task-type-grid">
@@ -90,15 +99,16 @@
       if(embedded)root.classList.add('embedded-backend-root');
       document.body.insertAdjacentHTML('afterbegin',style);
       root.innerHTML=shell;
+      document.getElementById('writingReloadButton')?.addEventListener('click',()=>location.reload());
       document.getElementById('writingPublishEntry')?.removeAttribute('hidden');
-      ['backend.css','writing-report.css','task-management.css','writing-publish.css','blueprint-preview.css'].forEach(name=>{const link=document.createElement('link');link.rel='stylesheet';link.href=`./${name}?legacy=20261207-requirement-drawer`;document.head.appendChild(link);});
+      ['backend.css','writing-report.css','task-management.css','writing-publish.css','blueprint-preview.css','composition-bank.css'].forEach(name=>{const link=document.createElement('link');link.rel='stylesheet';link.href=`./${name}?legacy=20261214-bank-entry`;document.head.appendChild(link);});
     }
     if(!scriptsLoaded){
       scriptsLoaded=true;
       try{
         const backendScripts=embedded
-          ? ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261207-guide-badge']
-          : ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261207-guide-badge'];
+          ? ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261207-guide-badge','./composition-bank.js?legacy=20261214-shared-bank']
+          : ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261207-guide-badge','./composition-bank.js?legacy=20261214-shared-bank'];
         for(const src of backendScripts.map(src=>`${src}&v=20261109-report-summary-remove`))await load(src);
       }catch(error){console.error('作文写前指导后台脚本加载失败',error);}
       window.dispatchEvent(new CustomEvent('previewview',{detail:'backend'}));

@@ -83,6 +83,7 @@
   previewButton.type='button';
   previewButton.className='writing-guidance-preview-button';
   previewButton.textContent='查看写前指导';
+  previewButton.hidden=true;
   previewButton.setAttribute('aria-haspopup','dialog');
   previewRow.append(previewButton);
   const blueprintDialog=document.createElement('dialog');
@@ -287,7 +288,7 @@
  function renderDetail(task){
   activeTask=task;
   const taskBlueprintButton=document.querySelector('.task-blueprint-preview-button');
-  if(taskBlueprintButton)taskBlueprintButton.hidden=!task.guidanceEnabled;
+  if(taskBlueprintButton)taskBlueprintButton.hidden=true;
   document.getElementById('taskManagementTitle').textContent=`作文标题：${task.title}`;
   document.querySelector('[data-task-meta]').textContent=`${task.start||'—'}　|　${task.className} (${task.total||30}人)`;
   document.querySelector('[data-task-average]').textContent=task.average||'—';
@@ -442,7 +443,7 @@
   const list=document.getElementById('writingTaskManagementList'),detail=document.getElementById('writingTaskManagementDetail'),report=document.getElementById('studentWritingReport'),entry=document.getElementById('writingPublishEntry');
   if(!list||!detail)return;
   if(hash==='#/backend'){
-   location.hash='#/backend/tasks';
+   location.hash='#/backend/composition-bank';
    return;
   }
   if(isReport||isReportAlias){

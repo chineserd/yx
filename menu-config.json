@@ -136,6 +136,17 @@
           "businessCategory": "未分类",
           "updatedAt": "2026-12-14",
           "createdAt": "2026-12-14"
+        },
+        {
+          "id": "LOCAL-b79da6453d86",
+          "status": "in-progress",
+          "title": "作文題庫－寫前指導－體驗入口",
+          "folderName": "作文題庫－寫前指導－體驗入口",
+          "localSource": "02 可开发-进入排期/中文科/作文題庫－寫前指導－體驗入口",
+          "previewUrl": "./writing-blueprint-preview/",
+          "updatedAt": "2026-12-15",
+          "createdAt": "2026-11-17",
+          "businessCategory": "中文科"
         }
       ],
       "expanded": true,
@@ -150,16 +161,6 @@
       "color": "green",
       "showEmpty": true,
       "items": [
-        {
-          "id": "LOCAL-b79da6453d86",
-          "status": "in-progress",
-          "title": "写前指导-增加预览写作蓝图",
-          "folderName": "写前指导-增加预览写作蓝图",
-          "localSource": "03 评审中/写前指导-增加预览写作蓝图",
-          "previewUrl": "./writing-blueprint-preview/",
-          "updatedAt": "2026-12-08",
-          "createdAt": "2026-11-17"
-        },
         {
           "id": "LOCAL-a55f61db830b",
           "status": "in-progress",
