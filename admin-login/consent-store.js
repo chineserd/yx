@@ -7,51 +7,31 @@ const consentLogs = (() => {
   const samplePolicies = [{ name: '用户协议' }, { name: '隐私政策' }];
   const sampleRecords = [
     {
-      account: 'user_1082', channel: 'app',
+      account: 'HKC14542', channel: 'app',
       registeredAt: '2026-12-12T08:26:04+08:00', agreedAt: '2026-12-12T08:26:12+08:00',
-    },
-    {
-      account: 'user_1047', channel: 'app',
-      registeredAt: '2026-12-10T19:20:38+08:00', agreedAt: '2026-12-10T19:23:16+08:00',
     },
     {
       account: 'ops_service03', channel: 'admin',
       registeredAt: '2026-12-08T10:06:49+08:00', agreedAt: '2026-12-09T09:35:07+08:00',
     },
     {
-      account: 'user_1026', channel: 'app',
-      registeredAt: '2026-12-05T14:17:22+08:00', agreedAt: '2026-12-05T14:19:04+08:00',
-    },
-    {
-      account: 'ops_audit02', channel: 'admin',
-      registeredAt: '2026-12-02T11:34:13+08:00', agreedAt: '2026-12-03T10:15:29+08:00',
-    },
-    {
-      account: 'user_1009', channel: 'app',
-      registeredAt: '2026-11-28T20:48:12+08:00', agreedAt: '2026-11-30T17:52:36+08:00',
-    },
-    {
-      account: 'ops_support01', channel: 'admin',
-      registeredAt: '2026-11-25T09:21:55+08:00', agreedAt: '2026-11-26T09:04:45+08:00',
-    },
-    {
-      account: 'user_1003', channel: 'app',
+      account: 'HKC14168', channel: 'app',
       agreedAt: '2026-11-22T15:45:53+08:00',
     },
     {
-      account: 'user_1096', channel: 'app',
+      account: 'HKC14632', channel: 'app',
       registeredAt: '2026-12-15T09:08:19+08:00', agreedAt: '2026-12-15T09:08:42+08:00',
     },
     {
-      account: 'ops_service07', channel: 'admin',
+      account: 'admin', channel: 'admin',
       registeredAt: '2026-12-15T08:32:07+08:00', agreedAt: '2026-12-15T10:05:21+08:00',
     },
     {
-      account: 'user_1091', channel: 'app',
+      account: 'HKC14605', channel: 'app',
       registeredAt: '2026-12-14T21:14:33+08:00', agreedAt: '2026-12-14T21:15:02+08:00',
     },
     {
-      account: 'user_1089', channel: 'app',
+      account: 'HKC14597', channel: 'app',
       registeredAt: '2026-12-14T18:06:25+08:00', agreedAt: '2026-12-14T18:08:14+08:00',
     },
     {
@@ -59,48 +39,12 @@ const consentLogs = (() => {
       registeredAt: '2026-12-13T16:23:50+08:00', agreedAt: '2026-12-14T09:10:36+08:00',
     },
     {
-      account: 'user_1086', channel: 'app',
+      account: 'HKC14551', channel: 'app',
       registeredAt: '2026-12-12T18:51:16+08:00', agreedAt: '2026-12-13T11:20:08+08:00',
     },
     {
-      account: 'user_1075', channel: 'app',
+      account: 'HKC14516', channel: 'app',
       registeredAt: '2026-12-11T12:38:44+08:00', agreedAt: '2026-12-11T12:40:15+08:00',
-    },
-    {
-      account: 'ops_training02', channel: 'admin',
-      registeredAt: '2026-12-10T09:05:20+08:00', agreedAt: '2026-12-11T08:51:42+08:00',
-    },
-    {
-      account: 'user_1044', channel: 'app',
-      registeredAt: '2026-12-09T22:17:39+08:00', agreedAt: '2026-12-09T22:18:08+08:00',
-    },
-    {
-      account: 'user_1039', channel: 'app',
-      registeredAt: '2026-12-07T07:42:53+08:00', agreedAt: '2026-12-07T07:44:11+08:00',
-    },
-    {
-      account: 'ops_dispatch02', channel: 'admin',
-      registeredAt: '2026-12-06T13:25:57+08:00', agreedAt: '2026-12-08T09:26:14+08:00',
-    },
-    {
-      account: 'user_1030', channel: 'app',
-      registeredAt: '2026-12-06T10:07:35+08:00', agreedAt: '2026-12-06T10:15:22+08:00',
-    },
-    {
-      account: 'user_1024', channel: 'app',
-      registeredAt: '2026-12-04T20:01:05+08:00', agreedAt: '2026-12-04T20:03:10+08:00',
-    },
-    {
-      account: 'ops_service02', channel: 'admin',
-      registeredAt: '2026-11-29T09:40:12+08:00', agreedAt: '2026-11-30T15:08:06+08:00',
-    },
-    {
-      account: 'user_1006', channel: 'app',
-      registeredAt: '2026-11-24T19:54:28+08:00', agreedAt: '2026-11-24T20:00:02+08:00',
-    },
-    {
-      account: 'ops_archive01', channel: 'admin',
-      registeredAt: '2026-11-18T11:20:37+08:00', agreedAt: '2026-11-19T08:54:12+08:00',
     },
   ].map((record, index) => ({
     ...record,

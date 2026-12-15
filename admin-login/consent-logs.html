@@ -51,16 +51,23 @@
       </form>
 
       <section class="admin-card log-list" aria-label="协议同意记录列表">
+        <aside class="field-note" id="account-field-note" aria-labelledby="account-note-title" hidden>
+          <strong id="account-note-title">账号 · 需求说明</strong>
+          <button class="field-note-close" type="button" aria-label="关闭需求说明">×</button>
+          <p>学员账号展示学生编号，后台登录账号展示登录用户名。</p>
+        </aside>
         <aside class="field-note" id="time-field-note" aria-labelledby="time-note-title">
           <strong id="time-note-title">同意时间 · 需求说明</strong>
           <button class="field-note-close" type="button" aria-label="关闭需求说明">×</button>
-          <p>此字段取账号的注册时间。历史记录按可核实的注册时间展示，缺失时显示「—」。</p>
+          <p>同意时间取账号注册时间，按时间从新到旧排列，最新记录在前。缺少可核实时间时显示「—」，排在末尾。</p>
         </aside>
         <div class="table-scroll" tabindex="0" role="region" aria-label="协议同意记录表格">
           <table>
             <thead>
               <tr>
-                <th scope="col">账号</th>
+                <th scope="col">
+                  账号 <button class="demand-mark column-mark" id="account-note-toggle" type="button" aria-label="账号字段需求说明" aria-controls="account-field-note" aria-expanded="false">需求</button>
+                </th>
                 <th scope="col">已同意协议</th>
                 <th scope="col" aria-sort="descending">
                   同意时间 <button class="demand-mark column-mark" id="time-note-toggle" type="button" aria-label="同意时间字段需求说明" aria-controls="time-field-note" aria-expanded="true">需求</button>
@@ -74,9 +81,11 @@
         <footer class="list-footer">
           <span id="log-total" role="status"></span>
           <nav class="pagination" aria-label="分页">
+            <button class="admin-button page-button" id="page-first" type="button" aria-label="第一页">«</button>
             <button class="admin-button page-button" id="page-prev" type="button" aria-label="上一页">‹</button>
             <span class="page-number" id="page-current" aria-current="page">1</span>
             <button class="admin-button page-button" id="page-next" type="button" aria-label="下一页">›</button>
+            <button class="admin-button page-button" id="page-last" type="button" aria-label="最后一页">»</button>
           </nav>
         </footer>
       </section>

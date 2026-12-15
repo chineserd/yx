@@ -3,66 +3,85 @@ const search = document.querySelector('#search-account');
 const rows = document.querySelector('#log-rows');
 const state = document.querySelector('#log-state');
 const total = document.querySelector('#log-total');
+const first = document.querySelector('#page-first');
+const last = document.querySelector('#page-last');
 const previous = document.querySelector('#page-prev');
 const next = document.querySelector('#page-next');
 const current = document.querySelector('#page-current');
 const listPanel = document.querySelector('.log-list');
 const tableScroll = document.querySelector('.table-scroll');
-const noteToggle = document.querySelector('#time-note-toggle');
-const fieldNote = document.querySelector('#time-field-note');
+const fieldNotes = [...listPanel.querySelectorAll('.column-mark')].map(toggle => ({
+  toggle,
+  panel: document.getElementById(toggle.getAttribute('aria-controls')),
+}));
 const pageSize = 10;
+const demoPageCount = 1000;
 const formatTime = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium',
 });
 let keyword = '';
 let page = 1;
-let notePinned = true;
+let pageCount = 1;
+let activeNote = fieldNotes.find(note => !note.panel.hidden);
+let pinnedNote = activeNote;
 
 function positionNote() {
-  if (fieldNote.hidden) return;
-  const anchor = noteToggle.getBoundingClientRect();
-  const panel = listPanel.getBoundingClientRect();
-  const preferredLeft = anchor.left - panel.left;
-  const maximumLeft = listPanel.clientWidth - fieldNote.offsetWidth - 16;
+  if (!activeNote) return;
+  const { toggle, panel } = activeNote;
+  const anchor = toggle.getBoundingClientRect();
+  const container = listPanel.getBoundingClientRect();
+  const preferredLeft = anchor.left - container.left;
+  const maximumLeft = listPanel.clientWidth - panel.offsetWidth - 16;
   const left = Math.max(16, Math.min(preferredLeft, maximumLeft));
-  fieldNote.style.setProperty('--field-note-offset', `${left}px`);
+  panel.style.setProperty('--field-note-offset', `${left}px`);
 }
 
-function showNote(show) {
-  fieldNote.hidden = !show;
-  noteToggle.setAttribute('aria-expanded', String(show));
-  if (show) positionNote();
+function showNote(note) {
+  activeNote = note;
+  for (const fieldNote of fieldNotes) {
+    const open = fieldNote === note;
+    fieldNote.panel.hidden = !open;
+    fieldNote.toggle.setAttribute('aria-expanded', String(open));
+  }
+  positionNote();
 }
 
 function closeNote(restoreFocus = false) {
-  notePinned = false;
-  showNote(false);
-  if (restoreFocus) noteToggle.focus();
+  const trigger = activeNote?.toggle;
+  pinnedNote = null;
+  showNote(null);
+  if (restoreFocus) trigger?.focus();
 }
 
-noteToggle.addEventListener('click', () => {
-  notePinned = !notePinned;
-  showNote(notePinned);
-});
-noteToggle.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') showNote(true);
-});
-for (const element of [noteToggle, fieldNote]) {
-  element.addEventListener('pointerleave', () => {
-    window.setTimeout(() => {
-      if (!notePinned && !noteToggle.matches(':hover') && !fieldNote.matches(':hover')
-        && !fieldNote.contains(document.activeElement)) showNote(false);
-    }, 180);
-  });
+function restorePinnedNote() {
+  window.setTimeout(() => {
+    if (!activeNote) return;
+    const { toggle, panel } = activeNote;
+    if (!toggle.matches(':hover') && !panel.matches(':hover') && !panel.contains(document.activeElement)) {
+      showNote(pinnedNote);
+    }
+  }, 180);
 }
-fieldNote.querySelector('button').addEventListener('click', () => closeNote(true));
+
+for (const note of fieldNotes) {
+  note.toggle.addEventListener('click', () => {
+    pinnedNote = pinnedNote === note ? null : note;
+    showNote(pinnedNote);
+  });
+  note.toggle.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') showNote(note);
+  });
+  note.toggle.addEventListener('pointerleave', restorePinnedNote);
+  note.panel.addEventListener('pointerleave', restorePinnedNote);
+  note.panel.querySelector('button').addEventListener('click', () => closeNote(true));
+}
+
 document.addEventListener('pointerdown', event => {
-  if (!fieldNote.hidden && !fieldNote.contains(event.target) && !noteToggle.contains(event.target)) {
-    closeNote();
-  }
+  if (!activeNote || activeNote.panel.contains(event.target)) return;
+  if (!fieldNotes.some(note => note.toggle.contains(event.target))) closeNote();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !fieldNote.hidden) closeNote(fieldNote.contains(document.activeElement));
+  if (event.key === 'Escape' && activeNote) closeNote(activeNote.panel.contains(document.activeElement));
 });
 window.addEventListener('resize', positionNote);
 tableScroll.addEventListener('scroll', positionNote, { passive: true });
@@ -76,11 +95,13 @@ function render() {
   }
 
   const filtered = records?.filter(record => record.account.toLowerCase().includes(keyword)) ?? [];
-  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const demo = records !== null && !keyword;
+  pageCount = demo ? demoPageCount : Math.max(1, Math.ceil(filtered.length / pageSize));
   page = Math.min(page, pageCount);
   const start = (page - 1) * pageSize;
+  const visibleRecords = demo && page > 1 ? [] : filtered.slice(start, start + pageSize);
   rows.replaceChildren();
-  for (const record of filtered.slice(start, start + pageSize)) {
+  for (const record of visibleRecords) {
     const row = rows.insertRow();
     const registeredAt = consentLogs.registrationTime(record);
     for (const value of [
@@ -93,13 +114,15 @@ function render() {
   }
 
   state.textContent = records === null ? '协议同意记录加载失败，请刷新后重试。'
-    : filtered.length > 0 ? ''
-    : records.length === 0 ? '暂无协议同意记录'
+    : visibleRecords.length > 0 ? ''
+    : demo ? '暂无记录'
     : '未查询到符合条件的记录';
-  total.textContent = records === null ? '' : `共 ${filtered.length} 条`;
+  total.textContent = records === null ? ''
+    : demo ? `共 ${pageCount} 页 · 每页 ${pageSize} 条`
+    : `共 ${filtered.length} 条`;
   current.textContent = page;
-  previous.disabled = page <= 1;
-  next.disabled = page >= pageCount;
+  first.disabled = previous.disabled = page <= 1;
+  last.disabled = next.disabled = page >= pageCount;
 }
 
 filter.addEventListener('submit', event => {
@@ -115,8 +138,10 @@ filter.addEventListener('reset', () => {
   render();
 });
 
+first.addEventListener('click', () => { page = 1; render(); });
 previous.addEventListener('click', () => { page -= 1; render(); });
 next.addEventListener('click', () => { page += 1; render(); });
+last.addEventListener('click', () => { page = pageCount; render(); });
 window.addEventListener('storage', event => {
   if (consentLogs.isLogKey(event.key)) render();
 });
