@@ -38,6 +38,70 @@ const consentLogs = (() => {
       account: 'user_1003', channel: 'app',
       agreedAt: '2026-11-22T15:45:53+08:00',
     },
+    {
+      account: 'user_1096', channel: 'app',
+      registeredAt: '2026-12-15T09:08:19+08:00', agreedAt: '2026-12-15T09:08:42+08:00',
+    },
+    {
+      account: 'ops_service07', channel: 'admin',
+      registeredAt: '2026-12-15T08:32:07+08:00', agreedAt: '2026-12-15T10:05:21+08:00',
+    },
+    {
+      account: 'user_1091', channel: 'app',
+      registeredAt: '2026-12-14T21:14:33+08:00', agreedAt: '2026-12-14T21:15:02+08:00',
+    },
+    {
+      account: 'user_1089', channel: 'app',
+      registeredAt: '2026-12-14T18:06:25+08:00', agreedAt: '2026-12-14T18:08:14+08:00',
+    },
+    {
+      account: 'ops_audit04', channel: 'admin',
+      registeredAt: '2026-12-13T16:23:50+08:00', agreedAt: '2026-12-14T09:10:36+08:00',
+    },
+    {
+      account: 'user_1086', channel: 'app',
+      registeredAt: '2026-12-12T18:51:16+08:00', agreedAt: '2026-12-13T11:20:08+08:00',
+    },
+    {
+      account: 'user_1075', channel: 'app',
+      registeredAt: '2026-12-11T12:38:44+08:00', agreedAt: '2026-12-11T12:40:15+08:00',
+    },
+    {
+      account: 'ops_training02', channel: 'admin',
+      registeredAt: '2026-12-10T09:05:20+08:00', agreedAt: '2026-12-11T08:51:42+08:00',
+    },
+    {
+      account: 'user_1044', channel: 'app',
+      registeredAt: '2026-12-09T22:17:39+08:00', agreedAt: '2026-12-09T22:18:08+08:00',
+    },
+    {
+      account: 'user_1039', channel: 'app',
+      registeredAt: '2026-12-07T07:42:53+08:00', agreedAt: '2026-12-07T07:44:11+08:00',
+    },
+    {
+      account: 'ops_dispatch02', channel: 'admin',
+      registeredAt: '2026-12-06T13:25:57+08:00', agreedAt: '2026-12-08T09:26:14+08:00',
+    },
+    {
+      account: 'user_1030', channel: 'app',
+      registeredAt: '2026-12-06T10:07:35+08:00', agreedAt: '2026-12-06T10:15:22+08:00',
+    },
+    {
+      account: 'user_1024', channel: 'app',
+      registeredAt: '2026-12-04T20:01:05+08:00', agreedAt: '2026-12-04T20:03:10+08:00',
+    },
+    {
+      account: 'ops_service02', channel: 'admin',
+      registeredAt: '2026-11-29T09:40:12+08:00', agreedAt: '2026-11-30T15:08:06+08:00',
+    },
+    {
+      account: 'user_1006', channel: 'app',
+      registeredAt: '2026-11-24T19:54:28+08:00', agreedAt: '2026-11-24T20:00:02+08:00',
+    },
+    {
+      account: 'ops_archive01', channel: 'admin',
+      registeredAt: '2026-11-18T11:20:37+08:00', agreedAt: '2026-11-19T08:54:12+08:00',
+    },
   ].map((record, index) => ({
     ...record,
     id: `sample-${index + 1}`,
@@ -55,16 +119,15 @@ const consentLogs = (() => {
     if (registered) {
       record.registeredAt = agreedAt;
     } else if (channel === 'app') {
-      const existing = list().find(item => item.channel === channel && item.account === account
-        && Number.isFinite(registrationTime(item)));
+      const existing = findRegistrations(readStoredRecords()).get(accountKey(record));
       if (existing) record.registeredAt = existing.registeredAt;
     }
     localStorage.setItem(prefix + id, JSON.stringify(record));
     return record;
   }
 
-  function list() {
-    const records = [...sampleRecords];
+  function readStoredRecords() {
+    const records = [];
     for (const key of Object.keys(localStorage)) {
       if (!key.startsWith(prefix)) continue;
       try {
@@ -82,7 +145,38 @@ const consentLogs = (() => {
         if (!(error instanceof SyntaxError)) throw error;
       }
     }
-    return records.sort((first, second) => {
+    return records;
+  }
+
+  function accountKey({ channel, account }) {
+    return JSON.stringify([channel, account]);
+  }
+
+  function findRegistrations(records) {
+    const registrations = new Map();
+    for (const record of records) {
+      const time = registrationTime(record);
+      if (!Number.isFinite(time)) continue;
+      const key = accountKey(record);
+      const previous = registrations.get(key);
+      if (!previous || time < registrationTime(previous)) registrations.set(key, record);
+    }
+    return registrations;
+  }
+
+  function list() {
+    const storedRecords = readStoredRecords();
+    const registrations = findRegistrations(storedRecords);
+    const records = storedRecords.map(record => {
+      if (Number.isFinite(registrationTime(record))) return record;
+      const registration = registrations.get(accountKey(record));
+      if (registration && registrationTime(registration) <= Date.parse(record.agreedAt)) {
+        return { ...record, registeredAt: registration.registeredAt };
+      }
+      return record;
+    });
+
+    return [...sampleRecords, ...records].sort((first, second) => {
       const registrationOrder = registrationTime(second) - registrationTime(first);
       return registrationOrder || Date.parse(second.agreedAt) - Date.parse(first.agreedAt);
     });
@@ -90,7 +184,7 @@ const consentLogs = (() => {
 
   function registrationTime(record) {
     const time = typeof record.registeredAt === 'string' ? Date.parse(record.registeredAt) : NaN;
-    return Number.isFinite(time) ? time : -Infinity;
+    return Number.isFinite(time) && time <= Date.parse(record.agreedAt) ? time : -Infinity;
   }
 
   function isLogKey(key) {

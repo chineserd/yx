@@ -3,6 +3,7 @@ const account = document.querySelector('#app-account');
 const code = document.querySelector('#app-code');
 const password = document.querySelector('#app-password');
 const consent = document.querySelector('#app-consent');
+const consentDialog = document.querySelector('#app-consent-dialog');
 const sendCode = document.querySelector('#app-send-code');
 const codeStatus = document.querySelector('#app-code-status');
 const passwordToggle = document.querySelector('#app-password-toggle');
@@ -10,9 +11,16 @@ const policyLinks = [...form.querySelectorAll('.app-policy a')];
 const submit = form.querySelector('button[type="submit"]');
 const success = document.querySelector('#app-success');
 const saveError = document.querySelector('#app-save-error');
-const inputs = [account, code, password, consent];
+const inputs = [account, code, password];
 let issuedCode;
 let issuedTo;
+
+if (new URLSearchParams(location.search).has('embedded')) {
+  document.body.classList.add('app-embedded');
+  const back = document.querySelector('#app-back');
+  back.href = './app-login.html#login-preview';
+  back.target = '_parent';
+}
 
 function setError(input, message) {
   const feedback = document.getElementById(`${input.id}-error`);
@@ -53,6 +61,13 @@ for (const input of inputs) {
   });
 }
 
+consent.addEventListener('input', () => {
+  consent.removeAttribute('aria-invalid');
+  saveError.hidden = true;
+});
+
+consentDialog.addEventListener('close', () => consent.focus());
+
 account.addEventListener('input', () => {
   if (issuedTo && issuedTo !== phoneNumber()) resetCode();
 });
@@ -82,6 +97,12 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   if (submit.disabled) return;
   saveError.hidden = true;
+  if (!consent.checked) {
+    consent.setAttribute('aria-invalid', 'true');
+    consentDialog.showModal();
+    return;
+  }
+
   const phone = phoneNumber();
   const codeMessage = !issuedCode || issuedTo !== phone ? '请先获取验证码。'
     : !code.value.trim() ? '请输入验证码。'
@@ -91,7 +112,6 @@ form.addEventListener('submit', event => {
     phoneError(phone),
     codeMessage,
     correctPassword ? '' : '请设置 8–16 位数字和字母组合的密码。',
-    consent.checked ? '' : '请先勾选同意《用户协议》与《隐私政策》。',
   ];
   inputs.forEach((input, index) => setError(input, messages[index]));
   const invalidIndex = messages.findIndex(Boolean);

@@ -20,6 +20,13 @@ let method = 'password';
 let issuedTo = '';
 let issuedCode = '';
 
+if (new URLSearchParams(location.search).has('embedded')) {
+  document.body.classList.add('app-embedded');
+  const register = document.querySelector('#app-new-account');
+  register.href = './app-login.html#register-preview';
+  register.target = '_parent';
+}
+
 function fieldError(input, message) {
   const feedback = document.getElementById(`${input.id}-error`);
   if (message) input.setAttribute('aria-invalid', 'true');

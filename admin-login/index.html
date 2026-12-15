@@ -20,8 +20,8 @@
       <a href="./index.html" aria-current="page">后台-登录页面</a>
       <a href="./consent-logs.html">后台-同意记录</a>
       <a href="./website-footer.html">官网底部</a>
-      <a href="./prd.html">PRD</a>
       <a href="./app-login.html">APP 登入-协议勾选与更新协议</a>
+      <a href="./prd.html">PRD</a>
     </nav>
     <a class="preview-back" id="preview-back" href="../">← 返回原型匯總</a>
   </header>
@@ -80,12 +80,12 @@
           </div>
           <button class="login-submit" type="submit">登 录</button>
           <div class="policy-links">
-            <input type="checkbox" id="consent" required aria-labelledby="consent-label" aria-describedby="consent-error">
+            <input type="checkbox" id="consent" checked required aria-labelledby="consent-label" aria-describedby="consent-error">
             <span id="consent-label">
-              <label for="consent">我已阅读并同意</label>
-              <a href="./policies/user-agreement.html" target="_blank" rel="noopener noreferrer">用户协议</a>
-              <label for="consent">和</label>
-              <a href="./policies/privacy-policy.html" target="_blank" rel="noopener noreferrer">隐私政策</a>
+              <label for="consent">登录即代表同意</label>
+              <a href="./policies/user-agreement.html" target="_blank" rel="noopener noreferrer">《用户协议》</a>
+              <label for="consent">与</label>
+              <a href="./policies/privacy-policy.html" target="_blank" rel="noopener noreferrer">《隐私政策》</a>
             </span>
           </div>
           <p class="field-error consent-error" id="consent-error" hidden></p>

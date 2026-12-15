@@ -59,7 +59,7 @@ const validators = new Map([
       ? ''
       : '运算答案不正确，请重新输入。';
   }],
-  [consent, () => consent.checked ? '' : '请勾选同意用户协议和隐私政策。'],
+  [consent, () => consent.checked ? '' : '请先勾选同意《用户协议》与《隐私政策》。'],
 ]);
 
 for (const [input, validate] of validators) {
@@ -101,7 +101,7 @@ form.addEventListener('submit', event => {
   submit.disabled = true;
   try {
     consentLogs.add('admin', account.value.trim(), consentLinks.map(link => ({
-      name: link.textContent.trim(),
+      name: link.textContent.trim().slice(1, -1),
       url: link.href,
     })));
   } catch {

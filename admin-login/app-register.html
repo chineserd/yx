@@ -21,8 +21,8 @@
       <a href="./index.html">后台-登录页面</a>
       <a href="./consent-logs.html">后台-同意记录</a>
       <a href="./website-footer.html">官网底部</a>
-      <a href="./prd.html">PRD</a>
       <a href="./app-login.html" aria-current="location">APP 登入-协议勾选与更新协议</a>
+      <a href="./prd.html">PRD</a>
     </nav>
     <a class="preview-back" id="preview-back" href="../">← 返回原型匯總</a>
   </header>
@@ -74,7 +74,7 @@
       <p class="app-error app-save-error" id="app-save-error" role="alert" hidden>注册失败，请重试。</p>
       <div class="app-policy" id="app-policy">
         <label class="app-consent-control">
-          <input type="checkbox" id="app-consent" required aria-labelledby="app-policy-label" aria-describedby="app-consent-error">
+          <input type="checkbox" id="app-consent" required aria-labelledby="app-policy-label">
         </label>
         <span id="app-policy-label">
           <label for="app-consent">我已阅读并同意</label>
@@ -83,8 +83,15 @@
           <a href="./policies/privacy-policy.html" target="_blank" rel="noopener noreferrer">《隐私政策》</a>
         </span>
       </div>
-      <p class="app-error app-consent-error" id="app-consent-error" hidden></p>
     </form>
+
+    <dialog class="app-consent-dialog" id="app-consent-dialog" aria-labelledby="app-consent-title" aria-describedby="app-consent-message">
+      <h2 id="app-consent-title">请先同意协议</h2>
+      <p id="app-consent-message">请先勾选同意《用户协议》与《隐私政策》，再继续注册。</p>
+      <form method="dialog">
+        <button class="app-submit" type="submit" autofocus>我知道了</button>
+      </form>
+    </dialog>
 
     <section class="app-success" id="app-success" hidden>
       <h2 tabindex="-1">注册成功</h2>

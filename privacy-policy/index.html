@@ -25,18 +25,18 @@
 </head>
 <body>
 <header class="preview-nav" aria-label="原型导航">
-<div class="project"><span class="project-line"></span><span><small>需求名稱</small><strong>隱私協議-優化</strong></span></div>
+<div class="project"><span class="project-line"></span><span><small>需求名稱</small><strong>用户与隐私协议-内容优化</strong></span></div>
 <a class="preview-tab active" href="#comparison" aria-current="page">網站</a>
-<a class="preview-tab" href="./PRD.md">PRD</a>
+<a class="preview-tab" href="./prd.html">PRD</a>
 <a class="back" id="back-home" href="../../">← 返回原型匯總</a>
 </header>
 <main class="workspace" id="comparison">
-<div class="workspace-head"><div><h1>隐私协议需求对照</h1><p>并列查看官网旧内容、按需求更新后的协议正文与本轮需求。</p></div><div class="sync-hint">只按需求更新协议内容</div></div>
+<div class="workspace-head"><div><h1>用户与隐私协议内容对照</h1><p>并列查看官网旧内容、按需求更新后的协议正文与本轮需求。</p></div></div>
 <div class="comparison">
 <nav class="policy-nav card" aria-label="政策页面"><div class="nav-title">政策项目</div><div class="policy-nav-list" role="tablist" aria-orientation="vertical">
-<button class="policy-tab" id="tab-privacy" role="tab" aria-selected="true" aria-controls="source-panel updated-panel requirements-panel" data-policy="privacy"><span class="tab-number">01</span><span>隐私条例</span></button>
-<button class="policy-tab" id="tab-agreement" role="tab" aria-selected="false" aria-controls="source-panel updated-panel requirements-panel" data-policy="agreement"><span class="tab-number">02</span><span>用户协议</span></button>
-<button class="policy-tab" id="tab-aftersales" role="tab" aria-selected="false" aria-controls="source-panel updated-panel requirements-panel" data-policy="aftersales"><span class="tab-number">03</span><span>港澳售后政策</span></button>
+<button class="policy-tab" id="tab-privacy" role="tab" aria-selected="true" aria-controls="source-panel updated-panel requirements-panel" data-policy="privacy"><span class="tab-number">01</span><span>C端-隐私条例</span></button>
+<button class="policy-tab" id="tab-agreement" role="tab" aria-selected="false" aria-controls="source-panel updated-panel requirements-panel" data-policy="agreement"><span class="tab-number">02</span><span>C端-用户协议</span></button>
+<button class="policy-tab" id="tab-aftersales" role="tab" aria-selected="false" aria-controls="source-panel updated-panel requirements-panel" data-policy="aftersales"><span class="tab-number">03</span><span>用户协议 V1.1（2025-12-14 学校版）</span></button>
 </div></nav>
 <section class="pane card source-pane" id="source-panel" role="tabpanel" aria-labelledby="tab-privacy"><div class="pane-head"><span class="head-dot"></span><h2>舊頁面｜官网现行内容</h2></div><div class="pane-body"><iframe class="source-frame" id="source-frame" title="官网隐私条例旧页面" src="./assets/old-privacy.html"></iframe></div></section>
 <section class="pane card source-pane" id="updated-panel" aria-labelledby="tab-privacy"><div class="pane-head new"><span class="head-dot"></span><h2>官网现行内容-按需求更新</h2></div><div class="pane-body"><iframe class="source-frame" id="updated-frame" title="按需求更新后的隐私条例" src="./assets/updated-privacy.html"></iframe></div></section>
@@ -45,23 +45,22 @@
 </main>
 <script>
 const policies={
- privacy:{file:'privacy',updated:'updated-privacy.html',title:'隐私条例',sourceId:0,items:[
+ privacy:{file:'privacy',updated:'updated-privacy.html',title:'C端-隐私条例',sourceId:0,items:[
+  {title:'正文来源',after:'以最新 C 端 Word 文档为准，与 App、后台登录及官网底部的协议页面一致。'},
   {title:'公司名称',before:'深圳市中文路教育科技 有限公司',after:'中文路（香港）有限公司'},
-  {title:'联系地址',before:'深圳市福田区沙头街道京基滨河时代广场A座2703',after:'香港灣仔軒尼詩道16號宜發大廈23/F全層'},
-  {title:'更新日期',after:'2026 年 1 月 6 日'},
-  {title:'版本号',after:'V1.5'}
+  {title:'联系地址',before:'深圳市福田区沙头街道京基滨河时代广场A座2703',after:'香港灣仔軒尼詩道16號宜發大廈23樓'},
+  {title:'版本号及更新日期',after:'版本号：V1.1  |  更新日期：2026年04月02日'}
  ]},
- agreement:{file:'agreement',updated:'updated-agreement.html',title:'用户协议',sourceId:1,items:[
+ agreement:{file:'agreement',updated:'updated-agreement.html',title:'C端-用户协议',sourceId:1,items:[
+  {title:'正文来源',after:'以最新 C 端 Word 文档为准，与 App、后台登录及官网底部的协议页面一致。'},
   {title:'协议标题',before:'中文路 Plus 用户协议',after:'ChineseRd Plus 用户协议'},
   {title:'公司名称',before:'深圳市中文路教育科技 有限公司',after:'中文路（香港）有限公司'},
-  {title:'更新日期',after:'2026 年 1 月 6 日'},
-  {title:'版本号',after:'V1.5'},
-  {title:'用户协议版本顺序',prefix:'内容顺序：',after:'先显示中文版本，再显示英文版本；中文内容由英文内容翻译。'}
+  {title:'版本号及更新日期',after:'版本号：V1.1  |  更新日期：2026年04月02日'},
+  {title:'用户协议版本顺序',prefix:'内容顺序：',after:'按最新 Word 的顺序先显示中文版本，再显示英文版本。'}
  ]},
- aftersales:{file:'aftersales',updated:'updated-aftersales.html',title:'港澳售后政策',sourceId:2,items:[
-  {title:'更新日期',after:'2026 年 1 月 6 日'},
-  {title:'版本号',after:'V1.5'},
-  {title:'港澳售后政策版本顺序',prefix:'内容顺序：',after:'先显示中文版本，再显示英文版本；中文内容由英文内容翻译。'}
+ aftersales:{file:'aftersales',oldFile:'aftersales-empty',updated:'updated-aftersales.html',title:'用户协议 V1.1（2025-12-14 学校版）',sourceId:2,items:[
+  {title:'版本号及更新日期',after:'版本号：V1.1  |  更新日期：2026年04月02日'},
+  {title:'版本顺序',prefix:'内容顺序：',after:'先显示中文版本，再显示英文版本；中文内容由英文内容翻译。'}
  ]}
 };
 const tabs=[...document.querySelectorAll('.policy-tab')];
@@ -75,7 +74,7 @@ function render(key){
  const p=policies[key]||policies.privacy;
  tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.policy===key)));
  sourcePanel.setAttribute('aria-labelledby','tab-'+key);
- frame.src='./assets/old-'+p.file+'.html';
+ frame.src='./assets/old-'+(p.oldFile||p.file)+'.html';
  frame.title='官网'+p.title+'旧页面内容';
  updatedFrame.src='./assets/'+p.updated;
  updatedFrame.title='官网'+p.title+'按需求更新后的内容';
