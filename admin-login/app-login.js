@@ -2,6 +2,7 @@ const form = document.querySelector('#app-form');
 const account = document.querySelector('#app-account');
 const code = document.querySelector('#app-code');
 const password = document.querySelector('#app-password');
+const consent = document.querySelector('#app-consent');
 const sendCode = document.querySelector('#app-send-code');
 const codeStatus = document.querySelector('#app-code-status');
 const passwordToggle = document.querySelector('#app-password-toggle');
@@ -9,7 +10,7 @@ const policyLinks = [...form.querySelectorAll('.app-policy a')];
 const submit = form.querySelector('button[type="submit"]');
 const success = document.querySelector('#app-success');
 const saveError = document.querySelector('#app-save-error');
-const inputs = [account, code, password];
+const inputs = [account, code, password, consent];
 let issuedCode;
 let issuedTo;
 
@@ -86,7 +87,12 @@ form.addEventListener('submit', event => {
     : !code.value.trim() ? '请输入验证码。'
     : code.value.trim() === issuedCode ? '' : '验证码不正确，请重新输入。';
   const correctPassword = /^(?=.*[a-z])(?=.*\d)[a-z\d]{8,16}$/i.test(password.value);
-  const messages = [phoneError(phone), codeMessage, correctPassword ? '' : '请设置 8–16 位数字和字母组合的密码。'];
+  const messages = [
+    phoneError(phone),
+    codeMessage,
+    correctPassword ? '' : '请设置 8–16 位数字和字母组合的密码。',
+    consent.checked ? '' : '请先勾选同意《用户协议》与《隐私政策》。',
+  ];
   inputs.forEach((input, index) => setError(input, messages[index]));
   const invalidIndex = messages.findIndex(Boolean);
   if (invalidIndex >= 0) {

@@ -4,7 +4,7 @@ const consentLogs = (() => {
     ['app', 'App 登录'],
     ['admin', '后台账号登录'],
   ]);
-  const samplePolicies = [{ name: '服务协议' }, { name: '隐私政策' }];
+  const samplePolicies = [{ name: '用户协议' }, { name: '隐私政策' }];
   const sampleRecords = [
     {
       account: 'user_1082', channel: 'app',

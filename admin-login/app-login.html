@@ -67,15 +67,21 @@
         <p class="app-password-rules" id="app-password-rules">8~16位数字+字母</p>
       </div>
 
-      <button class="app-submit" type="submit" aria-describedby="app-policy">立即注册</button>
+      <button class="app-submit" type="submit" aria-describedby="app-policy-label">立即注册</button>
       <p class="app-contact">收不到验证码？ <a href="mailto:support@chineserd.com">联系我们</a></p>
       <p class="app-error app-save-error" id="app-save-error" role="alert" hidden>注册失败，请重试。</p>
-      <p class="app-policy" id="app-policy">
-        注册即代表同意
-        <a href="https://www.chineserd.com.hk/privacypolicys/?selectId=1" target="_blank" rel="noopener noreferrer">《用户协议》</a>
-        与
-        <a href="https://www.chineserd.com.hk/privacypolicys/?selectId=0" target="_blank" rel="noopener noreferrer">《隐私政策》</a>
-      </p>
+      <div class="app-policy" id="app-policy">
+        <label class="app-consent-control">
+          <input type="checkbox" id="app-consent" required aria-labelledby="app-policy-label" aria-describedby="app-consent-error">
+        </label>
+        <span id="app-policy-label">
+          <label for="app-consent">我已阅读并同意</label>
+          <a href="./policies/user-agreement.html" target="_blank" rel="noopener noreferrer">《用户协议》</a>
+          与
+          <a href="./policies/privacy-policy.html" target="_blank" rel="noopener noreferrer">《隐私政策》</a>
+        </span>
+      </div>
+      <p class="app-error app-consent-error" id="app-consent-error" hidden></p>
     </form>
 
     <section class="app-success" id="app-success" hidden>

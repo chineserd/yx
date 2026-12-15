@@ -59,7 +59,7 @@ const validators = new Map([
       ? ''
       : '运算答案不正确，请重新输入。';
   }],
-  [consent, () => consent.checked ? '' : '请勾选同意服务协议和隐私政策。'],
+  [consent, () => consent.checked ? '' : '请勾选同意用户协议和隐私政策。'],
 ]);
 
 for (const [input, validate] of validators) {
