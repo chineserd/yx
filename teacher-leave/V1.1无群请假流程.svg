@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 515" width="720" height="515"
+     role="img" aria-labelledby="flow-title flow-description">
+  <title id="flow-title">V1.1 无群请假流程</title>
+  <desc id="flow-description">已约好的时间仍须家长在 App 确认。家长确认改约或顺延后，系统修改课程，再由学管审核。无法联系、超时未确认或需要代课交学管处理，确认前沿用原课表。后台操作记录可查人员、时间和明细。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#587186"/>
+    </marker>
+    <style>
+      .box { stroke-width:1.4; }
+      .teacher { fill:#edf5ff; stroke:#7599c1; }
+      .parent { fill:#fff5df; stroke:#ba995a; }
+      .manager { fill:#eaf5ef; stroke:#6b9b8c; }
+      .system { fill:#f1f4f7; stroke:#8d9eb2; }
+      .finish { fill:#edf5ff; stroke:#7599c1; }
+      .arrow,.line { fill:none; stroke:#587186; stroke-width:1.8; stroke-linejoin:round; }
+      .arrow { marker-end:url(#arrow); }
+      .dashed { stroke-dasharray:4 4; }
+      text { text-anchor:middle; font-family:"PingFang SC","Microsoft YaHei",sans-serif; fill:#24384f; }
+      .label { font-weight:600; font-size:17px; }
+      .note { font-size:14px; fill:#46596a; }
+    </style>
+  </defs>
+  <path class="arrow" d="M 360 68 V 86 H 185 V 110"/>
+  <path class="arrow" d="M 360 86 H 698 V 291 H 672"/>
+  <path class="arrow" d="M 185 172 V 260"/>
+  <path class="arrow" d="M 185 196 H 520 V 260"/>
+  <path class="arrow" d="M 185 322 V 350"/>
+  <path class="arrow" d="M 520 322 V 350"/>
+  <path class="line" d="M 185 409 V 431 H 520 V 409"/>
+  <path class="arrow" d="M 360 431 V 448"/>
+  <rect x="198.5" y="76" width="119" height="23" rx="4" fill="#fff"/><text class="note" x="258" y="92">发家长确认</text>
+  <rect x="460" y="76" width="192" height="23" rx="4" fill="#fff"/><text class="note" x="556" y="92">无法联系或临时请假尚未约好</text>
+  <rect x="111.5" y="221" width="147" height="23" rx="4" fill="#fff"/><text class="note" x="185" y="237">确认改约或顺延</text>
+  <rect x="437.5" y="221" width="165" height="23" rx="4" fill="#fff"/><text class="note" x="520" y="237">代课或超时未确认</text>
+  <g><rect class="box teacher" x="189" y="12" width="342" height="56" rx="8"/><text class="label" x="360.0" y="36">教师在后台提交请假</text><text class="note" x="360.0" y="58">填入约定时间或提供候选时段</text></g>
+  <g><rect class="box parent" x="24" y="110" width="322" height="62" rx="8"/><text class="label" x="185.0" y="134">家长确认课程安排</text><text class="note" x="185.0" y="156">已约好的时间也须在 App 确认</text></g>
+  
+  <g><rect class="box system" x="24" y="260" width="322" height="62" rx="8"/><text class="label" x="185.0" y="284">系统修改课程</text><text class="note" x="185.0" y="306">采用家长确认的时间</text></g>
+  <g><rect class="box manager" x="369" y="260" width="303" height="62" rx="8"/><text class="label" x="520.5" y="284">转学管处理</text><text class="note" x="520.5" y="306">确认安排前沿用原课表</text></g>
+  <g><rect class="box manager" x="24" y="350" width="322" height="59" rx="8"/><text class="label" x="185.0" y="375">学管审核</text><text class="note" x="185.0" y="397">记录审核人、时间和结果</text></g>
+  <g><rect class="box system" x="369" y="350" width="303" height="59" rx="8"/><text class="label" x="520.5" y="385.5">学管确认后更新课表</text></g>
+  <g><rect class="box finish" x="191" y="448" width="338" height="55" rx="8"/><text class="label" x="360.0" y="471">教师与家长查看处理结果</text><text class="note" x="360.0" y="492">后台操作记录可查人员、时间和明细</text></g>
+</svg>
