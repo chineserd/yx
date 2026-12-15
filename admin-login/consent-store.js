@@ -11,7 +11,7 @@ const consentLogs = (() => {
       registeredAt: '2026-12-12T08:26:04+08:00', agreedAt: '2026-12-12T08:26:12+08:00',
     },
     {
-      account: 'ops_service03', channel: 'admin',
+      account: '+852 **** 8086', channel: 'app',
       registeredAt: '2026-12-08T10:06:49+08:00', agreedAt: '2026-12-09T09:35:07+08:00',
     },
     {
@@ -23,7 +23,7 @@ const consentLogs = (() => {
       registeredAt: '2026-12-15T09:08:19+08:00', agreedAt: '2026-12-15T09:08:42+08:00',
     },
     {
-      account: 'admin', channel: 'admin',
+      account: '+852 **** 3187', channel: 'app',
       registeredAt: '2026-12-15T08:32:07+08:00', agreedAt: '2026-12-15T10:05:21+08:00',
     },
     {
@@ -35,7 +35,7 @@ const consentLogs = (() => {
       registeredAt: '2026-12-14T18:06:25+08:00', agreedAt: '2026-12-14T18:08:14+08:00',
     },
     {
-      account: 'ops_audit04', channel: 'admin',
+      account: '+852 **** 6240', channel: 'app',
       registeredAt: '2026-12-13T16:23:50+08:00', agreedAt: '2026-12-14T09:10:36+08:00',
     },
     {
