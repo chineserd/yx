@@ -7,7 +7,7 @@ const consentLogs = (() => {
   const samplePolicies = [{ name: '用户协议' }, { name: '隐私政策' }];
   const sampleRecords = [
     {
-      account: 'HKC14542', channel: 'app',
+      account: '+852 **** 4521', channel: 'app',
       registeredAt: '2026-12-12T08:26:04+08:00', agreedAt: '2026-12-12T08:26:12+08:00',
     },
     {
@@ -15,11 +15,11 @@ const consentLogs = (() => {
       registeredAt: '2026-12-08T10:06:49+08:00', agreedAt: '2026-12-09T09:35:07+08:00',
     },
     {
-      account: 'HKC14168', channel: 'app',
+      account: '+852 **** 1683', channel: 'app',
       agreedAt: '2026-11-22T15:45:53+08:00',
     },
     {
-      account: 'HKC14632', channel: 'app',
+      account: '+852 **** 9032', channel: 'app',
       registeredAt: '2026-12-15T09:08:19+08:00', agreedAt: '2026-12-15T09:08:42+08:00',
     },
     {
@@ -27,11 +27,11 @@ const consentLogs = (() => {
       registeredAt: '2026-12-15T08:32:07+08:00', agreedAt: '2026-12-15T10:05:21+08:00',
     },
     {
-      account: 'HKC14605', channel: 'app',
+      account: '+852 **** 4605', channel: 'app',
       registeredAt: '2026-12-14T21:14:33+08:00', agreedAt: '2026-12-14T21:15:02+08:00',
     },
     {
-      account: 'HKC14597', channel: 'app',
+      account: '+852 **** 5678', channel: 'app',
       registeredAt: '2026-12-14T18:06:25+08:00', agreedAt: '2026-12-14T18:08:14+08:00',
     },
     {
@@ -39,11 +39,11 @@ const consentLogs = (() => {
       registeredAt: '2026-12-13T16:23:50+08:00', agreedAt: '2026-12-14T09:10:36+08:00',
     },
     {
-      account: 'HKC14551', channel: 'app',
+      account: '+852 **** 4551', channel: 'app',
       registeredAt: '2026-12-12T18:51:16+08:00', agreedAt: '2026-12-13T11:20:08+08:00',
     },
     {
-      account: 'HKC14516', channel: 'app',
+      account: '+852 **** 4516', channel: 'app',
       registeredAt: '2026-12-11T12:38:44+08:00', agreedAt: '2026-12-11T12:40:15+08:00',
     },
   ].map((record, index) => ({

@@ -86,6 +86,19 @@ document.addEventListener('keydown', event => {
 window.addEventListener('resize', positionNote);
 tableScroll.addEventListener('scroll', positionNote, { passive: true });
 
+function displayAccount({ account, channel }) {
+  if (channel !== 'app') return account;
+
+  const phone = account.replace(/[\s-]/g, '');
+  const hongKongPhone = /^(?:(?:\+?852)?\d{4}|\+?852\*{4})(\d{4})$/.exec(phone);
+  if (hongKongPhone) return `+852 **** ${hongKongPhone[1]}`;
+  if (/^(?:(?:\+86|86)?1\d{2})?\*{4}\d{4}$/.test(phone)) return phone;
+  const mainlandPhone = /^((?:\+86|86)?1\d{2})\d{4}(\d{4})$/.exec(phone);
+  if (mainlandPhone) return `${mainlandPhone[1]}****${mainlandPhone[2]}`;
+  if (/^\+?[1-9]\d{7,14}$/.test(phone)) return `****${phone.slice(-4)}`;
+  return '—';
+}
+
 function render() {
   let records;
   try {
@@ -94,7 +107,8 @@ function render() {
     records = null;
   }
 
-  const filtered = records?.filter(record => record.account.toLowerCase().includes(keyword)) ?? [];
+  const filtered = records?.filter(record => record.account.toLowerCase().includes(keyword)
+    || displayAccount(record).toLowerCase().includes(keyword)) ?? [];
   const demo = records !== null && !keyword;
   pageCount = demo ? demoPageCount : Math.max(1, Math.ceil(filtered.length / pageSize));
   page = Math.min(page, pageCount);
@@ -105,7 +119,7 @@ function render() {
     const row = rows.insertRow();
     const registeredAt = consentLogs.registrationTime(record);
     for (const value of [
-      record.account,
+      displayAccount(record),
       record.policies.map(policy => policy.name).join('、'),
       Number.isFinite(registeredAt) ? formatTime.format(registeredAt) : '—',
     ]) {
