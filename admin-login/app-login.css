@@ -1,4 +1,6 @@
 body.app-preview { background: #f1f2f6; }
+.app-embedded .preview-header { display: none; }
+.app-embedded .app-canvas { margin-top: 0; min-height: 100svh; }
 .app-canvas {
   --app-primary: #e80202;
   max-width: 430px;
@@ -178,4 +180,48 @@ body.app-preview { background: #f1f2f6; }
   .app-canvas { padding-inline: 22px; }
   .app-fields { padding-inline: 19px; }
   .app-field input { font-size: 14px; }
+}
+
+.app-sign-in .app-toolbar { justify-content: flex-end; }
+.app-sign-in .app-welcome { margin-block: 28px 42px; }
+.app-account-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 26px;
+}
+.app-account-modes button {
+  min-height: 46px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 26px 10px 10px 26px;
+  background: #e7effe;
+  color: #344054;
+  font-size: clamp(13px, 4vw, 16px);
+  white-space: nowrap;
+}
+.app-account-modes button:last-child { border-radius: 10px 26px 26px 10px; }
+.app-account-modes button[aria-pressed="true"] { background: var(--app-primary); color: #fff; font-weight: 650; }
+.app-methods { display: flex; gap: 16px; margin: 0 0 6px; }
+.app-methods button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 20px;
+}
+.app-methods button[aria-pressed="true"] { color: #282828; font-weight: 700; }
+.app-methods button + button { padding-left: 15px; position: relative; }
+.app-methods button + button::before { position: absolute; top: 12px; bottom: 12px; left: 0; border-left: 1px solid #ddd; content: ""; }
+.app-sign-in select { min-height: 44px; max-width: 64px; border: 0; background: #fff; color: #303030; font: inherit; }
+.app-forgot, .app-new-account { display: flex; min-height: 44px; justify-content: flex-end; align-items: center; font-size: 14px; text-decoration: none; }
+.app-forgot { margin-top: 6px; color: #363636; }
+.app-new-account { margin-top: 31px; color: var(--app-primary); }
+.app-sign-in .app-submit { margin-top: 7px; }
+.app-sign-in .app-policy { margin-top: 11px; }
+.app-forgot:hover, .app-new-account:hover { text-decoration: underline; }
+@media (max-width: 399px) {
+  .app-sign-in .app-welcome { margin-block: 25px 35px; }
+  .app-sign-in .app-new-account { margin-top: 22px; }
 }

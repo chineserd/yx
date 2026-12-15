@@ -11,10 +11,6 @@ const tableScroll = document.querySelector('.table-scroll');
 const noteToggle = document.querySelector('#time-note-toggle');
 const fieldNote = document.querySelector('#time-field-note');
 const pageSize = 10;
-const sourceLabels = new Map([
-  ['app', 'App 登录'],
-  ['admin', '后台登录'],
-]);
 const formatTime = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium',
 });
@@ -91,7 +87,6 @@ function render() {
       record.account,
       record.policies.map(policy => policy.name).join('、'),
       Number.isFinite(registeredAt) ? formatTime.format(registeredAt) : '—',
-      sourceLabels.get(record.channel),
     ]) {
       row.insertCell().textContent = value;
     }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRD · 中文路协议同意与入口</title>
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="preview-pages.css">
+<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head>
+<body>
+  <header class="preview-header" lang="zh-HK">
+    <div class="preview-title"><span>需求名稱</span><strong>中文路-新增隱私與用戶協議（後台登錄頁+用戶候選記錄）</strong></div>
+    <nav class="preview-tabs" aria-label="原型端口" lang="zh-CN">
+      <a href="./index.html">后台-登录页面</a>
+      <a href="./consent-logs.html">后台-同意记录</a>
+      <a href="./website-footer.html">官网底部</a>
+      <a href="./prd.html" aria-current="page">PRD</a>
+      <a href="./app-login.html">APP 登入-协议勾选与更新协议</a>
+    </nav>
+    <a class="preview-back" href="../">← 返回原型匯總</a>
+  </header>
+  <main class="spec-layout">
+    <nav class="spec-toc" aria-label="PRD 目录">
+      <a href="#scope">一、涉及端口 · 菜单 · 功能点</a>
+      <a href="#review">二、PRD 走查提醒</a>
+      <a href="#rules">三、业务规则</a>
+      <a href="#accept">四、验收</a>
+    </nav>
+    <article class="spec">
+      <header class="spec-title"><h1>中文路协议同意与入口</h1><p>PRD · V0.1 · 更新日期 2026-12-15</p></header>
+      <p>用户可在登录或注册时查看并同意协议，管理员可在后台按账号查询同意记录。</p>
+      <section id="scope">
+        <h2>一、涉及端口 · 菜单 · 功能点</h2>
+        <ol>
+          <li><a href="./index.html">后台｜登录页面</a>。登录按钮下方提供协议勾选和两个协议入口。</li>
+          <li><a href="./consent-logs.html">后台｜系统监控 → 协议同意记录</a>。按账号查询协议及时间。</li>
+          <li><a href="./app-login.html#login-preview">App｜登录</a>与<a href="./app-login.html#register-preview">新用户注册</a>。两个页面均提供协议勾选和协议入口。</li>
+          <li><a href="./website-footer.html">官网｜页面底部</a>。提供用户协议和隐私政策入口。</li>
+        </ol>
+      </section>
+      <section id="review">
+        <h2>二、PRD 走查提醒</h2>
+        <ul>
+          <li>历史数据。已有账号及协议同意记录如何兼容？</li>
+          <li>老 App 兼容。旧版本登录、注册及协议入口是否受影响？</li>
+          <li>关联范围。后台、App 和官网的协议是否使用同一版正文？</li>
+          <li>异常与边界。未勾选、注册或登录失败、缺少注册时间时如何反馈？</li>
+        </ul>
+      </section>
+      <section id="rules">
+        <h2>三、业务规则</h2>
+        <h3>3.1 协议入口与正文</h3>
+        <p>后台登录、App 登录、App 注册和官网底部共用<a href="./policies/user-agreement.html">《用户协议》</a>与<a href="./policies/privacy-policy.html">《隐私政策》</a>。正文按已提供的最新 C 端 Word 文档更新，保留原有标题、版本号和更新日期。</p>
+        <h3>3.2 协议勾选</h3>
+        <p>登录与注册页面显示「我已阅读并同意《用户协议》与《隐私政策》」。勾选框默认未选中。用户可独立打开协议，打开协议时保持当前勾选状态。未勾选时提交，页面提示先同意协议。</p>
+        <h3>3.3 协议同意记录</h3>
+        <p>仅在用户勾选且登录或注册成功后新增一条同意记录。后台列表显示账号、已同意协议、同意时间，并支持按账号查询。列表中的「同意时间」按现行需求取账号注册时间，缺失显示「—」。</p>
+      </section>
+      <section id="accept">
+        <h2>四、验收</h2>
+        <table><thead><tr><th scope="col">项目</th></tr></thead><tbody>
+          <tr><td>后台及 App｜打开登录或注册页，协议框默认未勾选。未勾选时提交，显示同意提示。打开两个协议，分别呈现指定 Word 文档正文。</td></tr>
+          <tr><td>后台｜协议同意记录。成功登录或注册后按对应账号查询，可查看同意协议和时间。缺少注册时间的记录显示「—」。</td></tr>
+          <tr><td>官网｜页面底部。两个链接分别打开同一份用户协议和隐私政策正文。</td></tr>
+        </tbody></table>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

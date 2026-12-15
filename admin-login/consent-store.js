@@ -52,7 +52,13 @@ const consentLogs = (() => {
     const id = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
     const agreedAt = new Date().toISOString();
     const record = { id, account, policies, channel, source, agreedAt };
-    if (registered) record.registeredAt = agreedAt;
+    if (registered) {
+      record.registeredAt = agreedAt;
+    } else if (channel === 'app') {
+      const existing = list().find(item => item.channel === channel && item.account === account
+        && Number.isFinite(registrationTime(item)));
+      if (existing) record.registeredAt = existing.registeredAt;
+    }
     localStorage.setItem(prefix + id, JSON.stringify(record));
     return record;
   }

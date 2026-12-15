@@ -80,8 +80,8 @@ button { cursor: pointer; }
   text-decoration: none;
 }
 
-.preview-tabs a:is([aria-current="page"], :hover) { color: #3563ff; background: #f5f8ff; }
-.preview-tabs a[aria-current="page"] { border-bottom-color: #3563ff; }
+.preview-tabs a:is([aria-current], :hover) { color: #3563ff; background: #f5f8ff; }
+.preview-tabs a[aria-current] { border-bottom-color: #3563ff; }
 
 .preview-back {
   margin-left: auto;
