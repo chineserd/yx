@@ -79,9 +79,19 @@
           "title": "用户与隐私协议-内容优化",
           "folderName": "用户与隐私协议-内容优化",
           "previewUrl": "./privacy-policy/",
-          "businessCategory": "未分类",
+          "businessCategory": "中文路",
           "updatedAt": "2026-12-15",
           "createdAt": "2026-12-14"
+        },
+        {
+          "id": "LOCAL-oms-phone-mask-20261214",
+          "status": "in-progress",
+          "title": "手机号码脱敏-OMS",
+          "folderName": "手机号码脱敏-OMS",
+          "previewUrl": "./oms-phone-mask/",
+          "updatedAt": "2026-12-14",
+          "createdAt": "2026-12-14",
+          "businessCategory": "中文路"
         }
       ],
       "expanded": true,
@@ -115,17 +125,6 @@
           "updatedAt": "2026-12-07",
           "createdAt": "2026-11-26",
           "businessCategory": "未分类"
-        },
-        {
-          "id": "LOCAL-oms-phone-mask-20261214",
-          "status": "in-progress",
-          "title": "手机号码脱敏-OMS",
-          "folderName": "手机号码脱敏-OMS",
-          "localSource": "02 可开发-进入排期/手机号码脱敏-OMS",
-          "previewUrl": "./oms-phone-mask/",
-          "updatedAt": "2026-12-14",
-          "createdAt": "2026-12-14",
-          "businessCategory": "中文路"
         },
         {
           "id": "REQ-CHINESE-REPORT",
