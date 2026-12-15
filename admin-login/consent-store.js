@@ -53,7 +53,7 @@ const consentLogs = (() => {
     source: sources.get(record.channel),
   }));
 
-  function add(channel, account, policies, { registered = false } = {}) {
+  function add(channel, account, policies, { registered = false, rememberConsent = false } = {}) {
     const source = sources.get(channel);
     if (!source) throw new TypeError('未知的登录来源');
     const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -66,6 +66,7 @@ const consentLogs = (() => {
       const existing = findRegistrations(readStoredRecords()).get(accountKey(record));
       if (existing) record.registeredAt = existing.registeredAt;
     }
+    if (channel === 'admin' && rememberConsent) record.rememberConsent = true;
     localStorage.setItem(prefix + id, JSON.stringify(record));
     return record;
   }
@@ -90,6 +91,11 @@ const consentLogs = (() => {
       }
     }
     return records;
+  }
+
+  function remembersAdminConsent(account) {
+    return readStoredRecords().some(record => record.channel === 'admin'
+      && record.account === account && record.rememberConsent === true);
   }
 
   function accountKey({ channel, account }) {
@@ -135,5 +141,5 @@ const consentLogs = (() => {
     return key === null || key.startsWith(prefix);
   }
 
-  return { add, list, registrationTime, isLogKey };
+  return { add, list, registrationTime, isLogKey, remembersAdminConsent };
 })();

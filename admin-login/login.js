@@ -4,12 +4,53 @@ const account = document.querySelector('#account');
 const password = document.querySelector('#password');
 const answer = document.querySelector('#answer');
 const consent = document.querySelector('#consent');
+const consentNote = document.querySelector('#consent-note');
+const consentNoteToggle = document.querySelector('#consent-note-toggle');
 const consentLinks = [...document.querySelectorAll('.policy-links a')];
 const submit = form.querySelector('button[type="submit"]');
 const expression = document.querySelector('#captcha-expression');
 const result = document.querySelector('#form-result');
 const challenges = [[9, 2], [6, 3], [8, 4], [5, 2]];
 let challengeIndex = 0;
+let consentAccount;
+let consentRemembered = false;
+let consentNotePinned = false;
+
+function showConsentNote(show) {
+  consentNote.hidden = !show;
+  consentNoteToggle.setAttribute('aria-expanded', String(show));
+}
+
+function closeConsentNote(restoreFocus = false) {
+  consentNotePinned = false;
+  showConsentNote(false);
+  if (restoreFocus) consentNoteToggle.focus();
+}
+
+consentNoteToggle.addEventListener('click', () => {
+  consentNotePinned = !consentNotePinned;
+  showConsentNote(consentNotePinned);
+});
+consentNoteToggle.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') showConsentNote(true);
+});
+for (const element of [consentNoteToggle, consentNote]) {
+  element.addEventListener('pointerleave', () => {
+    window.setTimeout(() => {
+      if (!consentNotePinned && !consentNoteToggle.matches(':hover') && !consentNote.matches(':hover')
+        && !consentNote.contains(document.activeElement)) showConsentNote(false);
+    }, 180);
+  });
+}
+document.querySelector('#consent-note-close').addEventListener('click', () => closeConsentNote(true));
+document.addEventListener('pointerdown', event => {
+  if (!consentNote.hidden && !consentNote.contains(event.target) && !consentNoteToggle.contains(event.target)) {
+    closeConsentNote();
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !consentNote.hidden) closeConsentNote(consentNote.contains(document.activeElement));
+});
 
 function selectTab(selected) {
   for (const tab of tabs) {
@@ -48,6 +89,22 @@ function fieldError(input, message = '') {
   error.hidden = !message;
 }
 
+function syncConsent() {
+  const name = account.value.trim();
+  if (name === consentAccount) return;
+
+  consentAccount = name;
+  try {
+    consentRemembered = Boolean(name) && consentLogs.remembersAdminConsent(name);
+  } catch {
+    consentRemembered = false;
+  }
+  consent.checked = consentRemembered;
+  fieldError(consent);
+}
+
+account.addEventListener('input', syncConsent);
+
 const validators = new Map([
   [account, () => account.value.trim() ? '' : '请输入账号。'],
   [password, () => password.value ? '' : '请输入密码。'],
@@ -85,6 +142,7 @@ document.querySelector('#captcha-refresh').addEventListener('click', () => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (submit.disabled) return;
+  syncConsent();
   result.hidden = true;
   let firstInvalid;
   for (const [input, validate] of validators) {
@@ -100,10 +158,12 @@ form.addEventListener('submit', event => {
 
   submit.disabled = true;
   try {
-    consentLogs.add('admin', account.value.trim(), consentLinks.map(link => ({
-      name: link.textContent.trim().slice(1, -1),
-      url: link.href,
-    })));
+    if (!consentRemembered) {
+      consentLogs.add('admin', consentAccount, consentLinks.map(link => ({
+        name: link.textContent.trim().slice(1, -1),
+        url: link.href,
+      })), { rememberConsent: true });
+    }
   } catch {
     submit.disabled = false;
     result.textContent = '同意记录保存失败，请重试。';
@@ -114,4 +174,9 @@ form.addEventListener('submit', event => {
   location.assign('./consent-logs.html');
 });
 
-window.addEventListener('pageshow', () => { submit.disabled = false; });
+window.addEventListener('pageshow', () => {
+  submit.disabled = false;
+  consentAccount = undefined;
+  syncConsent();
+});
+syncConsent();

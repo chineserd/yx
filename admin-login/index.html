@@ -80,13 +80,19 @@
           </div>
           <button class="login-submit" type="submit">登 录</button>
           <div class="policy-links">
-            <input type="checkbox" id="consent" checked required aria-labelledby="consent-label" aria-describedby="consent-error">
+            <input type="checkbox" id="consent" required aria-labelledby="consent-label" aria-describedby="consent-error">
             <span id="consent-label">
               <label for="consent">登录即代表同意</label>
               <a href="./policies/user-agreement.html" target="_blank" rel="noopener noreferrer">《用户协议》</a>
               <label for="consent">与</label>
               <a href="./policies/privacy-policy.html" target="_blank" rel="noopener noreferrer">《隐私政策》</a>
             </span>
+            <button class="consent-note-mark" id="consent-note-toggle" type="button" aria-label="协议勾选需求说明" aria-controls="consent-note" aria-expanded="false">需求</button>
+            <aside class="consent-note" id="consent-note" aria-labelledby="consent-note-title" hidden>
+              <strong id="consent-note-title">协议勾选 · 需求说明</strong>
+              <button class="consent-note-close" id="consent-note-close" type="button" aria-label="关闭需求说明">×</button>
+              <p>首次登录或更换浏览器时，需手动勾选。勾选并登录成功后，当前浏览器会记住同一账号的勾选状态。</p>
+            </aside>
           </div>
           <p class="field-error consent-error" id="consent-error" hidden></p>
           <p class="form-result" id="form-result" role="alert" hidden></p>
