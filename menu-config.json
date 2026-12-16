@@ -2,7 +2,7 @@
   "meta": {
     "title": "中文路需求原型汇总",
     "subtitle": "Product Prototype Overview · 产品经理维护",
-    "updatedAt": "2026-12-15",
+    "updatedAt": "2026-12-16",
     "owner": "PM",
     "version": "1.0"
   },
@@ -86,17 +86,6 @@
           "createdAt": "2026-12-14"
         },
         {
-          "id": "LOCAL-2a4fc88ee622",
-          "status": "in-progress",
-          "title": "用户与隐私协议-内容优化",
-          "folderName": "用户与隐私协议-内容优化",
-          "localSource": "01 完成开发-待上线/中文路/用户与隐私协议-内容优化",
-          "previewUrl": "./privacy-policy/",
-          "businessCategory": "中文路",
-          "updatedAt": "2026-12-15",
-          "createdAt": "2026-12-14"
-        },
-        {
           "id": "LOCAL-7d2a9d5bfa58",
           "status": "in-progress",
           "title": "个人短讲-普通话科",
@@ -125,7 +114,7 @@
           "folderName": "作文題庫－寫前指導－體驗入口",
           "localSource": "02 可开发-进入排期/中文科/作文題庫－寫前指導－體驗入口",
           "previewUrl": "./writing-blueprint-preview/",
-          "updatedAt": "2026-12-15",
+          "updatedAt": "2026-12-16",
           "createdAt": "2026-11-17",
           "businessCategory": "中文科"
         },
@@ -248,6 +237,17 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-12-08",
           "createdAt": "2026-10-29"
+        },
+        {
+          "id": "LOCAL-recitation-20261215",
+          "status": "in-progress",
+          "title": "朗诵比赛",
+          "folderName": "朗诵比赛",
+          "localSource": "03 评审中/朗诵比赛",
+          "previewUrl": "./recitation/",
+          "businessCategory": "普通话科",
+          "updatedAt": "2026-12-15",
+          "createdAt": "2026-12-15"
         }
       ]
     },
@@ -486,7 +486,7 @@
           "title": "新增作文题库",
           "folderName": "新增作文题库",
           "localSource": "05 迭代记录/2026.11/中文科/新增作文题库",
-          "previewUrl": "./2026.11/新增作文题库/",
+          "previewUrl": "./2026.11/%E6%96%B0%E5%A2%9E%E4%BD%9C%E6%96%87%E9%A2%98%E5%BA%93/",
           "updatedAt": "2026-11-23",
           "createdAt": "2026-11-03"
         },
@@ -496,7 +496,7 @@
           "title": "星级评分方式（老师可选可配）",
           "folderName": "星级评分方式（老师可选可配）",
           "localSource": "05 迭代记录/2026.11/中文科/星级评分方式（老师可选可配）",
-          "previewUrl": "./2026.11/星级评分方式（老师可选可配）/",
+          "previewUrl": "./2026.11/%E6%98%9F%E7%BA%A7%E8%AF%84%E5%88%86%E6%96%B9%E5%BC%8F%EF%BC%88%E8%80%81%E5%B8%88%E5%8F%AF%E9%80%89%E5%8F%AF%E9%85%8D%EF%BC%89/",
           "updatedAt": "2026-11-24",
           "createdAt": "2026-11-03"
         },
@@ -546,7 +546,7 @@
           "title": "考点管理(后台中文路+后台普通话科+app)",
           "folderName": "考点管理(后台中文路+后台普通话科+app)",
           "localSource": "05 迭代记录/2026.12/中文路/考点管理(后台中文路+后台普通话科+app)",
-          "previewUrl": "./2026.09/考点管理/",
+          "previewUrl": "./2026.09/%E8%80%83%E7%82%B9%E7%AE%A1%E7%90%86/",
           "updatedAt": "2026-12-01",
           "createdAt": "2026-09-29"
         },
