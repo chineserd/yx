@@ -1,39 +1,35 @@
 // 学生作文报告：按任务配置展示写前指导、作文批改与写后指导入口。
 const reportText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const reportScoreTotal=()=>scoreSource.dimensions.reduce((sum,item)=>sum+item.score,0);
 const reportPercent=(score,max)=>Math.round(score/max*100);
 const reportSectionLabels={guidance:'写前指导',grading:'作文批改报告',post:'写后指导'};
 const reportGenreLabel=value=>['記敍文','記敘文','記敘抒情','记叙文'].includes(value)?'記敍抒情':['議論文','议论文'].includes(value)?'論說文':value;
-// 原型中的逐条处理记录。anchor 必须是原稿中的完整片段，才能可靠合成修改稿。
-const postGuidanceDecisions=[
- {noteIndex:0,status:'modified',anchor:essayData.notes[0].quote,revised:'他出自《三國演義》中的《楊修之死》，雖然他最後因為恃才放曠被曹操斬殺了，但我欣賞的正是他的才智。'},
- {noteIndex:2,status:'modified',anchor:essayData.notes[2].quote,revised:'曹操因見碗中雞肋，遂以「雞肋」為夜間口令。楊修聞之，便喚隨行軍士收拾行裝，準備回程。'},
- {noteIndex:5,status:'modified',anchor:essayData.notes[5].quote,revised:'楊修的悲劇讓我反思：才華固然是利器，但若無謙遜與審慎，便容易傷人傷己。今後我會學習他的敏銳，也提醒自己謹慎表達。'},
- {noteIndex:6,status:'ignored',anchor:'還有一件事件，就是塞北送來了一盒酥'},
- {noteIndex:7,status:'ignored',anchor:'最令我欣赏的是這個事件'}
-];
+// 寫後結果讀取學生端保存的同一版本；未提交時顯示等待狀態。
+let postGuidanceDecisions=[];
 function postGuidanceEssayMarkup(paragraphs,decisions){
- return paragraphs.map((paragraph,paragraphIndex)=>{
-  const anchors=decisions.map((item,index)=>({item,index,start:paragraph.indexOf(item.anchor)})).filter(entry=>entry.start>=0).sort((a,b)=>a.start-b.start);
+ return paragraphs.map(paragraph=>{
+  const anchors=decisions.map((item,index)=>({item,index,start:paragraph.indexOf(item.status==='modified'?item.revised:item.anchor)})).filter(entry=>entry.start>=0).sort((a,b)=>a.start-b.start);
   let position=0,content='';
   for(const {item,index,start} of anchors){
    if(start<position)continue;
    content+=reportText(paragraph.slice(position,start));
    const shown=item.status==='modified'?item.revised:item.anchor;
    content+=`<span role="button" tabindex="0" class="writing-report-post-mark ${item.status}" data-post-mark="${index}" aria-label="第 ${index+1} 條意見，${item.status==='modified'?'已修改':'已忽略'}">${reportText(shown)}<sup>${index+1}</sup></span>`;
-   position=start+item.anchor.length;
+   position=start+shown.length;
   }
   return `<p>${content+reportText(paragraph.slice(position))}</p>`;
  }).join('');
 }
-function postGuidanceMarkup(){
+function postGuidanceMarkup(result){
+ const saved=window.PostGuidanceStore?.load(result.id);
+ if(!saved?.saved){postGuidanceDecisions=[];return '<div class="writing-report-guidance-empty">學生尚未保存修改後文章。完成寫後指導後，這裡顯示同一版本的全文與逐條處理記錄。</div>';}
+ postGuidanceDecisions=window.PostGuidanceStore.notes().map(note=>({noteIndex:note.index,status:saved.decisions[note.index]?.status||'ignored',anchor:note.anchor,revised:saved.decisions[note.index]?.text||''}));
  const changed=postGuidanceDecisions.filter(item=>item.status==='modified').length;
  const ignored=postGuidanceDecisions.length-changed;
  const notes=postGuidanceDecisions.map((item,index)=>{
   const note=essayData.notes[item.noteIndex];
-  return `<button type="button" class="writing-report-post-note" data-post-select="${index}" aria-pressed="false"><span class="writing-report-post-note-head"><span class="writing-report-post-number">${index+1}</span><span class="writing-report-post-note-title"><b>${reportText(note.category)}</b><small>原文批註</small></span><span class="writing-report-post-status ${item.status}">${item.status==='modified'?'已修改':'已忽略'}</span></span><span class="writing-report-post-note-body"><span><b>原文</b>${reportText(item.anchor)}</span><span><b>批改意見</b>${reportText(note.comment)}</span><span><b>${item.status==='modified'?'修改後內容':'學生處理'}</b>${item.status==='modified'?reportText(item.revised):'忽略此條意見，原文保留'}</span></span></button>`;
+  return `<button type="button" class="writing-report-post-note" data-post-select="${index}" aria-pressed="false"><span class="writing-report-post-note-head"><span class="writing-report-post-number">${index+1}</span><span class="writing-report-post-note-title"><b>${reportText(note.category)}</b><small>原文批註</small></span><span class="writing-report-post-status ${item.status}">${item.status==='modified'?'已修改':'已忽略'}</span></span><span class="writing-report-post-note-body"><span><b>原文</b>${reportText(item.anchor)}</span><span><b>批改意見</b>${reportText(note.comment)}</span><span><b>${item.status==='modified'?'逐條修改內容':'學生處理'}</b>${item.status==='modified'?reportText(item.revised):'忽略此條意見，原文保留'}</span></span></button>`;
  }).join('');
- return `<div class="writing-report-post-workspace"><svg class="writing-report-post-links" aria-hidden="true"></svg><section class="writing-report-post-essay" aria-label="合成後作文"><div class="writing-report-post-heading"><div><h3>指導後作文稿</h3><p>根據學生已修改的內容合成；已忽略的片段保留原文。</p></div><span>已修改 ${changed} 條 · 已忽略 ${ignored} 條</span></div><div class="writing-report-post-essay-text">${postGuidanceEssayMarkup(essayData.paragraphs,postGuidanceDecisions)}</div><footer class="writing-report-post-legend"><span><i class="modified"></i>已修改片段</span><span><i class="ignored"></i>保留原文</span><span>點選標記查看右側意見</span></footer></section><aside class="writing-report-post-review" aria-label="批改意見與學生處理"><div class="writing-report-post-heading"><div><h3>批改信息與學生處理</h3><p>共 ${postGuidanceDecisions.length} 條意見 · 與左側作文雙向聯動</p></div></div><div class="writing-report-post-notes">${notes}</div></aside></div>`;
+ return `<div class="writing-report-post-workspace"><svg class="writing-report-post-links" aria-hidden="true"></svg><section class="writing-report-post-essay" aria-label="修改後文章"><div class="writing-report-post-heading"><div><h3>修改後文章</h3>${result.compactStudent ? '' : '<p>學生保存的最終全文；原作文評分不變。</p>'}</div><span>已修改 ${changed} 條 · 已忽略 ${ignored} 條</span></div><div class="writing-report-post-essay-text">${postGuidanceEssayMarkup(saved.previewText.split(/\n\s*\n/),postGuidanceDecisions)}</div><footer class="writing-report-post-legend"><span><i class="modified"></i>已修改片段</span><span><i class="ignored"></i>保留原文</span><span>最終全文調整後，部分原文定位可能變動</span></footer></section><aside class="writing-report-post-review" aria-label="批改意見與學生處理"><div class="writing-report-post-heading"><div><h3>批改信息與學生處理</h3>${result.compactStudent ? '' : `<p>共 ${postGuidanceDecisions.length} 條意見 · 與學生端同一版本</p>`}</div></div><div class="writing-report-post-notes">${notes}</div></aside></div>`;
 }
 const reportGuidanceSteps=result=>[
  {title:'審題立意',label:reportGenreLabel(result.genre)||'命題作文',body:[result.stance,result.keywords,result.thesis].filter(Boolean)},
@@ -45,33 +41,46 @@ function reportNoteMarkup(note,index){
  const kind=note.good?'praise':'correction';
  return `<article class="writing-report-note ${kind}" data-note-card="${index}"><button type="button" data-report-note="${index}"><span class="writing-report-note-number">${index+1}</span><span><b>${reportText(note.category)}</b><small>${note.unlocated?'暫無對應位置':'原文批註'}</small></span></button><p>${reportText(note.comment)}</p><blockquote>「${reportText(note.quote)}」</blockquote></article>`;
 }
-function reportPageMarkup(page,pageIndex){
+function reportPageMarkup(page,pageIndex,essay){
  const marks=page.marks.map(mark=>{
   const noteIndex=Number(String(mark.anchor||'').split('-')[1]);
   if(!Number.isFinite(noteIndex))return '';
   const type=mark.className.includes('highlight')?'praise':'correction';
-  return `<button type="button" class="writing-report-mark ${type}" data-report-note="${noteIndex}" style="${mark.style}" aria-label="查看批註 ${noteIndex+1}">${noteIndex+1}</button>`;
+  return `<button type="button" class="writing-report-mark ${type}" data-report-note="${noteIndex}" style="${reportText(mark.style)}" aria-label="查看批註 ${noteIndex+1}">${noteIndex+1}</button>`;
  }).join('');
- return `<article class="writing-report-page"><div class="writing-report-page-meta"><span>第 ${pageIndex+1} 頁 / 共 ${essayData.pages.length} 頁</span><span>${reportText(essayData.student)}</span></div><div class="writing-report-image-wrap"><img src="report-assets/lin-junxi-${pageIndex+1}.jpg" alt="${reportText(essayData.student)}作文原稿第${pageIndex+1}頁">${marks}</div></article>`;
+ const typos=(page.typos??[]).map(typo=>`<span class="writing-report-typo" role="img" aria-label="${reportText(typo.label)}" title="${reportText(typo.label)}" style="${reportText(typo.style)}"></span>`).join('');
+ const src=page.src??`report-assets/lin-junxi-${pageIndex+1}.jpg`;
+ return `<article class="writing-report-page"><div class="writing-report-page-meta"><span>第 ${pageIndex+1} 頁 / 共 ${essay.pages.length} 頁</span><span>${reportText(page.name||essay.student)}</span></div><div class="writing-report-image-wrap">${src?`<img src="${reportText(src)}" alt="${reportText(essay.student)}作文原稿第${pageIndex+1}頁">`:''}${typos}${marks}</div></article>`;
 }
 function guidanceCardsMarkup(result){
  return '<div class="writing-report-guidance-blueprint-frame"><img class="writing-report-guidance-blueprint" src="report-assets/作文寫前藍圖.png" alt="作文寫前藍圖"><span class="writing-report-blueprint-label-mask mask-analysis" aria-hidden="true"></span><span class="writing-report-blueprint-label-mask mask-thesis" aria-hidden="true"></span><span class="writing-report-blueprint-label-mask mask-materials" aria-hidden="true"></span><span class="writing-report-blueprint-label-mask mask-structure" aria-hidden="true"></span></div>';
 }
-function writingReportMarkup(student,result,initialSection='guidance'){
+function writingReportMarkup(result,initialSection,essay,scores,gradingOnly){
  const activeSection=['guidance','grading','post'].includes(initialSection)?initialSection:'grading';
- const overall=scoreSource.overall.replace(/\d+\s*$/,'').trim();
- const scoreRows=scoreSource.dimensions.map(item=>`<article class="writing-report-score-row"><div class="writing-report-score-heading"><b>${reportText(item.label)}</b><span><strong>${item.score}</strong> / ${item.max}</span><button type="button" data-report-score="${scoreSource.dimensions.indexOf(item)}" aria-expanded="false" aria-label="${reportText(item.label)}評語">⌄</button></div><div class="writing-report-score-track"><i style="width:${reportPercent(item.score,item.max)}%"></i></div><p hidden>${reportText(item.comment)}</p></article>`).join('');
+ const overall=gradingOnly?scores.overall:scores.overall.replace(/\d+\s*$/,'').trim();
+ const total=scores.dimensions.reduce((sum,item)=>sum+item.score,0);
+ const scoreRows=scores.dimensions.map(item=>`<article class="writing-report-score-row"><div class="writing-report-score-heading"><b>${reportText(item.label)}</b><span><strong>${item.score}</strong> / ${item.max}</span><button type="button" data-report-score="${scores.dimensions.indexOf(item)}" aria-expanded="false" aria-label="${reportText(item.label)}評語">⌄</button></div><div class="writing-report-score-track"><i style="width:${reportPercent(item.score,item.max)}%"></i></div><p hidden>${reportText(item.comment)}</p></article>`).join('');
  const activeClass=name=>activeSection===name?'active':'';
  const hidden=name=>activeSection===name?'':' hidden';
- return `<div class="writing-report-shell"><header class="writing-report-header"><div class="writing-report-heading-main"><a class="writing-report-back" href="#/backend/tasks/${encodeURIComponent(result.taskId||'T001')}?section=students" aria-label="返回學生答題情況" title="返回學生答題情況">←</a><div><h2>學習作文報告</h2><p><span>命題作文</span>《${reportText(result.topicTitle||essayData.essayTitle)}》</p></div></div><div class="writing-report-header-actions"><span>提交編號：${reportText(result.id)}</span><button type="button" class="admin-button" hidden data-report-print>打印報告</button></div></header><nav class="writing-report-section-tabs" role="tablist" aria-label="學習作文報告內容"><button type="button" class="${activeClass('guidance')}" data-report-section="guidance" role="tab" aria-selected="${activeSection==='guidance'}">${reportSectionLabels.guidance}</button><button type="button" class="${activeClass('grading')}" data-report-section="grading" role="tab" aria-selected="${activeSection==='grading'}">${reportSectionLabels.grading}</button><button type="button" class="${activeClass('post')}" data-report-section="post" role="tab" aria-selected="${activeSection==='post'}">${reportSectionLabels.post}</button></nav><section class="writing-report-section-pane writing-report-guidance-view" data-report-section-pane="guidance"${hidden('guidance')}>${result.guidanceEnabled?guidanceCardsMarkup(result):'<div class="writing-report-guidance-empty">此任務未開啟寫前指導，暫無寫前指導內容。</div>'}</section><section class="writing-report-section-pane" data-report-section-pane="grading"${hidden('grading')}><div class="writing-report-workspace"><section class="writing-report-original"><div class="writing-report-toolbar"><div class="writing-report-segmented" role="tablist" aria-label="作文版本"><button type="button" role="tab" aria-selected="true" class="selected" data-report-view="image">▧ 圖片</button><button type="button" role="tab" aria-selected="false" data-report-view="text">▤ 文字</button></div><div class="writing-report-counts" data-report-counts>總字數 <b>${essayData.wordCount}</b> 字 <i>｜</i> 疑似錯別字 <strong>${essayData.typoCount}</strong> 字</div></div><div class="writing-report-pages" data-report-pages>${essayData.pages.map(reportPageMarkup).join('')}</div><article class="writing-report-text" hidden data-report-text>${essayData.paragraphs.map(p=>`<p>${reportText(p)}</p>`).join('')}</article><footer class="writing-report-legend"><span>ⓘ 點擊原文標記可查看批註</span><span><i class="legend-praise"></i>佳句賞析 <i class="legend-correction"></i>優化建議</span></footer></section><aside class="writing-report-review"><div class="writing-report-review-tabs" role="tablist" aria-label="作文批改報告內容"><button type="button" class="active" data-report-pane="score" role="tab" aria-selected="true">評分與評語</button><button type="button" data-report-pane="notes" role="tab" aria-selected="false">批改信息</button></div><section class="writing-report-score-pane" data-report-score-pane><div class="writing-report-summary"><div class="writing-report-summary-copy"><h3>總評</h3><p class="writing-report-overall">${reportText(overall)}</p></div><div class="writing-report-total" aria-label="作文總評 ${reportScoreTotal()} 分"><div><strong>${reportScoreTotal()}</strong><small>/100</small></div><b>等級：5</b></div></div><div class="writing-report-score-list">${scoreRows}</div><section class="writing-report-insights"><h3>整體優點</h3><ul>${scoreSource.strengths.map(item=>`<li>${reportText(item)}</li>`).join('')}</ul></section><section class="writing-report-insights"><h3>整體改善建議</h3><ol>${scoreSource.suggestions.map(item=>`<li>${reportText(item)}</li>`).join('')}</ol></section></section><section class="writing-report-notes-pane" data-report-notes-pane hidden><p class="writing-report-note-count">共 ${essayData.notes.length} 條批改 · 原文與評語雙向聯動</p>${essayData.notes.map(reportNoteMarkup).join('')}</section></aside></div></section><section class="writing-report-section-pane writing-report-post-view" data-report-section-pane="post"${hidden('post')}>${postGuidanceMarkup()}</section></div>`;
+ return `<div class="writing-report-shell"><header class="writing-report-header"><div class="writing-report-heading-main"><a class="writing-report-back" href="#/backend/tasks/${encodeURIComponent(result.taskId||'T001')}?section=students" aria-label="返回學生答題情況" title="返回學生答題情況">←</a><div><h2>學習作文報告</h2><p><span>命題作文</span>《${reportText(result.topicTitle||essay.essayTitle)}》</p></div></div><div class="writing-report-header-actions"><span>提交編號：${reportText(result.id)}</span><button type="button" class="admin-button" hidden data-report-print>打印報告</button></div></header><nav class="writing-report-section-tabs" role="tablist" aria-label="學習作文報告內容"><button type="button" class="${activeClass('guidance')}" data-report-section="guidance" role="tab" aria-selected="${activeSection==='guidance'}">${reportSectionLabels.guidance}</button><button type="button" class="${activeClass('grading')}" data-report-section="grading" role="tab" aria-selected="${activeSection==='grading'}">${reportSectionLabels.grading}</button><button type="button" class="${activeClass('post')}" data-report-section="post" role="tab" aria-selected="${activeSection==='post'}">${reportSectionLabels.post}</button></nav><section class="writing-report-section-pane writing-report-guidance-view" data-report-section-pane="guidance"${hidden('guidance')}>${result.guidanceEnabled?guidanceCardsMarkup(result):'<div class="writing-report-guidance-empty">此任務未開啟寫前指導，暫無寫前指導內容。</div>'}</section><section class="writing-report-section-pane" data-report-section-pane="grading"${hidden('grading')}><div class="writing-report-workspace"><section class="writing-report-original"><div class="writing-report-toolbar"><div class="writing-report-segmented" role="tablist" aria-label="作文版本"><button type="button" role="tab" aria-selected="true" class="selected" data-report-view="image">▧ 圖片</button><button type="button" role="tab" aria-selected="false" data-report-view="text">▤ 文字</button></div>${essay.wordCount!=null || essay.typoCount!=null ? `<div class="writing-report-counts" data-report-counts>${essay.wordCount!=null?`總字數 <b>${reportText(essay.wordCount)}</b> 字`:''}${essay.wordCount!=null && essay.typoCount!=null?' <i>｜</i> ':''}${essay.typoCount!=null?`疑似錯別字 <strong>${reportText(essay.typoCount)}</strong> 字`:''}</div>`:''}</div><div class="writing-report-pages" data-report-pages>${(essay.pages.length ? essay.pages.map((page,index)=>reportPageMarkup(page,index,essay)).join('') : '<p class="writing-report-empty">暫無原稿</p>')}</div><article class="writing-report-text" hidden data-report-text>${(essay.paragraphs.length ? essay.paragraphs.map(p=>`<p>${reportText(p)}</p>`).join('') : '<p class="writing-report-empty">暫無作文文字</p>')}</article><footer class="writing-report-legend"><span>ⓘ 點擊原文標記可查看批註</span><span><i class="legend-praise"></i>佳句賞析 <i class="legend-correction"></i>優化建議${essay.pages.some(page=>page.typos?.length)?' <i class="legend-typo"></i>疑似錯別字':''}</span></footer></section><aside class="writing-report-review"><div class="writing-report-review-tabs" role="tablist" aria-label="作文批改報告內容"><button type="button" class="active" data-report-pane="score" role="tab" aria-selected="true">評分與評語</button><button type="button" data-report-pane="notes" role="tab" aria-selected="false">批改信息</button></div><section class="writing-report-score-pane" data-report-score-pane><div class="writing-report-summary"><div class="writing-report-summary-copy"><h3>總評</h3><p class="writing-report-overall">${reportText(overall)}</p></div><div class="writing-report-total" aria-label="作文總評 ${total} 分"><div><strong>${total}</strong><small>/100</small></div><b>等級：5</b></div></div><div class="writing-report-score-list">${scoreRows}</div><section class="writing-report-insights"><h3>整體優點</h3><ul>${scores.strengths.map(item=>`<li>${reportText(item)}</li>`).join('')}</ul></section><section class="writing-report-insights"><h3>整體改善建議</h3><ol>${scores.suggestions.map(item=>`<li>${reportText(item)}</li>`).join('')}</ol></section></section><section class="writing-report-notes-pane" data-report-notes-pane hidden><p class="writing-report-note-count">${essay.notes.length ? `共 ${essay.notes.length} 條批改 · 原文與評語雙向聯動` : '暫無批註'}</p>${essay.notes.map(reportNoteMarkup).join('')}</section></aside></div></section><section class="writing-report-section-pane writing-report-post-view" data-report-section-pane="post"${hidden('post')}>${gradingOnly?'':postGuidanceMarkup(result)}</section></div>`;
 }
-function renderWritingReport(student,result,initialSection='guidance'){
- const panel=document.getElementById('studentWritingReport');
+function renderWritingReport(student,result,initialSection='guidance',options={}){
+ const panel=options.panel??document.getElementById('studentWritingReport');
+ const gradingOnly=Boolean(options.panel);
+ const readOnly=Boolean(options.readOnly);
  if(!panel||!student||!result)return;
  panel._postLinkCleanup?.();
+ const essay=options.essay??essayData;
+ const scores=options.scores??scoreSource;
  const requestedSection=['guidance','grading','post'].includes(initialSection)?initialSection:'grading';
  const activeSection=requestedSection==='post'&&!result.postGuidanceEnabled||requestedSection==='guidance'&&!result.guidanceEnabled?'grading':requestedSection;
- panel.innerHTML=writingReportMarkup(student,result,activeSection);
+ panel.innerHTML=writingReportMarkup(result,activeSection,essay,scores,gradingOnly);
+ if(gradingOnly){
+  panel.querySelector('.writing-report-section-tabs').remove();
+  panel.querySelector('.writing-report-header h2').textContent='作文批改報告';
+  if(!essay.pages.some(page=>page.marks.length))panel.querySelector('.writing-report-legend').remove();
+  panel.querySelectorAll('.writing-report-insights').forEach(section=>{if(!section.querySelector('li'))section.remove();});
+ }
  if(!result.guidanceEnabled){
   panel.querySelector('[data-report-section="guidance"]')?.remove();
   panel.querySelector('[data-report-section-pane="guidance"]')?.remove();
@@ -81,51 +90,65 @@ function renderWritingReport(student,result,initialSection='guidance'){
   panel.querySelector('[data-report-section-pane="post"]')?.remove();
  }
  const scoreKey=`writingReportScore:${result.taskId||'T001'}:${student.id||result.id}`;
- const defaultScore={scores:scoreSource.dimensions.map(item=>item.score),overall:scoreSource.overall.replace(/\d+\s*$/,'').trim()};
+ const defaultScore={scores:scores.dimensions.map(item=>item.score),overall:gradingOnly?scores.overall:scores.overall.replace(/\d+\s*$/,'').trim()};
  let savedScore=defaultScore;
- try{const stored=JSON.parse(localStorage.getItem(scoreKey));if(Array.isArray(stored?.scores)&&stored.scores.length===scoreSource.dimensions.length&&stored.scores.every((value,index)=>Number.isFinite(value)&&value>=0&&value<=scoreSource.dimensions[index].max)&&typeof stored.overall==='string')savedScore=stored;}catch(error){}
+ if(!gradingOnly)try{const stored=JSON.parse(localStorage.getItem(scoreKey));if(Array.isArray(stored?.scores)&&stored.scores.length===scores.dimensions.length&&stored.scores.every((value,index)=>Number.isFinite(value)&&value>=0&&value<=scores.dimensions[index].max)&&typeof stored.overall==='string')savedScore=stored;}catch(error){}
  let scoreDraft={scores:[...savedScore.scores],overall:savedScore.overall},scoreMode='overall',scoreDirty=false;
  const gradeNames=['未達品第','下下','下中','下上','中下','中中（下）','中中（上）','中上','上下','上中','上上'];
  const gradeName=score=>gradeNames[Math.max(0,Math.min(10,Math.round(score/10)))];
  const totalScore=()=>Math.round(scoreDraft.scores.reduce((sum,value)=>sum+value,0)*10)/10;
  const headerActions=panel.querySelector('.writing-report-header-actions');
  headerActions.innerHTML=`<span class="writing-report-current-student">${reportText(student.name)}</span><button type="button" class="writing-report-student-nav" data-report-nav="${reportText(result.prevHref||'')}" ${result.prevHref?'':'disabled'}>‹ 上一位</button><button type="button" class="writing-report-student-nav" data-report-nav="${reportText(result.nextHref||'')}" ${result.nextHref?'':'disabled'}>下一位 ›</button><button type="button" class="writing-report-save" data-report-save>確認修改</button><span class="writing-report-save-status" role="status" hidden></span>`;
- const syncSectionActions=section=>{panel.querySelector('[data-report-save]').hidden=section==='post';};
+ const syncSectionActions=section=>{panel.querySelector('[data-report-save]').hidden=readOnly||section==='post';};
+ if(readOnly)headerActions.querySelectorAll('[data-report-nav]').forEach(button=>button.remove());
  syncSectionActions(activeSection);
  const reviewTabs=panel.querySelector('.writing-report-review-tabs');
- reviewTabs.insertAdjacentHTML('beforeend','<div class="writing-report-score-modes" role="group" aria-label="評分方式"><button type="button" data-report-score-mode="overall" aria-pressed="true">整體評分</button><button type="button" data-report-score-mode="grade" aria-pressed="false">品第評分</button></div>');
+ if(!gradingOnly)reviewTabs.insertAdjacentHTML('beforeend','<div class="writing-report-score-modes" role="group" aria-label="評分方式"><button type="button" data-report-score-mode="overall" aria-pressed="true">整體評分</button><button type="button" data-report-score-mode="grade" aria-pressed="false">品第評分</button></div>');
  const scoreRows=[...panel.querySelectorAll('.writing-report-score-row')];
- scoreRows.forEach((row,index)=>{row.querySelector('.writing-report-score-heading>span').innerHTML=`<input type="number" data-report-score-input="${index}" aria-label="${reportText(scoreSource.dimensions[index].label)}分數"><small data-report-score-limit></small><span class="writing-report-dimension-grade" data-report-dimension-grade></span>`;});
- const overallParagraph=panel.querySelector('.writing-report-overall');overallParagraph.textContent=scoreDraft.overall;
+ scoreRows.forEach((row,index)=>{row.querySelector('.writing-report-score-heading>span').innerHTML=`<input type="number" data-report-score-input="${index}" aria-label="${reportText(scores.dimensions[index].label)}分數" ${readOnly?"readonly":gradingOnly?"required":""}><small data-report-score-limit></small><span class="writing-report-dimension-grade" data-report-dimension-grade></span>`;});
+ const overallParagraph=panel.querySelector('.writing-report-overall');overallParagraph.textContent=scoreDraft.overall||(gradingOnly?'暫無總評':'');
  const overallEditor=document.createElement('textarea');overallEditor.className='writing-report-overall-editor';overallEditor.setAttribute('aria-label','編輯總評');overallEditor.hidden=true;overallParagraph.after(overallEditor);
- const overallEdit=document.createElement('button');overallEdit.type='button';overallEdit.className='writing-report-overall-edit';overallEdit.setAttribute('aria-label','編輯總評');overallEdit.textContent='✎';overallParagraph.after(overallEdit);
+ const overallEdit=document.createElement('button');overallEdit.type='button';overallEdit.className='writing-report-overall-edit';overallEdit.setAttribute('aria-label','編輯總評');overallEdit.textContent='✎';if(!readOnly)overallParagraph.after(overallEdit);
  const markDirty=()=>{scoreDirty=true;const status=panel.querySelector('.writing-report-save-status');status.hidden=false;status.textContent='尚未保存';};
  const syncScoreView=()=>{
   panel.querySelectorAll('[data-report-score-mode]').forEach(button=>{const active=button.dataset.reportScoreMode===scoreMode;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));});
-  scoreRows.forEach((row,index)=>{const dimension=scoreSource.dimensions[index],input=row.querySelector('[data-report-score-input]'),grade=scoreMode==='grade',value=grade?Math.round(scoreDraft.scores[index]/dimension.max*10):scoreDraft.scores[index];input.max=String(grade?10:dimension.max);input.min='0';input.step=grade?'1':'0.1';input.value=String(value);row.querySelector('[data-report-score-limit]').textContent=`/${grade?10:dimension.max}`;row.querySelector('[data-report-dimension-grade]').textContent=grade?gradeNames[value]:'';row.querySelector('.writing-report-score-track i').style.width=`${scoreDraft.scores[index]/dimension.max*100}%`;});
+  scoreRows.forEach((row,index)=>{const dimension=scores.dimensions[index],input=row.querySelector('[data-report-score-input]'),grade=scoreMode==='grade',value=grade?Math.round(scoreDraft.scores[index]/dimension.max*10):scoreDraft.scores[index];input.max=String(grade?10:dimension.max);input.min='0';input.step=grade?'1':'0.1';input.value=String(value);row.querySelector('[data-report-score-limit]').textContent=`/${grade?10:dimension.max}`;row.querySelector('[data-report-dimension-grade]').textContent=grade?gradeNames[value]:'';row.querySelector('.writing-report-score-track i').style.width=`${scoreDraft.scores[index]/dimension.max*100}%`;});
   const total=totalScore(),badge=panel.querySelector('.writing-report-total');badge.querySelector('strong').textContent=String(total);badge.querySelector('b').textContent=`品第：${gradeName(total)}`;badge.setAttribute('aria-label',`作文總評 ${total} 分，${gradeName(total)}`);
  };
  syncScoreView();
  panel.querySelectorAll('[data-report-score-mode]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.reportScoreMode===scoreMode)return;const invalid=panel.querySelector('[data-report-score-input]:invalid');if(invalid){invalid.focus();return;}scoreMode=button.dataset.reportScoreMode;syncScoreView();}));
- panel.querySelectorAll('[data-report-score-input]').forEach(input=>input.addEventListener('input',()=>{const index=Number(input.dataset.reportScoreInput),value=Number(input.value),dimension=scoreSource.dimensions[index];if(input.value===''||!input.checkValidity()||!Number.isFinite(value))return;scoreDraft.scores[index]=scoreMode==='grade'?value*dimension.max/10:value;markDirty();const total=totalScore(),badge=panel.querySelector('.writing-report-total');badge.querySelector('strong').textContent=String(total);badge.querySelector('b').textContent=`品第：${gradeName(total)}`;badge.setAttribute('aria-label',`作文總評 ${total} 分，${gradeName(total)}`);input.closest('.writing-report-score-row').querySelector('.writing-report-score-track i').style.width=`${scoreDraft.scores[index]/dimension.max*100}%`;input.closest('.writing-report-score-row').querySelector('[data-report-dimension-grade]').textContent=scoreMode==='grade'?gradeNames[value]:'';}));
+ panel.querySelectorAll('[data-report-score-input]').forEach(input=>input.addEventListener('input',()=>{const index=Number(input.dataset.reportScoreInput),value=Number(input.value),dimension=scores.dimensions[index];if(input.value===''||!input.checkValidity()||!Number.isFinite(value))return;scoreDraft.scores[index]=scoreMode==='grade'?value*dimension.max/10:value;markDirty();const total=totalScore(),badge=panel.querySelector('.writing-report-total');badge.querySelector('strong').textContent=String(total);badge.querySelector('b').textContent=`品第：${gradeName(total)}`;badge.setAttribute('aria-label',`作文總評 ${total} 分，${gradeName(total)}`);input.closest('.writing-report-score-row').querySelector('.writing-report-score-track i').style.width=`${scoreDraft.scores[index]/dimension.max*100}%`;input.closest('.writing-report-score-row').querySelector('[data-report-dimension-grade]').textContent=scoreMode==='grade'?gradeNames[value]:'';}));
  overallEdit.addEventListener('click',()=>{overallEditor.value=scoreDraft.overall;overallParagraph.hidden=true;overallEdit.hidden=true;overallEditor.hidden=false;overallEditor.focus();});
  overallEditor.addEventListener('input',()=>{scoreDraft.overall=overallEditor.value;markDirty();});
- panel.querySelector('[data-report-save]').addEventListener('click',()=>{const invalid=panel.querySelector('[data-report-score-input]:invalid');if(invalid){invalid.focus();return;}if(!scoreDraft.overall.trim()){overallEditor.hidden=false;overallEditor.focus();return;}try{localStorage.setItem(scoreKey,JSON.stringify(scoreDraft));savedScore={scores:[...scoreDraft.scores],overall:scoreDraft.overall};scoreDirty=false;overallParagraph.textContent=scoreDraft.overall;overallParagraph.hidden=false;overallEdit.hidden=false;overallEditor.hidden=true;const status=panel.querySelector('.writing-report-save-status');status.hidden=false;status.textContent='修改已保存';}catch(error){const status=panel.querySelector('.writing-report-save-status');status.hidden=false;status.textContent='保存失敗，請重試';}});
- panel.querySelectorAll('[data-report-nav]').forEach(button=>button.addEventListener('click',()=>{const href=button.dataset.reportNav;if(!href)return;if(scoreDirty&&!window.confirm('修改尚未保存，確定放棄並切換學生？'))return;location.hash=href;}));
- document.querySelector('.admin-title')?.setAttribute('hidden','');
- const breadcrumb=document.getElementById('writingBreadcrumb');
+ panel.querySelector('[data-report-save]').addEventListener('click',()=>{const invalid=panel.querySelector('[data-report-score-input]:invalid');if(invalid){invalid.focus();return;}if(!gradingOnly&&!scoreDraft.overall.trim()){overallEditor.hidden=false;overallEditor.focus();return;}try{if(gradingOnly)options.onSave?.(scoreDraft);else localStorage.setItem(scoreKey,JSON.stringify(scoreDraft));savedScore={scores:[...scoreDraft.scores],overall:scoreDraft.overall};scoreDirty=false;overallParagraph.textContent=scoreDraft.overall||(gradingOnly?'暫無總評':'');overallParagraph.hidden=false;overallEdit.hidden=false;overallEditor.hidden=true;const status=panel.querySelector('.writing-report-save-status');status.hidden=false;status.textContent='修改已保存';}catch(error){const status=panel.querySelector('.writing-report-save-status');status.hidden=false;status.textContent='保存失敗，請重試';}});
+ panel.querySelectorAll('[data-report-nav]').forEach(button=>button.addEventListener('click',()=>{const href=button.dataset.reportNav;if(!href)return;if(scoreDirty&&!window.confirm('修改尚未保存，確定放棄並切換學生？'))return;if(gradingOnly)options.onNavigate?.(href);else location.hash=href;}));
+ if(!gradingOnly)document.querySelector('.admin-title')?.setAttribute('hidden','');
+ const breadcrumb=gradingOnly?null:document.getElementById('writingBreadcrumb');
  if(breadcrumb){breadcrumb.hidden=false;breadcrumb.innerHTML=`<span>任務管理</span><span aria-hidden="true">/</span><a href="#/backend/tasks/${encodeURIComponent(result.taskId||'T001')}">學生答題情況</a><span aria-hidden="true">/</span><span aria-current="page">學習作文報告</span>`;}
- panel.querySelector('.writing-report-back')?.addEventListener('click',event=>{if(scoreDirty&&!window.confirm('修改尚未保存，確定放棄並返回任務詳情？'))event.preventDefault();});
+ const back=panel.querySelector('.writing-report-back');
+ if(gradingOnly){
+  back.href='#';
+  back.setAttribute('aria-label',options.backLabel);
+  back.title=options.backLabel;
+ }
+ back.addEventListener('click',event=>{
+  if(gradingOnly)event.preventDefault();
+  if(scoreDirty&&!window.confirm(gradingOnly?'修改尚未保存，確定放棄並返回？':'修改尚未保存，確定放棄並返回任務詳情？')){
+   event.preventDefault();
+   return;
+  }
+  if(gradingOnly)options.onBack?.();
+ });
  const gradingPane=panel.querySelector('[data-report-section-pane="grading"]');
  if(gradingPane){
   gradingPane.querySelector('.writing-report-legend span')?.replaceChildren(document.createTextNode('点选原文标记可查看批注'));
  }
  const selectPostDecision=(index,origin)=>{
   const note=panel.querySelector(`[data-post-select="${index}"]`),mark=panel.querySelector(`[data-post-mark="${index}"]`);
-  if(!note||!mark)return;
+  if(!note)return;
   panel.querySelectorAll('[data-post-select]').forEach(item=>{const active=item===note;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});
   panel.querySelectorAll('[data-post-mark]').forEach(item=>item.classList.toggle('is-active',item===mark));
-  (origin==='essay'?note:mark).scrollIntoView({block:'nearest',behavior:'smooth'});
+  (origin==='essay'?note:mark||note).scrollIntoView({block:'nearest',behavior:'smooth'});
   schedulePostLinks();
  };
  panel.querySelectorAll('[data-post-select]').forEach(button=>button.addEventListener('click',()=>selectPostDecision(button.dataset.postSelect,'note')));
@@ -158,11 +181,11 @@ function renderWritingReport(student,result,initialSection='guidance'){
  };
  const schedulePostLinks=()=>{if(!linkFrame)linkFrame=requestAnimationFrame(drawPostLinks);};
  scrollers.forEach(item=>item.addEventListener('scroll',schedulePostLinks,{passive:true}));
- window.addEventListener('resize',schedulePostLinks);
- const postResizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(schedulePostLinks):null;
+ if(workspace)window.addEventListener('resize',schedulePostLinks);
+ const postResizeObserver=workspace&&typeof ResizeObserver==='function'?new ResizeObserver(schedulePostLinks):null;
  if(postResizeObserver)postResizeObserver.observe(workspace);
  panel._postLinkCleanup=()=>{if(linkFrame)cancelAnimationFrame(linkFrame);scrollers.forEach(item=>item.removeEventListener('scroll',schedulePostLinks));window.removeEventListener('resize',schedulePostLinks);postResizeObserver?.disconnect();};
- schedulePostLinks();
+ if(workspace)schedulePostLinks();
  panel.querySelector('[data-report-print]')?.addEventListener('click',()=>window.print());
  panel.querySelectorAll('[data-report-section]').forEach(button=>button.addEventListener('click',()=>{
   const section=button.dataset.reportSection;
@@ -177,20 +200,34 @@ function renderWritingReport(student,result,initialSection='guidance'){
   panel.querySelector('[data-report-pages]').hidden=!image;
   panel.querySelector('[data-report-text]').hidden=image;
  }));
+ if(gradingOnly && !essay.pages.length && essay.paragraphs.length)panel.querySelector('[data-report-view="text"]').click();
  panel.querySelectorAll('[data-report-pane]').forEach(button=>button.addEventListener('click',()=>{
   const score=button.dataset.reportPane==='score';
   panel.querySelectorAll('[data-report-pane]').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-selected',String(selected));});
   panel.querySelector('[data-report-score-pane]').hidden=!score;
   panel.querySelector('[data-report-notes-pane]').hidden=score;
-  panel.querySelector('.writing-report-score-modes').hidden=!score;
+  const scoreModes=panel.querySelector('.writing-report-score-modes');
+  if(scoreModes)scoreModes.hidden=!score;
  }));
  panel.querySelectorAll('[data-report-note]').forEach(button=>button.addEventListener('click',()=>{
   const index=button.dataset.reportNote;
   panel.querySelectorAll('[data-note-card]').forEach(card=>card.classList.toggle('is-active',card.dataset.noteCard===index));
-  const card=panel.querySelector(`[data-note-card="${index}"]`);if(card)card.scrollIntoView({block:'nearest'});
+  const card=panel.querySelector(`[data-note-card="${index}"]`);
+  if(gradingOnly && button.classList.contains('writing-report-mark')){
+   panel.querySelector('[data-report-pane="notes"]').click();
+  }
+  const mark=panel.querySelector(`.writing-report-mark[data-report-note="${index}"]`);
+  if(gradingOnly && !button.classList.contains('writing-report-mark') && mark){
+   panel.querySelector('[data-report-view="image"]').click();
+   mark.scrollIntoView({block:'nearest'});
+  }else card?.scrollIntoView({block:'nearest'});
  }));
  panel.querySelectorAll('[data-report-score]').forEach(button=>button.addEventListener('click',()=>{
   const row=button.closest('.writing-report-score-row'),comment=row.querySelector('p'),expanded=button.getAttribute('aria-expanded')==='true';
   button.setAttribute('aria-expanded',String(!expanded));button.textContent=expanded?'⌄':'⌃';comment.hidden=expanded;
  }));
+ return ()=>{panel._postLinkCleanup?.();panel.replaceChildren();};
 }
+
+// The standalone preview mounts the same teacher report with its current submission.
+window.mountWritingReport=renderWritingReport;

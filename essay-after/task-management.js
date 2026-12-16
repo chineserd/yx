@@ -3,7 +3,7 @@
  if(!content)return;
  const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const seedTasks=[
-  {id:'T001',type:'essay',title:'《對當代中國發展有貢獻或影響力的人物》',className:'2A',grade:'S2',total:30,submit:'20 / 30',completionSubmitted:8,completionTotal:8,guidanceEnabled:true,guidance:'18 / 30',postGuidanceEnabled:true,postGuidance:'12 / 30',average:'51.8',highest:'65',grading:'15 / 20',start:'2026-10-16',end:'2026-10-28',passRate:'25.0%'},
+  {id:'T001',type:'essay',title:'《我最喜歡的故事人物》',className:'2A',grade:'S2',total:30,submit:'20 / 30',completionSubmitted:8,completionTotal:8,guidanceEnabled:true,guidance:'18 / 30',postGuidanceEnabled:true,postGuidance:'12 / 30',average:'51.8',highest:'65',grading:'15 / 20',start:'2026-10-16',end:'2026-10-28',passRate:'25.0%'},
   {id:'T002',type:'essay',title:'《窗》',className:'2B',grade:'S2',total:30,submit:'20 / 30',completionSubmitted:8,completionTotal:8,guidanceEnabled:true,guidance:'18 / 30',average:'51.8',highest:'65',grading:'15 / 20',start:'2026-10-21',end:'2026-10-28',passRate:'25.0%'}
  ];
  const withDemoData=item=>{
@@ -12,6 +12,7 @@
   const guidanceEnabled=Boolean(item.guidanceEnabled);
   return {...item,demoPreview:true,guidanceEnabled,guidanceSubmissionRequired:item.uploadMethod==='teacher'?false:Boolean(item.guidanceSubmissionRequired),submit:`${submitted} / ${total}`,guidance:guidanceEnabled?`${guided} / ${total}`:'未开始',postGuidance:item.postGuidanceEnabled?`${Math.min(12,total)} / ${total}`:'未开始',grading:`${graded} / ${submitted}`,average:'51.8',highest:'65',passRate:'25.0%'};
  };
+ const savedExamplePost=()=>Boolean(window.PostGuidanceStore?.load('W001')?.saved);
  const taskStorageKey='postWritingGuideTasksV1';
  let tasks=(()=>{
   try{
@@ -23,9 +24,9 @@
   }catch(error){return [...seedTasks];}
  })();
  const saveTasks=()=>{try{localStorage.setItem(taskStorageKey,JSON.stringify(tasks));}catch(error){/* 原型预览可在禁用存储时继续使用内存数据 */}};
- const seedScores=[65,61,60,58,56,54,52,51,49,48,47,46,45,44,41];
+ const seedScores=[52,65,60,58,56,54,52,51,49,48,47,46,45,44,41];
  const students=[
-  ...['陳曉晴','林子晴','黃雅婷','李家俊','張芷欣','王柏謙','劉思穎','周嘉欣','何俊傑','吳心怡'].map((name,index)=>({
+  ...['林雋羲','林子晴','黃雅婷','李家俊','張芷欣','王柏謙','劉思穎','周嘉欣','何俊傑','吳心怡'].map((name,index)=>({
    name,guidance:index<18?'已完成':'未开始',submission:index<20?'已提交':'未提交',grading:index<15?'已批改':index<20?'批改中':'未进入批改',
    score:index<seedScores.length?String(seedScores[index]):'—',time:index<20?`2026-10-${16+Math.floor(index/8)} ${String(9+Math.floor(index%8/4)).padStart(2,'0')}:${String(8+(index%4)*12).padStart(2,'0')}`:'—',
    guidanceTime:index<18?`2026-10-${16+Math.floor(index/8)} ${String(8+Math.floor(index%8/4)).padStart(2,'0')}:${String(12+(index%4)*11).padStart(2,'0')}`:'—',
@@ -103,7 +104,7 @@
   ['className','grade'].forEach(key=>{const select=list.querySelector(key==='className'?'#taskManagementClassFilter':'#taskManagementGradeFilter');[...new Set(tasks.map(item=>item[key]).filter(Boolean))].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option);});});
   const detail=document.createElement('section');detail.id='writingTaskManagementDetail';detail.className='admin-card task-management-card';detail.hidden=true;detail.innerHTML='<div class="task-management-detail-heading"><div class="task-detail-heading-main"><a class="task-detail-back" href="#/backend/tasks" aria-label="返回任务列表">←</a><div class="task-detail-heading-copy"><h2 id="taskManagementTitle"></h2><p class="admin-caption" data-task-meta>2026-10-16　|　2A (30人)</p></div></div><div class="task-management-actions"><button type="button" class="admin-button primary">成绩公布　未公布</button><button type="button" class="admin-button">刷新</button><button type="button" class="admin-button">导出成绩表</button></div></div><div class="task-management-section-heading"><h3>成绩概览</h3></div><div class="task-management-pane" data-task-pane="overview"><div class="task-management-stat-grid"><article><span>平均分</span><strong data-task-average>51.8</strong></article><article><span>最高分</span><strong class="green" data-task-highest>65</strong></article><article><span>完成率</span><strong data-task-completion>100.0%</strong><small data-task-completion-note>8 / 8 人</small></article><article><span>写前指导完成</span><strong class="purple" data-task-guidance-stat>18 / 30</strong><small data-task-guidance-note>已完成 18 人</small></article></div></div><div class="task-management-pane task-management-students" data-task-pane="students"><div class="task-student-toolbar"><div class="task-student-statuses"><button type="button" class="task-management-pill is-selected">全班 8 人</button><button type="button" class="task-management-pill gray">未导入 0 人</button><button type="button" class="task-management-pill blue">批改中 0 人</button><button type="button" class="task-management-pill green">已批改 8 人</button></div><div class="task-student-actions"><button type="button" class="admin-button">刷新</button><button type="button" class="admin-button primary">查看成绩 <span>8人</span></button></div><form class="task-student-search" id="taskStudentSearchForm" role="search"><label class="sr-only" for="taskStudentSearch">搜索班級編號／姓名</label><input id="taskStudentSearch" placeholder="搜尋班級編號／姓名" type="search" autocomplete="off"><button class="admin-button" id="taskStudentReset" type="button">重置</button></form></div><p class="task-demo-note">以下学生记录为原型模拟数据</p><div class="table-scroll task-student-table-scroll"><table class="learning-table task-student-table"><thead><tr><th>排名</th><th>班級編號</th><th>姓名</th><th>写前指导</th><th>作文内容</th><th>得分</th><th>提交时间</th><th>完成用时</th><th>提交情况</th><th>批改状态</th><th class="action-cell">操作</th></tr></thead><tbody id="taskManagementStudentRows"></tbody></table></div></div><div class="task-management-pane" data-task-pane="report" hidden><div class="task-management-report-grid"><a class="task-management-report-card" href="#/backend/report"><strong>写前指导</strong><span>查看学生本次写前指导内容</span></a><a class="task-management-report-card" href="#/backend/student/S01/result/W001/report?tab=grading"><strong>作文批改</strong><span>图片／文字　进入作文报告</span></a></div></div>';
   const studentPane=detail.querySelector('[data-task-pane="students"]');
-  studentPane.querySelector('.task-student-table thead tr').innerHTML='<th>排名</th><th>學生</th><th>得分</th><th>品第</th><th class="task-submission-date-column">提交日期</th><th class="task-guidance-column">寫前指導</th><th>作文批改状态</th><th class="task-post-guidance-column"><span class="task-student-requirement-tag">需求</span>寫後指導</th><th class="action-cell">操作</th>';
+  studentPane.querySelector('.task-student-table thead tr').innerHTML='<th>序號</th><th>學生</th><th>得分</th><th>品第</th><th class="task-submission-date-column">提交日期</th><th class="task-guidance-column">寫前指導</th><th>作文批改状态</th><th class="task-post-guidance-column"><span class="task-student-requirement-tag">需求</span>寫後指導</th><th class="action-cell">操作</th>';
   const studentTableHeading=document.createElement('div');
   studentTableHeading.className='task-student-table-heading';
   studentTableHeading.innerHTML='<h3><span aria-hidden="true">▤</span> 學生答題情況</h3>';
@@ -130,7 +131,7 @@
    const state=submitCount>=total?'已结束':submitCount?'进行中':'待上传';
    return (filter==='all'||filter===item.type||filter==='post'&&item.type==='essay'&&item.postGuidanceEnabled)&&item.title.includes(query)&&(!classFilter||item.className===classFilter)&&(!gradeFilter||item.grade===gradeFilter)&&(!statusFilter||state===statusFilter);
   });
-  document.getElementById('taskManagementRows').innerHTML=rows.length?rows.map(item=>{const submitCount=Number.parseInt(String(item.submit).split('/')[0],10)||0,total=item.total||30;const state=submitCount>=total?'已结束':submitCount?'进行中':'待上传';return `<tr><td class="topic-cell task-name-column"><a class="admin-text-link" href="#/backend/tasks/${item.id}">${esc(item.title)}</a></td><td><span class="task-submit-cell"><b class="task-management-pill ${state==='已结束'?'blue':'green'}">${state}</b><strong>${item.submit}</strong><i><em style="width:${Math.min(100,Math.round(submitCount/total*100))}%"></em></i></span></td><td class="task-post-list-column"><span class="task-management-pill ${item.postGuidanceEnabled?'green':'gray'}">${item.postGuidanceEnabled?'已开启':'未开启'}</span><span class="task-post-list-progress">${item.postGuidanceEnabled?esc(item.postGuidance||`0 / ${total}`):'—'}</span></td><td><span class="task-management-type">命题作文</span></td><td>${esc(item.className)}</td><td>${esc(item.grade)}</td><td>${item.start||'—'}</td><td class="task-deadline">${item.end||'—'}</td><td>${item.average}</td><td>${item.highest}</td><td class="action-cell task-action-column"><a class="admin-text-link" href="#/backend/tasks/${item.id}">查看详情</a><button type="button" class="admin-text-link task-delete-action" data-task-delete="${item.id}">删除</button></td></tr>`;}).join(''):'<tr><td colspan="11" class="learning-empty">没有符合条件的任务</td></tr>';
+  document.getElementById('taskManagementRows').innerHTML=rows.length?rows.map(item=>{const submitCount=Number.parseInt(String(item.submit).split('/')[0],10)||0,total=item.total||30;const state=submitCount>=total?'已结束':submitCount?'进行中':'待上传';return `<tr><td class="topic-cell task-name-column"><a class="admin-text-link" href="#/backend/tasks/${item.id}">${esc(item.title)}</a></td><td><span class="task-submit-cell"><b class="task-management-pill ${state==='已结束'?'blue':'green'}">${state}</b><strong>${item.submit}</strong><i><em style="width:${Math.min(100,Math.round(submitCount/total*100))}%"></em></i></span></td><td class="task-post-list-column"><span class="task-management-pill ${item.postGuidanceEnabled?'green':'gray'}">${item.postGuidanceEnabled?'已开启':'未开启'}</span><span class="task-post-list-progress">${item.postGuidanceEnabled?esc(item.id==='T001'&&savedExamplePost()?'13 / 30':item.postGuidance||`0 / ${total}`):'—'}</span></td><td><span class="task-management-type">命题作文</span></td><td>${esc(item.className)}</td><td>${esc(item.grade)}</td><td>${item.start||'—'}</td><td class="task-deadline">${item.end||'—'}</td><td>${item.average}</td><td>${item.highest}</td><td class="action-cell task-action-column"><a class="admin-text-link" href="#/backend/tasks/${item.id}">查看详情</a><button type="button" class="admin-text-link task-delete-action" data-task-delete="${item.id}">删除</button></td></tr>`;}).join(''):'<tr><td colspan="11" class="learning-empty">没有符合条件的任务</td></tr>';
   document.getElementById('taskManagementCount').textContent=`共 ${rows.length} 個任務`;
  }
  function renderDetail(task){
@@ -139,7 +140,7 @@
   document.querySelector('[data-task-meta]').textContent=`${task.start||'—'}　|　${task.className} (${task.total||30}人)　|　写后指导：${task.postGuidanceEnabled?'已开启':'未开启'}`;
   document.querySelector('[data-task-average]').textContent=task.average||'—';
   document.querySelector('[data-task-highest]').textContent=task.highest||'—';
-  const highestStudent=document.querySelector('.task-highest-student');if(highestStudent)highestStudent.textContent=task.highest&&task.highest!=='—'?students[0].name:'';
+  const highestStudent=document.querySelector('.task-highest-student');if(highestStudent)highestStudent.textContent=students.find(student=>student.score===String(task.highest))?.name||'';
   const submitCount=Number.parseInt(String(task.submit).split('/')[0],10)||0,total=task.total||30,completionSubmitted=submitCount,completionTotal=total,completion=completionTotal?Math.round(completionSubmitted/completionTotal*1000)/10:0,completionDisplay=completion.toFixed(1);
   document.querySelector('[data-task-pass-rate]').textContent=task.passRate||'—';
   document.querySelector('[data-task-completion]').textContent=`${completionDisplay}%`;
@@ -158,7 +159,7 @@
   const guidanceText=guidanceEnabled?task.guidance:'未开始';
   document.querySelector('[data-task-guidance-stat]').textContent=guidanceText;
   document.querySelector('[data-task-guidance-note]').textContent=task.guidanceEnabled?`已完成 ${task.guidance.split('/')[0].trim()} 人`:'写前指导未开启';
-  const postGuidanceText=postGuidanceEnabled?(task.postGuidance||`0 / ${total}`):'未开始';
+  const postGuidanceText=postGuidanceEnabled?(task.id==='T001'&&savedExamplePost()?'13 / 30':task.postGuidance||`0 / ${total}`):'未开始';
   const postGuidanceCount=postGuidanceEnabled?(Number.parseInt(String(postGuidanceText).split('/')[0],10)||0):0;
   const postGuidanceCard=document.querySelector('[data-task-post-guidance-stat]')?.closest('article');
   if(postGuidanceCard)postGuidanceCard.hidden=!postGuidanceEnabled;
@@ -172,7 +173,7 @@
   renderTaskDimensionDetails(gradedCount);
   const displayedStudents=students.slice(0,Math.min(total,10)).map((student,index)=>({...student,studentId:index+1,
    guidance:index<guidanceCount?'已完成':'未开始',submission:index<submitCount?'已提交':'未提交',
-   postGuidance:postGuidanceEnabled&&index%2===1&&Math.floor(index/2)<postGuidanceCount?'已完成':'未完成',
+   postGuidance:postGuidanceEnabled&&(index===0&&task.id==='T001'&&savedExamplePost()||index%2===1&&Math.floor(index/2)<postGuidanceCount)?'已完成':'未完成',
    grading:index<gradedCount?'已批改':index<submitCount?'批改中':'未进入批改',
    score:index<gradedCount?student.score:'—',submissionDate:index<submitCount?submissionDate(index):'—',
    guidanceTime:index<guidanceCount?student.guidanceTime:'—',duration:index<submitCount?student.duration:'—'

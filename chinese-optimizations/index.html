@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./backend-shell.css">
   <link rel="stylesheet" href="./idea-selection.css">
   <link rel="stylesheet" href="./demand.css">
+  <link rel="stylesheet" href="./report-preview.css">
 <script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
 </head>
 <body>
@@ -48,16 +49,8 @@
 
       <div class="workspace">
         <section class="source-panel" aria-labelledby="source-heading">
-          <div class="panel-heading"><h2 id="source-heading">想想別人</h2><span>校本庫</span></div>
-          <div class="full-prompt" id="full-prompt">以下段落節錄自詩歌《想想別人》:
-當你與人爭鬥時想想別人，
-別忘了那些想要和平的人。
-當你回家，回你自己的家時，想想別人，
-別忘了那些住在帳篷裏的人。
-當你想到那些遙遠的人們，
-想想你自己，然後說：
-｢我希望自己是黑暗中的蠟燭。｣
-試就你對這首詩歌的體會或聯想，以｢想想別人｣為題，寫作文章一篇。</div>
+          <div class="panel-heading"><h2 id="source-heading">比賽輸了，我卻不感到難過</h2><span>校本庫</span></div>
+          <div class="full-prompt" id="full-prompt" hidden>比賽輸了，我卻不感到難過</div>
         </section>
 
         <section class="output-panel" aria-labelledby="output-heading">
@@ -65,11 +58,13 @@
           <article class="report-page" aria-label="作文報告列印頁">
             <header class="report-header">
               <h2>作文原稿與批註</h2>
-              <div class="student-meta"><span>姓名：陳嘉瑩</span><span>班級：1A</span><span>學號：880012</span></div>
+              <div class="student-meta"><span>姓名：小鹿1</span><span>班級：1A</span><span>學號：1</span></div>
               <div class="topic-title report-prompt">題目：<span id="report-prompt-text" aria-label="報告題目內容"></span></div>
             </header>
-            <div class="report-body"><div class="manuscript"><h3>作文原稿</h3><p>在日常生活中，我們常常只顧自己的感受，忘記身邊的人也有需要。當我想起一次與同學爭執的經歷，才明白「想想別人」不只是一句提醒，更是一種要付諸行動的態度。</p><p>那天，我們因小組報告的分工起了爭執。我一直認為自己的安排最好，沒有聽完對方的想法。後來我發現，同學也在為整組的表現努力，只是考慮的角度不同。</p></div><aside class="annotations"><h3>旁批</h3><p><b>01</b> 開篇能帶出題目，並以生活經歷說明自己的體會。</p><p><b>02</b> 可再補充雙方如何化解分歧，讓轉變更具體。</p></aside></div>
-            <footer class="report-footer">第 1 頁</footer>
+            <div class="report-reference-body" role="img" aria-label="原稿第 1 頁與右側旁批：兩項優化建議及一項佳句賞析">
+              <img src="./assets/report-page-reference.png" alt="" width="634" height="918">
+            </div>
+            <footer class="report-footer">第 1 / 5 頁</footer>
           </article>
         </section>
       </div>

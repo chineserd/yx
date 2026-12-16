@@ -5,13 +5,10 @@ body{padding-top:48px} [hidden]{display:none!important}
 .student-page-menu a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px;border-radius:8px;color:#52627a;text-decoration:none;white-space:nowrap}.student-page-menu a>span{width:20px;color:#94a3b8;font-variant-numeric:tabular-nums}.student-page-menu a:hover{background:#f5f8ff;color:#175cff}.student-page-menu a[aria-current]{background:#eff4ff;color:#175cff;font-weight:600}.student-page-menu a[aria-current]>span{color:#175cff}.student-page-menu a:focus-visible{outline:2px solid #175cff;outline-offset:-2px}
 .student-page-subnav{display:grid;margin:2px 0 4px 20px;padding-left:10px;border-left:1px solid #dce5f2}.student-page-subnav a{min-height:40px;padding:6px 8px;font-size:11px;line-height:18px}.student-page-subnav a>span{width:18px;font-size:10px}.student-page-subnav a[aria-current="step"]{color:#175cff;background:#f5f8ff;font-weight:600}
 .student-page-subnav>strong{margin:10px 8px 2px;color:#8793a5;font-size:10px;line-height:18px;font-weight:600}.student-page-subnav>strong:first-child{margin-top:4px}
-.student-pages-visible :is(.learning-home,.practice-view,.site-shell,.student-web-home,.pad-guide){margin-left:212px;width:calc(100% - 212px)}
+.student-pages-visible :is(.learning-home,.practice-view,.site-shell,.pad-guide,.student-score-report-view,.student-module-view,.pending-writing-view){margin-left:212px;width:calc(100% - 212px)}
 .student-pages-visible .learning-home{width:min(1180px,calc(100% - 260px));margin-left:max(236px,calc((100% - 1180px + 212px)/2))}
 .student-pages-visible .pad-footer{left:212px}.student-pages-visible .site-shell .workspace{margin-left:auto;margin-right:auto}
-.student-web-visible .student-web-home{margin-left:0;width:100%}
-.student-web-visible .web-learning-home{margin-left:0;width:100%;max-width:none}
-.student-web-visible :is(.practice-view,.student-score-report-view,.pending-writing-view,.student-module-view,.pad-guide){margin-left:0;width:100%}
-@media(max-width:900px){.student-page-menu{width:182px}.student-pages-visible :is(.learning-home,.practice-view,.site-shell,.student-web-home,.pad-guide){margin-left:198px;width:calc(100% - 198px)}.student-pages-visible .learning-home{width:calc(100% - 198px);margin-left:198px}.student-pages-visible .pad-footer{left:198px}}
+@media(max-width:900px){.student-page-menu{width:182px}.student-pages-visible :is(.learning-home,.practice-view,.site-shell,.pad-guide,.student-score-report-view,.student-module-view,.pending-writing-view){margin-left:198px;width:calc(100% - 198px)}.student-pages-visible .learning-home{width:calc(100% - 198px);margin-left:198px}.student-pages-visible .pad-footer{left:198px}}
 .preview-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:48px;padding:0 16px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #e2e8f0;overflow-x:auto;white-space:nowrap;gap:0;font:500 12px/18px var(--font-sans)}
 .preview-title{color:#52647c;font-weight:600;margin-right:16px;flex-shrink:0}.preview-nav a{height:48px;padding:0 12px;display:flex;align-items:center;color:#758298;text-decoration:none;flex-shrink:0;border-bottom:2px solid transparent}.preview-nav a:hover,.preview-nav a[aria-current]{background:#f5f8ff;color:#3563ff}.preview-nav a[aria-current]{border-bottom-color:#3563ff;font-weight:600}.preview-nav a:focus-visible,.doc-footer a:focus-visible{outline:2px solid #3563ff;outline-offset:-3px}.preview-nav .history-link{margin-left:auto;padding-left:16px;color:#65758b;text-decoration:underline;text-underline-offset:3px;background:none}
 .preview-nav a[data-view-link="student-tablet"]{margin-left:16px}
@@ -80,13 +77,12 @@ body{padding-top:48px} [hidden]{display:none!important}
 .student-version-visible .student-page-menu{top:156px;max-height:calc(100vh - 168px)}
 @media(max-width:900px){.student-menu-toggle{left:118px}}
 .student-menu-toggle:hover{background:#e8efff}.student-menu-toggle:focus-visible{outline:2px solid #175cff;outline-offset:2px}
-.student-web-visible .student-menu-toggle{display:block}
-.student-web-visible .student-page-menu{top:112px;max-height:calc(100vh - 124px)}
 .student-page-menu .student-page-home{padding-right:8px}
 .student-page-menu .student-page-home,.student-page-menu .student-page-home[aria-current]{color:#000;font-weight:700}
+.student-page-menu a.student-flow-reset{min-height:34px;margin-top:8px;padding:6px 10px;border:1px dashed #cad8eb;color:#4c6a91;font-size:11px;justify-content:center}
 .student-menu-collapsed .student-page-menu{display:none}
 .student-menu-collapsed .student-menu-toggle{left:8px;width:88px}
-.student-pages-visible.student-menu-collapsed :is(.learning-home,.practice-view,.site-shell,.student-web-home,.pad-guide){margin-left:104px;width:calc(100% - 104px)}
+.student-pages-visible.student-menu-collapsed :is(.learning-home,.practice-view,.site-shell,.pad-guide,.student-score-report-view,.student-module-view,.pending-writing-view){margin-left:104px;width:calc(100% - 104px)}
 .student-pages-visible.student-menu-collapsed .pad-footer{left:104px}
 
 /* AI essay workflow document. The page uses the shared document tokens and keeps the seven-node map scrollable on narrow previews. */

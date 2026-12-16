@@ -1,0 +1,23 @@
+.correction-page{min-height:calc(100dvh - 72px);padding:24px 28px 34px;background:#f5f7fb;color:#192231;font-family:Arial,'PingFang TC','Microsoft JhengHei',sans-serif;box-sizing:border-box}
+.correction-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:72px;margin-bottom:20px}
+.correction-header>a{width:max-content;color:#192231;font-size:18px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.correction-header h1{margin:0;text-align:center;font-size:30px;line-height:1.3}
+.correction-layout{display:grid;grid-template-columns:minmax(260px,.42fr) minmax(0,1fr);gap:20px;min-height:calc(100dvh - 180px)}
+.correction-records,.correction-upload{background:#fff;border:1px solid #dde5ef;border-radius:26px;overflow:hidden}
+.correction-records h2{margin:0;padding:25px 24px;border-bottom:1px solid #e6ebf1;font-size:23px}
+.correction-record-list{padding:18px;display:grid;gap:14px;max-height:calc(100dvh - 280px);overflow:auto}
+.correction-record{border:1px solid #dce5f1;border-radius:14px;padding:15px 17px;background:#fff}
+.correction-record>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.correction-record>div+div{margin-top:20px}
+.correction-record strong{font-size:18px}.correction-record b{font-size:26px;color:#3d7cf7}
+.correction-record time{color:#657189;font-size:14px}.correction-record a,.correction-failed{padding:9px 13px;border-radius:20px;background:#f0f3f8;color:#192231;text-decoration:none;font-weight:700;white-space:nowrap}
+.correction-record a:hover,.correction-record a:focus-visible{background:#e1ebff;outline:2px solid #3d7cf7}.correction-failed{color:#9aa4b3}
+.correction-record-note{margin:0;padding:4px 20px 20px;color:#748197;font-size:13px}
+.correction-upload{display:grid;place-items:center;padding:32px;text-align:center}
+.correction-upload-center{width:min(100%,600px)}.correction-upload-icon{display:grid;place-items:center;margin:0 auto 20px;width:112px;height:100px;border-radius:35px;color:#31a7e8;background:#d9f2ff;font-size:74px;font-weight:700;line-height:1}
+.correction-upload h2{margin:0 0 13px;font-size:30px}.correction-upload p{margin:0;color:#5d6b84;font-size:18px;line-height:1.7}
+.correction-upload-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin:24px 0 17px}.correction-upload-actions label{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:28px;background:#f0f3f8;color:#192231;font-size:18px;font-weight:700;cursor:pointer}.correction-upload-actions label.primary{background:#3d7cf7;color:white}.correction-upload-actions label:hover,.correction-upload-actions label:focus-within{outline:3px solid #9bc1ff;outline-offset:2px}
+.correction-upload small{display:block;color:#6d7890;font-size:14px;line-height:1.5}.correction-selection{margin-top:18px;text-align:left}.correction-selection:empty{display:none}.correction-selection>p{font-size:14px;margin:8px 0}.correction-selection h3{margin:15px 0 10px;font-size:16px}.correction-selection ul{list-style:none;margin:0;padding:0}.correction-selection li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid #dce5f1;border-radius:10px;margin-top:7px;background:#f8fbff;font-size:14px}.correction-selection li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.correction-selection li button{border:0;background:none;color:#175cff;cursor:pointer;min-height:32px;white-space:nowrap}
+@media(max-width:900px){.correction-layout{grid-template-columns:1fr}.correction-record-list{max-height:350px}.correction-upload{min-height:420px}.correction-header{grid-template-columns:1fr}.correction-header h1{text-align:left;font-size:25px}.correction-page{padding:18px}}
+
+.student-score-switch button{white-space:nowrap;min-width:108px;font-family:inherit}

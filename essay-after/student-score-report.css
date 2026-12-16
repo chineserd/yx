@@ -3,3 +3,54 @@
 
 /* 评分报告按参考图调整：白色报告画布、右侧星形总分和更宽的原稿阅读区。 */
 .student-score-report-view{background:#fff}.student-score-report-shell{padding:30px 58px 48px}.student-score-report-header{min-height:62px;margin-bottom:20px}.student-score-report-header h1{font-size:32px;line-height:44px}.student-score-back{font-size:20px}.student-score-count{font-size:17px}.student-score-count b{font-size:26px}.student-score-layout{grid-template-columns:minmax(0,1.5fr) minmax(470px,.88fr);gap:30px}.student-score-original,.student-score-review{border-radius:30px;box-shadow:none}.student-score-original{padding:28px 34px}.student-score-switch{padding:5px;background:#eff4fa}.student-score-switch button{min-height:54px;padding:0 25px;font-size:20px}.student-score-pages{height:calc(100vh - 250px);min-height:650px;padding:10px 22px 28px}.student-score-page-meta{font-size:17px}.student-score-image{width:min(100%,860px)}.student-score-legend{font-size:16px;gap:26px}.student-score-tabs{padding:10px 26px 0}.student-score-tabs button{min-height:60px;padding:0 24px;font-size:20px}.student-score-review-panel{position:relative;padding:28px 34px;max-height:calc(100vh - 190px)}.student-score-total{height:160px;display:block;padding:0;background:transparent}.student-score-total>div{position:absolute;right:2px;top:0;width:190px;height:170px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#ffe58b;clip-path:polygon(50% 0%,61% 11%,77% 5%,84% 19%,99% 25%,94% 42%,100% 57%,87% 68%,89% 84%,71% 86%,60% 100%,47% 90%,31% 98%,23% 82%,7% 77%,12% 60%,0% 47%,12% 34%,8% 18%,26% 17%,36% 4%)}.student-score-total strong{font-size:58px;color:#4d3a0a}.student-score-total small{font-size:20px;color:#4d3a0a}.student-score-total b{margin-top:8px;font-size:20px;color:#4d3a0a}.student-score-total>span{display:none}.student-score-review-panel h2{margin:6px 0 14px;font-size:24px}.student-score-overall{max-width:calc(100% - 190px);font-size:19px;line-height:1.9}.student-score-dimension{padding:26px 0}.student-score-dimension header b{font-size:20px}.student-score-dimension header span{font-size:18px}.student-score-dimension header strong{font-size:28px}.student-score-track{height:8px}.student-score-dimension p{font-size:16px;line-height:1.9}
+
+/* 平板报告：沿用既有作文示例，按提供的页面截图调整报告区与操作。 */
+.student-score-report-shell{padding:22px 36px 36px}
+.student-score-report-header{margin-bottom:12px}
+.student-score-layout{grid-template-columns:minmax(0,1.4fr) minmax(340px,.9fr);gap:24px}
+.student-score-original{border:0;padding:8px 6px 0}
+.student-score-toolbar{padding:0 8px;gap:14px}
+.student-score-count{white-space:nowrap}
+.student-score-pages{height:calc(100dvh - 280px);min-height:460px}
+.student-score-text{height:calc(100dvh - 280px);min-height:460px;overflow:auto}
+.student-score-text mark{background:#dff1c8;color:inherit;border-radius:3px}
+.student-score-legend{justify-content:center;padding:16px 0;gap:13px}
+.student-score-legend span{white-space:nowrap}.student-score-legend i{width:15px;height:10px;border-radius:10px;background:transparent;border:3px solid;margin-right:5px}
+.student-score-legend i.good{border-color:#5b9c35}.student-score-legend i.improve{border-color:#2b9fe0;border-style:dashed}.student-score-legend i.custom{border-color:#9c60ba}.student-score-legend i.typo{border-color:#ed1743;background:#ed1743}
+.student-score-review{border-radius:24px}
+.student-score-tabs button{border-radius:0;box-shadow:none!important;padding:0 16px;border-bottom:3px solid transparent}
+.student-score-tabs button.is-active{border-bottom-color:#29aee8}
+.student-score-review-panel{max-height:calc(100dvh - 190px)}
+.student-score-dimension header{display:grid;grid-template-columns:1fr auto 72px;align-items:center}
+.student-score-dimension .student-score-track{margin:0}
+.student-score-notes{max-height:calc(100dvh - 190px);overflow:auto;display:grid;align-content:start;gap:14px}
+.student-score-notes[hidden],.student-score-review-panel[hidden],.student-score-pages[hidden],.student-score-text[hidden]{display:none}
+.student-score-note-count{margin:0 0 5px;color:#8b9098;font-size:15px}
+.student-score-note{display:block;width:100%;padding:18px 20px;text-align:left;border:1px solid #c9ddf0;border-radius:22px;background:#eaf4ff;color:#315a7c;cursor:pointer;font:inherit}
+.student-score-note.good{background:#eff7e4;border-color:#d1e4bb;color:#376032}
+.student-score-note.is-active{outline:3px solid currentColor;outline-offset:-3px}
+.student-score-note-heading{display:flex;align-items:center;gap:9px;font-size:17px}.student-score-note-heading strong{font-size:19px}.student-score-note-heading em{font-style:normal;padding:4px 9px;border:1px solid currentColor;border-radius:7px;background:#fff;font-size:13px}
+.student-score-note-quote{display:block;margin-top:14px;padding:13px 14px;border-left:4px solid currentColor;border-radius:0 8px 8px 0;background:#ffffffa8;color:#576574;font-size:16px;line-height:1.65}
+.student-score-note-comment{display:block;margin-top:14px;color:#49535c;font-size:16px;line-height:1.7}
+.student-score-total{float:right;width:190px;height:170px;margin:0 0 12px 16px}
+.student-score-total>div{position:relative;right:auto;top:auto}
+.student-score-overall{max-width:none}
+.student-score-dimension{clear:both}
+@media(max-width:1500px){.student-score-total{float:none;width:100%;height:165px;margin:0 0 6px}.student-score-total>div{margin-left:auto}}
+@media(min-width:901px) and (max-height:900px){
+  .student-score-report-shell{box-sizing:border-box;height:100%;min-height:0}
+  .student-score-layout{height:calc(100% - 74px);min-height:0}
+  .student-score-original,.student-score-review{min-height:0}
+  .student-score-pages,.student-score-text{height:calc(100dvh - 300px);min-height:0}
+  .student-score-notes,.student-score-review-panel{max-height:calc(100dvh - 290px)}
+}
+@media(max-width:900px){.student-score-report-shell{padding:20px}.student-score-layout{grid-template-columns:1fr}.student-score-pages,.student-score-text{height:auto;max-height:60vh;min-height:300px}.student-score-review-panel,.student-score-notes{max-height:60vh}}
+
+/* 固定平板画布：原稿文字与修改稿共用同一行阅读切换。 */
+.student-tablet-frame .student-score-toolbar{min-height:52px;align-items:center;margin-bottom:14px}
+.student-tablet-frame .student-score-switch{gap:2px;padding:4px;border-radius:24px}
+.student-tablet-frame .student-score-switch button{min-height:44px;padding:0 16px;border-radius:21px;font-size:16px;white-space:nowrap}
+.student-tablet-frame .student-score-count{font-size:14px}
+.student-tablet-frame .student-score-count b{font-size:20px}
+.student-tablet-frame .student-score-text{padding:16px 20px;color:#354459;font-size:16px;line-height:1.9;overflow-wrap:anywhere}
+.student-tablet-frame .student-score-text p{margin:0 0 16px;text-indent:2em}

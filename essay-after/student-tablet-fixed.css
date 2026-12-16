@@ -1,0 +1,134 @@
+/* 啟達平板端：固定 1024×768 業務畫布，只縮放預覽外殼。 */
+.student-pages-visible .student-tablet-frame:is(.learning-home,.student-module-view,.student-score-report-view){
+  position:fixed;left:var(--tablet-stage-left);top:var(--tablet-stage-top);
+  width:1024px;height:768px;min-width:1024px;min-height:768px;max-width:none;max-height:none;
+  margin:0!important;padding:0;border:10px solid #252933;border-radius:28px;
+  box-sizing:content-box;box-shadow:0 0 0 2px #8d94a1,0 14px 36px #14213b26;
+  transform:scale(var(--tablet-stage-scale));transform-origin:top left;
+  aspect-ratio:auto;overflow:hidden;background:#fff;
+}
+.student-pages-visible .student-tablet-frame.learning-home{display:block;background:#e4f0fe}
+.student-pages-visible .student-tablet-frame.student-module-view{overflow:hidden}
+.student-pages-visible .student-tablet-frame.student-score-report-view{overflow:hidden}
+
+/* 首頁沿用截圖的四張卡與下方雙欄，內容在畫布內滾動。 */
+.student-tablet-frame .tablet-home-rebuild{width:1024px;height:768px;min-height:0;box-sizing:border-box;overflow-y:auto;gap:28px;padding:60px 52px 32px;background:linear-gradient(#dcecff 0 48%,#fff 48%)}
+.student-tablet-frame .tablet-home-header{grid-template-columns:1fr 0 1fr;min-height:68px}
+.student-tablet-frame .tablet-profile{gap:15px}
+.student-tablet-frame .tablet-profile .learning-avatar{width:58px;height:58px;border:3px solid #fff;background:#b8ddf6 url('assets/qida-student-avatar.png') center/cover no-repeat}
+.student-tablet-frame .tablet-profile strong{font-size:21px;line-height:28px}
+.student-tablet-frame .tablet-profile div>span{font-size:15px;line-height:22px}
+.student-tablet-frame .tablet-records-button{min-width:146px;min-height:44px;padding:0 16px;font-size:16px;gap:8px}
+.student-tablet-frame .tablet-records-button span:first-child{font-size:20px}
+.student-tablet-frame .tablet-feature-grid{grid-template-columns:282px repeat(3,1fr);gap:22px}
+.student-tablet-frame .tablet-daily-card,.student-tablet-frame .tablet-feature-card{min-height:190px;height:190px;box-sizing:border-box;border-radius:25px}
+.student-tablet-frame .tablet-daily-card{padding:19px 22px}
+.student-tablet-frame .tablet-card-heading{gap:7px}
+.student-tablet-frame .tablet-card-heading>span{font-size:21px}
+.student-tablet-frame .tablet-card-heading h2{font-size:19px}
+.student-tablet-frame .tablet-card-heading strong{font-size:26px}
+.student-tablet-frame .tablet-card-heading small{font-size:12px}
+.student-tablet-frame .tablet-card-heading strong{display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+.student-tablet-frame .tablet-streak{gap:4px;margin:12px 0}
+.student-tablet-frame .tablet-streak span{min-height:58px;border-radius:18px;font-size:14px}
+.student-tablet-frame .tablet-streak b{font-size:10px;margin-top:2px}
+.student-tablet-frame .tablet-practice-button{min-height:43px;border-radius:24px;font-size:15px}
+.student-tablet-frame .tablet-feature-card{padding:22px 12px}
+.student-tablet-frame .tablet-feature-card h2{margin:17px 0 8px;font-size:21px;white-space:nowrap}
+.student-tablet-frame .tablet-feature-card p{font-size:13px;white-space:nowrap}
+.student-tablet-frame .feature-symbol{font-size:70px}
+.student-tablet-frame .feature-symbol svg{display:block;width:88px;height:88px}
+.student-tablet-frame .tablet-home-grid{grid-template-columns:500px 392px;gap:24px}
+.student-tablet-frame .tablet-task-card,.student-tablet-frame .tablet-ability-card{min-height:378px;padding:24px;border-radius:25px}
+.student-tablet-frame .tablet-task-card>header span,.student-tablet-frame .tablet-ability-card>header>span:first-child{font-size:22px}
+.student-tablet-frame .tablet-task-card h2,.student-tablet-frame .tablet-ability-card h2{font-size:22px}
+.student-tablet-frame .tablet-task-card>header p{font-size:13px}
+.student-tablet-frame .tablet-task-tabs{margin:18px auto 18px;padding:4px}
+.student-tablet-frame .tablet-task-tabs button{min-height:38px;padding:0 12px;font-size:13px}
+.student-tablet-frame .tablet-completed-grid{grid-template-columns:repeat(2,1fr);max-height:280px}
+.student-tablet-frame .tablet-completed-item{min-height:155px;padding:12px;border-width:8px}
+.student-tablet-frame .tablet-expired-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.student-tablet-frame .tablet-expired-grid article{position:relative;min-height:183px;box-sizing:border-box;padding:16px;border:11px solid #f0f3f8;border-radius:24px;background:#fff}
+.student-tablet-frame .tablet-expired-grid article>span{display:inline-block;padding:4px 8px;border-radius:7px;background:#f0f3f8;color:#52627a;font-size:12px}
+.student-tablet-frame .tablet-expired-grid strong{display:block;margin-top:10px;font-size:17px}
+.student-tablet-frame .tablet-expired-grid small{position:absolute;left:16px;bottom:-34px;color:#52627a;font-size:11px;white-space:nowrap}
+.student-tablet-frame .tablet-expired-grid em{position:absolute;right:15px;bottom:15px;padding:7px 11px;border-radius:18px;background:#f6f8fa;color:#a0a6b0;font-size:13px;font-style:normal}
+.student-tablet-frame .tablet-ability-tabs button{padding:7px 12px;font-size:13px}
+.student-tablet-frame .ability-placeholder{min-height:300px}
+.student-tablet-frame .ability-chart{position:relative;width:300px;height:240px}
+.student-tablet-frame .ability-chart svg{width:300px;height:230px}
+.student-tablet-frame .ability-chart .axis{position:absolute;color:#182334;font-size:14px;font-weight:700;white-space:nowrap}
+.student-tablet-frame .ability-chart .top{top:-4px;left:135px}
+.student-tablet-frame .ability-chart .right{top:90px;right:-9px}
+.student-tablet-frame .ability-chart .bottom-right{bottom:-4px;right:25px}
+.student-tablet-frame .ability-chart .bottom-left{bottom:-4px;left:25px}
+.student-tablet-frame .ability-chart .left{top:90px;left:-9px}
+
+/* AI 作文批改：左 300px 記錄、右 676px 上載工作區。 */
+.student-tablet-frame .correction-page{width:1024px;height:768px;min-height:0;padding:40px 24px 22px;overflow:hidden}
+.student-tablet-frame .correction-header{height:60px;min-height:60px;margin-bottom:20px;grid-template-columns:1fr auto 1fr}
+.student-tablet-frame .correction-header>a{font-size:17px}
+.student-tablet-frame .correction-header h1{font-size:24px;text-align:center}
+.student-tablet-frame .correction-layout{grid-template-columns:300px 1fr;gap:16px;height:626px;min-height:0}
+.student-tablet-frame .correction-records,.student-tablet-frame .correction-upload{border-radius:22px}
+.student-tablet-frame .correction-records h2{padding:20px 22px;font-size:19px}
+.student-tablet-frame .correction-record-list{padding:13px;gap:11px;max-height:555px}
+.student-tablet-frame .correction-record{padding:12px 13px;border-radius:12px}
+.student-tablet-frame .correction-record>div+div{margin-top:16px}
+.student-tablet-frame .correction-record strong{font-size:15px}
+.student-tablet-frame .correction-record b{font-size:23px}
+.student-tablet-frame .correction-record time{font-size:13px}
+.student-tablet-frame .correction-record a,.student-tablet-frame .correction-failed{font-size:14px;padding:8px 11px}
+.student-tablet-frame .correction-upload{padding:24px}
+.student-tablet-frame .correction-upload-center{width:100%}
+.student-tablet-frame .correction-upload-icon{width:100px;height:90px;margin-bottom:24px;font-size:65px}
+.student-tablet-frame .correction-upload-icon svg{display:block;width:100px;height:90px}
+.student-tablet-frame .correction-upload h2{font-size:23px}
+.student-tablet-frame .correction-upload p{font-size:16px}
+.student-tablet-frame .correction-upload-actions{gap:14px;margin:24px 0 16px;flex-wrap:nowrap}
+.student-tablet-frame .correction-upload-actions label{min-height:48px;padding:0 20px;font-size:16px}
+.student-tablet-frame .correction-upload small{font-size:13px}
+
+/* 作文報告：固定左右欄、固定字級，兩欄各自滾動。 */
+.student-tablet-frame .student-score-report-shell{width:1024px;height:768px;min-height:0;box-sizing:border-box;padding:30px 28px 20px}
+.student-tablet-frame .student-score-report-header{height:62px;min-height:62px;margin:0 0 12px}
+.student-tablet-frame .student-score-report-header h1{font-size:24px;line-height:34px}
+.student-tablet-frame .student-score-back{font-size:17px}
+.student-tablet-frame .student-score-layout{display:grid;grid-template-columns:570px 374px;gap:24px;height:644px;min-height:0}
+.student-tablet-frame .student-score-original{display:flex;flex-direction:column;min-height:0;padding:0;border:0}
+.student-tablet-frame .student-score-toolbar{padding:0 0 10px;margin:0;min-height:54px}
+.student-tablet-frame .student-score-switch button{min-width:93px;min-height:42px;padding:0 12px;font-size:16px}
+.student-tablet-frame .student-score-count{font-size:14px}
+.student-tablet-frame .student-score-count b{font-size:20px}
+.student-tablet-frame .student-score-pages,.student-tablet-frame .student-score-text{flex:1;height:auto;min-height:0;max-height:none;padding:6px 10px 10px;overflow:auto}
+.student-tablet-frame .student-score-page-meta{font-size:13px}
+.student-tablet-frame .student-score-image{width:100%;max-width:100%}
+.student-tablet-frame .student-score-text{font-size:15px;line-height:1.8}
+.student-tablet-frame .student-score-legend{flex:none;min-height:36px;padding:7px 0;gap:10px;font-size:12px}
+.student-tablet-frame .student-score-legend span{white-space:nowrap}
+.student-tablet-frame .student-score-review{display:flex;flex-direction:column;min-height:0;border-radius:22px}
+.student-tablet-frame .student-score-tabs{flex:none;height:58px;box-sizing:border-box;padding:4px 20px 0;gap:8px}
+.student-tablet-frame .student-score-tabs button{min-height:52px;padding:0 8px;font-size:16px}
+.student-tablet-frame .student-score-review-panel,.student-tablet-frame .student-score-notes{flex:1;min-height:0;max-height:none;overflow:auto}
+.student-tablet-frame .student-score-review-panel{padding:16px 24px}
+.student-tablet-frame .student-score-total{float:right;width:118px;height:118px;margin:0 0 10px 12px}
+.student-tablet-frame .student-score-total>div{width:118px;height:118px}
+.student-tablet-frame .student-score-total strong{font-size:42px}
+.student-tablet-frame .student-score-total small,.student-tablet-frame .student-score-total b{font-size:14px}
+.student-tablet-frame .student-score-review-panel h2{font-size:18px;margin:2px 0 12px}
+.student-tablet-frame .student-score-overall{max-width:none;font-size:15px;line-height:1.8}
+.student-tablet-frame .student-score-dimension{padding:18px 0}
+.student-tablet-frame .student-score-dimension header{grid-template-columns:1fr auto 50px}
+.student-tablet-frame .student-score-dimension header b{font-size:16px}
+.student-tablet-frame .student-score-dimension header span{font-size:13px}
+.student-tablet-frame .student-score-dimension header strong{font-size:19px}
+.student-tablet-frame .student-score-dimension p{font-size:13px;line-height:1.7}
+.student-tablet-frame .student-score-notes{display:grid;align-content:start;gap:12px;padding:18px 24px}
+.student-tablet-frame .student-score-note-count{font-size:13px}
+.student-tablet-frame .student-score-note{padding:16px 18px;border-radius:20px}
+.student-tablet-frame .student-score-note-heading{font-size:14px;gap:7px}
+.student-tablet-frame .student-score-note-heading strong{font-size:16px}
+.student-tablet-frame .student-score-note-heading em{font-size:12px;padding:3px 7px}
+.student-tablet-frame .student-score-note-quote,.student-tablet-frame .student-score-note-comment{font-size:14px;line-height:1.7}
+.student-tablet-frame .student-score-note-quote{margin-top:12px;padding:11px 12px}
+.student-tablet-frame .student-score-note-comment{margin-top:12px}

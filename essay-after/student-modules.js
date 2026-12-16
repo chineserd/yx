@@ -12,6 +12,45 @@ const studentModuleData = {
 const studentModuleEscape = value => String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
 const studentModuleCard = (title, meta, desc, href, tone = '') => `<a class="module-card ${tone}" href="${href}"><span class="module-card-icon" aria-hidden="true">${tone === 'orange' ? '文' : tone === 'teal' ? '閱' : '練'}</span><span class="module-card-copy"><strong>${studentModuleEscape(title)}</strong><small>${studentModuleEscape(meta)}</small><em>${studentModuleEscape(desc)}</em></span><span class="module-card-arrow" aria-hidden="true">›</span></a>`;
 
+const correctionRecords = [
+  { id: 'W001', date: '2026-10-09', score: 52, status: 'done' },
+  { id: 'W002', date: '2026-10-08', score: 53, status: 'done' },
+  { id: 'W003', date: '2026-09-23', score: 50, status: 'done' },
+  { id: 'W004', date: '2026-09-23', score: 54, status: 'done' },
+  { id: 'W005', date: '2026-09-20', score: null, status: 'failed' }
+];
+let correctionSelectedFiles = [];
+let correctionMessage = '';
+
+function correctionModulePage() {
+  return `<div class="correction-page">
+    <header class="correction-header"><a href="#/student-learning" aria-label="返回自主學習">‹ 返回</a><h1>命題作文 AI 批改</h1></header>
+    <div class="correction-layout"><aside class="correction-records"><h2>◴ 批改記錄</h2><div class="correction-record-list">
+      ${correctionRecords.map(record => `<article class="correction-record"><div><strong>寫作練習</strong><b>${record.score ?? '—'}</b></div><div><time>${record.date}</time>${record.status === 'done' ? `<a href="#/student-score-report/${record.id}">查看報告</a>` : '<span class="correction-failed">批改失敗</span>'}</div></article>`).join('')}
+    </div><p class="correction-record-note">已顯示全部記錄。</p></aside>
+    <section class="correction-upload" aria-label="AI作文批改導入"><div class="correction-upload-center"><div class="correction-upload-icon" aria-hidden="true"><svg viewBox="0 0 120 100"><path d="M31 76H25C11 76 3 66 3 55c0-12 9-22 21-23 3-18 18-29 36-29 18 0 33 12 36 29 12 1 21 11 21 23 0 12-9 21-21 21H31Z" fill="#a9dffc"/><path d="M60 82V31m0 0L41 51m19-20 19 20" fill="none" stroke="#31a9e3" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>AI作文批改</h2><p>請拍照／上傳你的作文，AI 將自動識別批改。</p><div class="correction-upload-actions"><label for="correctionAlbum">▧ 從相簿上載</label><label class="primary" for="correctionCamera">▣ 拍照上載</label></div><small>最多 10 張 · 每張不超過 20 MB · JPG、PNG、WebP</small>
+      <input id="correctionAlbum" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><input id="correctionCamera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+      <div class="correction-selection" aria-live="polite">${correctionMessage ? `<p>${studentModuleEscape(correctionMessage)}</p>` : ''}${correctionSelectedFiles.length ? `<h3>已選 ${correctionSelectedFiles.length} 張，待上載</h3><ul>${correctionSelectedFiles.map((file,index) => `<li><span>${studentModuleEscape(file.name)}</span><button type="button" data-correction-remove="${index}" aria-label="移除${studentModuleEscape(file.name)}">移除</button></li>`).join('')}</ul><p>請檢查圖片清晰度與順序。</p>` : ''}</div>
+    </div></section></div>
+  </div>`;
+}
+
+function bindCorrectionModule(root) {
+  root.querySelectorAll('input[type="file"]').forEach(input => input.addEventListener('change', () => {
+    const files = [...input.files];
+    const invalid = files.find(file => !['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024);
+    if (invalid) correctionMessage = '請選擇 20 MB 以內的 JPG、PNG 或 WebP 圖片。';
+    else if (correctionSelectedFiles.length + files.length > 10) correctionMessage = '最多可選擇 10 張圖片。';
+    else { correctionSelectedFiles.push(...files); correctionMessage = files.length ? '圖片已加入待上載。' : ''; }
+    renderStudentModule();
+  }));
+  root.querySelectorAll('[data-correction-remove]').forEach(button => button.addEventListener('click', () => {
+    correctionSelectedFiles.splice(Number(button.dataset.correctionRemove), 1);
+    correctionMessage = '';
+    renderStudentModule();
+  }));
+}
+
 function moduleShell(module, content, state) {
   const info = studentModuleData[module] || studentModuleData.daily;
   const back = state && state !== 'list' ? `#/student-module/${module}` : '#/student-learning';
@@ -32,7 +71,7 @@ function moduleList(module) {
   }
   if (module === 'classical') return moduleShell(module, `${common}<section class="module-section"><div class="module-section-title"><div><span class="module-kicker">专项题集</span><h3>选择一套练习</h3></div><span class="module-count">共 3 套</span></div><div class="module-card-list">${studentModuleCard('文言字詞辨析一', '单选／填空 · 12题 · 难度 2', '覆盖实词、虚词与词类活用。', '#/student-module/classical/practice', 'orange')}${studentModuleCard('句意推斷與翻譯', '单选／简答 · 8题 · 难度 3', '练习句意理解与翻译表达。', '#/student-module/classical/practice', 'orange')}${studentModuleCard('篇章理解綜合練習', '混合题型 · 10题 · 难度 3', '提交整卷后查看得分与参考答案。', '#/student-module/classical/practice', 'orange')}</div></section><section class="module-info-card"><strong>提示</strong><p>专项练习按整卷提交，提交前可通过题号导航检查漏答。</p></section>`, 'list');
   if (module === 'reading') return moduleShell(module, `${common}<section class="module-section"><div class="module-section-title"><div><span class="module-kicker">白話文閱讀</span><h3>選擇閱讀理解</h3></div><span class="module-count">共 3 篇</span></div><div class="module-card-list">${studentModuleCard('一個小故事', '白話文 · 八年級 · 8題', '长选项阅读理解，约10分钟。', '#/student-module/reading/reader', 'blue')}${studentModuleCard('與自己和解', '白話文 · 九年級 · 6題', '文章主旨、结构与表达。', '#/student-module/reading/reader', 'teal')}${studentModuleCard('給未來的信', '白話文 · 七年級 · 7題', '完成后进入批改报告。', '#/student-module/reading/reader', 'blue')}</div></section>`, 'list');
-  if (module === 'essay-correction') return moduleShell(module, `<section class="upload-panel"><div class="upload-icon">＋</div><h3>導入作文</h3><p>可拍照或从相簿选择作文图片，最多 4 张。</p><div class="upload-actions"><button type="button" data-module-toast="请允许相机权限后再拍摄">拍照</button><button type="button" data-module-toast="已打开相簿选择">從相簿選擇</button></div></section><section class="module-section"><div class="module-section-title"><div><span class="module-kicker">批改记录</span><h3>最近作文</h3></div><span class="module-count">0 篇</span></div><div class="module-empty"><strong>暫無作文批改記錄</strong><p>导入作文后，会在这里查看识别、批改中和报告状态。</p></div></section><section class="module-status-legend"><span><i class="dot waiting"></i>待上传</span><span><i class="dot processing"></i>批改中</span><span><i class="dot done"></i>已完成</span></section>`, 'list');
+  if (module === 'essay-correction') return correctionModulePage();
   if (module === 'tasks') return moduleShell(module, `<div class="module-toolbar task-tabs"><div class="module-segmented"><button class="is-active" type="button">待完成 2</button><button type="button">已完成 3</button><button type="button">已過期 1</button></div></div><section class="module-section"><div class="task-list">${studentModuleCard('命題作文：這一道風景', '截止 2026-11-08 · 命題作文', '完成写前指导后提交作文。', '#/student-pending/guidance', 'purple')}${studentModuleCard('閱讀練習：人物描寫', '截止 2026-11-10 · 閱讀理解', '完成文章阅读与题目作答。', '#/student-module/reading/reader', 'blue')}</div></section><section class="module-info-card"><strong>任务状态</strong><p>已完成优先于已过期；批改中的任务保留在原任务详情中。</p></section>`, 'list');
   if (module === 'mistakes') return moduleShell(module, `${common}<section class="module-section"><div class="module-section-title"><div><span class="module-kicker">回看与巩固</span><h3>錯題列表</h3></div><span class="module-count">6 道</span></div><div class="mistake-list"><button type="button" data-module-toast="已打开：鱼我所欲也第3题"><span>文言文</span><strong>魚我所欲也 · 第3題</strong><small>句意推断 · 待加强</small></button><button type="button" data-module-toast="已打开：一個小故事第5题"><span>閱讀理解</span><strong>一個小故事 · 第5題</strong><small>主旨概括 · 待加强</small></button></div></section>`, 'list');
   return moduleShell(module, '<div class="module-empty"><strong>頁面尚未配置</strong><p>请返回自主学习选择其他模块。</p></div>', 'list');
@@ -64,6 +103,7 @@ function renderStudentModule() {
   const root = document.getElementById('studentModuleApp');
   if (!root) return;
   root.innerHTML = state === 'reader' ? moduleReader(module) : state === 'practice' ? modulePractice(module) : state === 'report' ? moduleReport(module) : moduleList(module);
+  if (module === 'essay-correction') { bindCorrectionModule(root); return; }
   root.querySelectorAll('[data-module-option]').forEach(button => button.addEventListener('click', () => {
     root.querySelectorAll('[data-module-option]').forEach(item => item.classList.remove('is-selected'));
     button.classList.add('is-selected');

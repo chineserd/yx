@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1560" height="760" viewBox="0 0 1560 760" role="img" aria-labelledby="title desc">
 <title id="title">作文寫後指導｜角色與菜單流程圖</title>
-<desc id="desc">固定橫向四欄，依次說明教師發佈任務並開啟寫後指導、學生提交初稿及查看批改報告、學生逐條處理意見並形成修改稿、教師在任務列表與單生報告查看結果。關閉開關時不展示寫後專屬入口。完成口徑和提交方式待確認。</desc>
+<desc id="desc">固定橫向四欄，依次說明教師發佈任務並開啟寫後指導、學生提交初稿及查看批改報告、學生逐條處理意見並形成修改稿、教師在任務列表與單生報告查看結果。關閉開關時不展示寫後專屬入口。全部建議須處理且至少修改一條；全文預覽可編輯。</desc>
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6c819d" stroke-width="2"/></marker></defs>
 <rect x="1" y="1" width="1558" height="758" rx="16" fill="#fff" stroke="#d9e4f1"/>
 <g font-family="PingFang TC,Microsoft JhengHei,sans-serif">
@@ -60,28 +60,29 @@
 <text x="444" y="507" fill="#60718a" font-size="14" font-weight="400">已開啟任務可進入寫後指導；</text>
 <text x="444" y="530" fill="#60718a" font-size="14" font-weight="400">未開啟任務不展示寫後入口。</text>
 <rect x="812" y="112" width="320" height="82" rx="10" fill="#fff" stroke="#d9baf0"/>
-<text x="828" y="142" fill="#243247" font-size="16" font-weight="700">查看原稿與指導意見</text>
-<text x="828" y="168" fill="#60718a" font-size="14" font-weight="400">對照批改信息閱讀修改方向。</text>
+<text x="828" y="142" fill="#243247" font-size="16" font-weight="700">總覽待處理建議</text>
+<text x="828" y="168" fill="#60718a" font-size="14" font-weight="400">查看原文與批改建議，再開始處理。</text>
 <path d="M972 195 L972 213" stroke="#86a0bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="812" y="225" width="320" height="105" rx="10" fill="#fff" stroke="#d9baf0"/>
-<text x="828" y="255" fill="#243247" font-size="16" font-weight="700">逐條處理意見</text>
+<text x="828" y="255" fill="#243247" font-size="16" font-weight="700">連續逐條修改或忽略</text>
 <text x="828" y="281" fill="#60718a" font-size="14" font-weight="400">修改：調整作文內容。</text>
-<text x="828" y="304" fill="#60718a" font-size="14" font-weight="400">忽略／確認：記錄本條處理結果。</text>
+<text x="828" y="304" fill="#60718a" font-size="14" font-weight="400">忽略：保留原文；可重新處理。</text>
 <path d="M972 331 L972 351" stroke="#86a0bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="812" y="363" width="320" height="86" rx="10" fill="#fff" stroke="#d9baf0"/>
-<text x="828" y="393" fill="#243247" font-size="16" font-weight="700">仍有未處理的意見？</text>
-<text x="828" y="419" fill="#60718a" font-size="14" font-weight="400">有：返回逐條處理。</text>
-<text x="828" y="442" fill="#60718a" font-size="14" font-weight="400">無：形成修改／忽略狀態及連線對應。</text>
+<text x="828" y="393" fill="#243247" font-size="16" font-weight="700">全部處理且已修改一條？</text>
+<text x="828" y="419" fill="#60718a" font-size="14" font-weight="400">否：留在修改內容調整條目。</text>
+<text x="828" y="442" fill="#60718a" font-size="14" font-weight="400">是：直接進入全文預覽與編輯。</text>
 <path d="M1133 406 H1152 V279 H1135" stroke="#8f55bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<text x="1139" y="354" fill="#71528d" font-size="12" font-weight="700">有</text>
+<text x="1139" y="354" fill="#71528d" font-size="12" font-weight="700">否</text>
 <path d="M972 450 L972 473" stroke="#86a0bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="812" y="485" width="320" height="105" rx="10" fill="#fff" stroke="#d9baf0"/>
-<text x="828" y="515" fill="#243247" font-size="16" font-weight="700">形成指導後作文稿</text>
-<text x="828" y="541" fill="#60718a" font-size="14" font-weight="400">根據已完成修改的意見整理文章。</text>
-<text x="828" y="564" fill="#60718a" font-size="14" font-weight="400">忽略的意見保留處理記錄。</text>
+<text x="828" y="515" fill="#243247" font-size="16" font-weight="700">預覽並編輯修改後文章</text>
+<text x="828" y="541" fill="#60718a" font-size="14" font-weight="400">按逐條結果合成，學生可編輯全文。</text>
+<text x="828" y="564" fill="#60718a" font-size="14" font-weight="400">全部忽略不能進入預覽。</text>
+<path d="M972 591 L972 604" stroke="#86a0bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="812" y="607" width="320" height="68" rx="10" fill="#fdfaff" stroke="#d9baf0" stroke-dasharray="6 5"/>
-<text x="828" y="637" fill="#243247" font-size="16" font-weight="700">提交規則待確認</text>
-<text x="828" y="663" fill="#60718a" font-size="14" font-weight="400">保存、提交及完成判定尚待評審。</text>
+<text x="828" y="637" fill="#243247" font-size="16" font-weight="700">確認保存修改後文章</text>
+<text x="828" y="663" fill="#60718a" font-size="14" font-weight="400">成功後報告回看；原評分不變。</text>
 <rect x="1196" y="112" width="320" height="82" rx="10" fill="#fff" stroke="#b6cdfb"/>
 <text x="1212" y="142" fill="#243247" font-size="16" font-weight="700">寫後作文任務列表</text>
 <text x="1212" y="168" fill="#60718a" font-size="14" font-weight="400">查看已開啟任務及寫後進度。</text>
@@ -94,8 +95,8 @@
 <rect x="1196" y="363" width="320" height="113" rx="10" fill="#fff" stroke="#b6cdfb"/>
 <text x="1212" y="393" fill="#243247" font-size="16" font-weight="700">學習作文報告｜寫後指導</text>
 <text x="1212" y="419" fill="#60718a" font-size="14" font-weight="400">頂部新增「寫後指導」Tab。</text>
-<text x="1212" y="442" fill="#60718a" font-size="14" font-weight="400">左：合成後作文；右：逐條意見，</text>
-<text x="1212" y="465" fill="#60718a" font-size="14" font-weight="400">指導後作文稿。</text>
+<text x="1212" y="442" fill="#60718a" font-size="14" font-weight="400">左：保存的最終全文；右：逐條意見，</text>
+<text x="1212" y="465" fill="#60718a" font-size="14" font-weight="400">已修改／已忽略狀態。</text>
 <rect x="1196" y="515" width="320" height="75" rx="10" fill="#fff" stroke="#b6cdfb"/>
 <text x="1212" y="545" fill="#243247" font-size="16" font-weight="700">查看學生處理結果</text>
 <text x="1212" y="571" fill="#60718a" font-size="14" font-weight="400">在同一頁左右聯動查看作文與意見。</text>
@@ -103,5 +104,5 @@
 <text x="369" y="275" fill="#52647c" font-size="12" font-weight="700">關閉</text>
 <text x="217" y="360" fill="#52647c" font-size="12" font-weight="700">開啟</text>
 <line x1="28" y1="720" x2="1532" y2="720" stroke="#dbe4ef"/>
-<text x="28" y="744" fill="#6b5a37" font-size="13" font-weight="400">待確認：意見來源、學生入口、修改／忽略／確認的撤回規則、完成統計口徑、修改稿保存與提交方式。</text>
+<text x="28" y="744" fill="#6b5a37" font-size="13" font-weight="400">待確認：正式跨設備接口、同段多意見合併及最終全文定位。修改稿只保存一次。</text>
 </g></svg>

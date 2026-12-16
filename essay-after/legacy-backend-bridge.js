@@ -16,7 +16,6 @@
       <span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">作文寫後指導</span></span>
       <a class="current" href="#/backend" data-view-link="backend">後台</a>
       <a href="student-preview.html#/student-learning" data-view-link="student-tablet">學生-啟達平板端</a>
-      <a href="student-preview.html#/student" data-view-link="student-web">學生-啟達網頁端</a>
       <a href="student-preview.html#/prd" data-view-link="prd">PRD</a>
       <a href="student-preview.html#/flow-diagram" data-view-link="flow-diagram">流程圖</a>
       <a class="history-link" href="${galleryHome}">歷史需求彙總頁</a>
@@ -95,14 +94,13 @@
       document.body.insertAdjacentHTML('afterbegin',style);
       root.innerHTML=shell;
       document.getElementById('writingPublishEntry')?.removeAttribute('hidden');
-      ['backend.css','writing-report.css','task-management.css','writing-publish.css'].forEach(name=>{const link=document.createElement('link');link.rel='stylesheet';link.href=`./${name}?legacy=20261124-post-linked-report`;document.head.appendChild(link);});
     }
     if(!scriptsLoaded){
       scriptsLoaded=true;
       try{
         const backendScripts=embedded
-          ? ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261124-post-linked-report-v3','./writing-publish.js?legacy=20261123-after-switch','./task-management.js?legacy=20261124-post-linked-report-v3']
-          : ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261124-post-linked-report-v3','./writing-publish.js?legacy=20261123-after-switch','./task-management.js?legacy=20261124-post-linked-report-v3'];
+          ? ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./post-guidance-store.js?legacy=20261203-interactive-1','./writing-report.js?legacy=20261203-interactive-1','./writing-publish.js?legacy=20261123-after-switch','./task-management.js?legacy=20261203-interactive-1']
+          : ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./post-guidance-store.js?legacy=20261203-interactive-1','./writing-report.js?legacy=20261203-interactive-1','./writing-publish.js?legacy=20261123-after-switch','./task-management.js?legacy=20261203-interactive-1'];
         for(const src of backendScripts.map(src=>`${src}&v=20261109-report-summary-remove`))await load(src);
       }catch(error){console.error('作文写前指导后台脚本加载失败',error);}
       window.dispatchEvent(new CustomEvent('previewview',{detail:'backend'}));
@@ -111,6 +109,6 @@
     }
   };
   window.addEventListener('hashchange',()=>{if(isBackendRoute())mount();else if(mounted&&!embedded)window.location.reload();});
-  window.addEventListener('DOMContentLoaded',()=>setTimeout(mount,600),{once:true});
-  setTimeout(mount,0);
+  if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',mount,{once:true});
+  else mount();
 })();

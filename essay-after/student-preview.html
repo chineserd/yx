@@ -8,7 +8,7 @@
     <title>作文寫後指導｜PRD</title>
     <script src="./backend-entry-compat.js?v=20261109-unified-backend"></script>
     <link rel="stylesheet" href="styles.css?v=872febc01f" />
-    <link rel="stylesheet" href="flow.css?v=20261118-output-stance-red" />
+    <link rel="stylesheet" href="flow.css?v=20261203-edit-flow-2" />
     <link rel="stylesheet" href="backend.css?v=f11ed27764" />
     <link rel="stylesheet" href="practice-records.css?v=b2821b7dae" />
     <link rel="stylesheet" href="student-home.css?v=65076d3cc5" />
@@ -17,17 +17,21 @@
     <link rel="stylesheet" href="student-compact.css?v=20261109-tablet-fit" />
     <link rel="stylesheet" href="student-improved.css?v=e4409d0d9d" />
     <link rel="stylesheet" href="student-modules.css?v=3a7c1e5d9b" />
-    <link rel="stylesheet" href="student-score-report.css?v=6e2b9c4a1d" />
-    <link rel="stylesheet" href="qida-web.css?v=20261108-qida" />
+    <link rel="stylesheet" href="student-score-report.css?v=20261203-revision-nav" />
+    <link rel="stylesheet" href="writing-report.css?v=20261203-shared-post" />
+    <link rel="stylesheet" href="student-correction.css?v=20261203-report-2" />
+    <link rel="stylesheet" href="student-tablet-fixed.css?v=20261203-fixed-2" />
+    <link rel="stylesheet" href="student-score-report-flow.css?v=20261204-no-status-badge" />
+    <link rel="stylesheet" href="student-after-guidance.css?v=20261208-linear-flow" />
     <link rel="stylesheet" href="after-flow.css?v=20261123-horizontal" />
   <style>.requirement-identity.requirement-identity{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;flex-shrink:0;gap:0;margin:0 12px 0 0;padding:0 0 0 11px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#334155;font:700 12px/18px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;white-space:nowrap;cursor:default;text-decoration:none}.requirement-identity::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:28px;border-radius:2px;background:#5478e8}.requirement-identity>.requirement-label{font:400 10px/14px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:1px;color:#8793a5;cursor:default}.requirement-identity>.requirement-name{font:inherit;color:#334155;cursor:default}</style><style>.after-requirements{padding-left:20px}.after-requirements li+li{margin-top:10px}.after-requirements p{margin-top:3px}</style><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
 </head>
   <body>
-<nav class="preview-nav" aria-label="需求預覽導航"><span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">作文寫後指導</span></span><a href="中文作文.html#/backend/publish-essay" data-view-link="backend">後台</a><a href="#/student-learning" data-view-link="student-tablet">學生-啟達平板端</a><a href="#/student" data-view-link="student-web">學生-啟達網頁端</a><a href="#/prd" data-view-link="prd">PRD</a><a href="#/flow-diagram" data-view-link="flow-diagram">流程圖</a><a class="history-link" href="../../../">歷史需求彙總頁</a></nav>
+<nav class="preview-nav" aria-label="需求預覽導航"><span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">作文寫後指導</span></span><a href="中文作文.html#/backend/publish-essay" data-view-link="backend">後台</a><a href="#/student-learning" data-view-link="student-tablet">學生-啟達平板端</a><a href="#/prd" data-view-link="prd">PRD</a><a href="#/flow-diagram" data-view-link="flow-diagram">流程圖</a><a class="history-link" href="../../../">歷史需求彙總頁</a></nav>
 <script>if(location.pathname.split('/').includes('essay-after'))document.querySelector('.preview-nav .history-link').href='../';</script>
 <main data-view="student-flow" class="student-flow-view" hidden aria-label="学生端流程"><iframe title="作文写前指导-前端流程" src="/__local/external-essay-prewriting-guide/#/" loading="lazy"></iframe><a class="student-flow-open" href="https://www.chineserd.com/essay-prewriting-guide/#/" target="_blank" rel="noopener noreferrer">在新页面打开学生端流程 ↗</a></main>
 <main data-view="student-empty" class="student-empty-view" hidden aria-label="學生端預覽"><p class="student-empty-copy">待補充</p></main>
-<nav class="student-version-nav" aria-label="學生端版本" hidden><a href="#/student-learning">‹ 返回自主學習</a><a href="#/student" data-student-version="student">現有版（PC端）</a><a href="#/student-improved" data-student-version="student-improved">平板端</a></nav>
+<nav class="student-version-nav" aria-label="學生端版本" hidden><a href="#/student-learning">‹ 返回自主學習</a><a href="#/student-improved" data-student-version="student-improved">平板端</a></nav>
 <main class="learning-home legacy-learning-home" data-view="legacy-student-learning" hidden>
 <header class="learning-header"><div class="learning-profile"><span class="learning-avatar learning-initial" id="learningStudentAvatar" aria-hidden="true"></span><div><strong id="learningStudentName"></strong><span id="learningStudentId"></span></div></div><h1>自主學習</h1><a class="learning-records" href="#/student-records">▱ 練習記錄 <span aria-hidden="true">›</span></a></header>
 <div class="learning-columns"><article class="learning-module"><div class="learning-banner reading" role="img" aria-label="閱讀：從文言文到白話文，涵蓋指定與課外篇章，全面提升對文章的理解與賞析能力。"><img src="assets/student-home-reference.png" alt=""></div><div class="learning-module-body"><section><h2>文言文</h2><div class="learning-tiles"><button class="learning-tile" disabled title="此功能暫未開放"><span class="learning-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v19l-6-5-6 5Z"/></svg></span><span>指定篇章</span><span class="learning-arrow" aria-hidden="true">›</span></button><button class="learning-tile" disabled title="此功能暫未開放"><span class="learning-icon teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6Z"/></svg></span><span>課外篇章</span><span class="learning-arrow" aria-hidden="true">›</span></button><button class="learning-tile" disabled title="此功能暫未開放"><span class="learning-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-10m-1 0h3v3"/></svg></span><span>專項練習</span><span class="learning-arrow" aria-hidden="true">›</span></button></div></section><section><h2>白話文</h2><div class="learning-tiles"><button class="learning-tile" disabled title="此功能暫未開放"><span class="learning-icon " aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></span><span>閱讀理解</span><span class="learning-arrow" aria-hidden="true">›</span></button><button class="learning-tile" disabled title="此功能暫未開放"><span class="learning-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-10m-1 0h3v3"/></svg></span><span>專項練習</span><span class="learning-arrow" aria-hidden="true">›</span></button></div></section></div></article>
@@ -39,38 +43,28 @@
     <section id="studentTabletMenuContent">
       <h2>學生-啟達平板端</h2>
       <a class="student-page-home" data-student-page="home" href="#/student-learning"><span>01</span>首頁</a>
-      <a data-student-page="records" href="#/student-records/essay/guidance"><span>02</span>練習記錄</a>
-      <a data-student-page="score-report" href="#/student-score-report/W001"><span>03</span>作文評分報告</a>
+      <a data-student-page="score-report" href="#/student-score-report/W001"><span>02</span>作文評分報告</a><h3>寫後指導狀態</h3><a data-student-page="after-unwritten" href="#/student-score-report/W099?tab=post"><span>03</span>未寫</a><a data-student-page="after-written" href="#/student-score-report/W098?tab=post"><span>04</span>已寫</a><h3>寫後指導流程</h3><a data-student-page="after-guidance" href="#/student-after-guidance/W001"><span>05</span>逐條修改</a><a data-student-page="after-edit" href="#/student-after-guidance/W001?step=edit"><span>06</span>修改內容</a><a data-student-page="after-preview" href="#/student-after-guidance/W001?step=preview"><span>07</span>修改稿預覽</a><a data-student-page="after-saved" href="#/student-after-guidance/W001?step=saved"><span>08</span>修改稿已保存</a>
     </section>
-    <section id="studentWebMenuContent" hidden>
-      <h2>學生-啟達網頁端</h2>
-      <a class="student-page-home" data-web-page="home" href="#/student"><span>01</span>首頁</a>
-      <a data-web-page="guide-list" href="#/student-pending?surface=web"><span>02</span>待寫作文</a>
-      <a data-web-page="guide-start" href="#/student-improved?surface=web"><span>03</span>寫前指導</a>
-      <div class="student-page-subnav"><strong>寫前指導功能</strong><a data-preview-stage="reading" href="#/student-improved/1?surface=web"><span>01</span>審題立意</a><a data-preview-stage="material" href="#/student-improved/3?surface=web"><span>02</span>素材選擇</a><a data-preview-stage="outline" href="#/student-improved/2?surface=web"><span>03</span>結構表達</a><a data-preview-stage="complete" href="#/student-improved/4?surface=web"><span>04</span>完整指導</a></div>
-      <a data-web-page="records" href="#/student-records/essay/guidance?surface=web"><span>04</span>寫前指導記錄</a>
-    </section>
+
   </div>
 </nav>
 <main class="learning-home student-tablet-frame" data-view="student-learning" hidden>
   <div class="tablet-home-rebuild">
-    <header class="tablet-home-header"><div class="tablet-profile"><span class="learning-avatar learning-initial" id="learningStudentAvatar" aria-hidden="true"></span><div><strong id="learningStudentName">陳曉晴</strong><span id="learningStudentId">學生編號：S01</span></div></div><h1 class="tablet-home-title">自主學習</h1><a class="tablet-records-button" href="#/student-records/essay/guidance"><span aria-hidden="true">▱</span>練習記錄</a></header>
+    <header class="tablet-home-header"><div class="tablet-profile"><span class="learning-avatar learning-initial" id="learningStudentAvatar" aria-hidden="true"></span><div><strong id="learningStudentName">小鹿1</strong><span id="learningStudentId">香港/HK · S1</span></div></div><h1 class="tablet-home-title">自主學習</h1><a class="tablet-records-button" href="#/student-records/essay/guidance"><span aria-hidden="true">▱</span>練習記錄</a></header>
     <div class="tablet-feature-grid">
-      <article class="tablet-daily-card"><div class="tablet-card-heading"><span aria-hidden="true">☀</span><h2>每日一練</h2><strong>4<small>天</small></strong></div><div class="tablet-streak"><span>一<b>✓</b></span><span>二<b>✓</b></span><span>三<b>✓</b></span><span class="is-today">四<b>今日</b></span><span>五<b>—</b></span><span>六<b>—</b></span><span>日<b>—</b></span></div><a class="tablet-practice-button" href="#/student-module/daily">開始練習 <span aria-hidden="true">→</span></a></article>
-      <a class="tablet-feature-card green" href="#/student-module/classical"><span class="feature-symbol" aria-hidden="true">文</span><h2>試題操練</h2><p>按專項鞏固能力</p></a>
-      <a class="tablet-feature-card blue" href="#/student-module/essay-correction"><span class="feature-symbol" aria-hidden="true">批</span><h2>AI作文批改</h2><p>查看作文評分報告</p></a>
-      <a class="tablet-feature-card yellow" href="#/student-module/mistakes"><span class="feature-symbol" aria-hidden="true">錯</span><h2>錯題複習</h2><p>回看薄弱知識點</p></a>
+      <article class="tablet-daily-card"><div class="tablet-card-heading"><span aria-hidden="true">☀</span><h2>每日一練</h2><strong>0<small>天連續完成</small></strong></div><div class="tablet-streak"><span class="is-today">23<b>今日</b></span><span>24<b>二</b></span><span>25<b>三</b></span><span>26<b>四</b></span><span>27<b>五</b></span><span>28<b>六</b></span><span>29<b>日</b></span></div><a class="tablet-practice-button" href="#/student-module/daily">開始練習 <span aria-hidden="true">→</span></a></article>
+      <a class="tablet-feature-card green" href="#/student-module/classical"><span class="feature-symbol" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M12 24c10-7 24-7 38-1 14-6 28-6 38 1v61c-12-6-25-6-38 1-13-7-26-7-38-1Z" fill="#43d4a4"/><path d="M19 17c10-4 21-3 31 2 10-5 21-6 31-2v58c-10-4-21-3-31 2-10-5-21-6-31-2Z" fill="#a8f0d2" stroke="#e9fff5" stroke-width="3"/></svg></span><h2>試題操練</h2><p>海量題庫 · 專項提升</p></a>
+      <a class="tablet-feature-card blue" href="#/student-module/essay-correction"><span class="feature-symbol" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M16 31h15l8-12h22l8 12h15c6 0 10 5 10 10v42c0 6-4 10-10 10H16c-6 0-10-4-10-10V41c0-5 4-10 10-10Z" fill="#a9dff9" stroke="#e5f8ff" stroke-width="4"/><circle cx="50" cy="58" r="17" fill="#31a9e3"/></svg></span><h2>AI作文批改</h2><p>拍攝作文 · AI 批改</p></a>
+      <a class="tablet-feature-card yellow" href="#/student-module/mistakes"><span class="feature-symbol" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="15" y="16" width="70" height="77" rx="15" fill="#f9ba3b"/><rect x="29" y="11" width="42" height="13" rx="7" fill="#fff3c8"/><circle cx="72" cy="78" r="19" fill="#ffe9a4"/><path d="m62 78 8 8 14-17" fill="none" stroke="#f4a722" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>錯題複習</h2><p>針對練習 · 鞏固弱點</p></a>
     </div>
-    <div class="tablet-home-grid"><section class="tablet-task-card"><header><span aria-hidden="true">☷</span><h2>教師任務</h2><p>共 <b>0</b> 項待完成</p></header><div class="tablet-task-tabs" role="tablist" aria-label="教師任務狀態"><button type="button" data-home-task-state="pending" aria-selected="true">待完成 <b>0</b></button><button type="button" data-home-task-state="completed" aria-selected="false">已完成 <b>1</b></button><button type="button" data-home-task-state="expired" aria-selected="false">已過期 <b>0</b></button></div><div class="tablet-task-panel" data-home-task-panel="pending"><div class="tablet-task-empty"><span>✓</span><h3>暫無待完成任務</h3><p>老師發布新任務後，會顯示在這裡。</p></div></div><div class="tablet-task-panel" data-home-task-panel="completed" hidden><div class="tablet-completed-grid"><a class="tablet-completed-item" href="#/student-score-report/W001"><span class="task-label">已完成</span><strong>命題作文：這一道風景</strong><b>78分</b><small>已完成 · 2026-11-06</small><span class="task-report-button">查看報告 <i>›</i></span></a></div></div><div class="tablet-task-panel" data-home-task-panel="expired" hidden><div class="tablet-task-empty"><span>—</span><h3>暫無已過期任務</h3><p>逾期任務會在這裡顯示。</p></div></div></section><section class="tablet-ability-card"><header><span aria-hidden="true">◈</span><h2>能力圖</h2><div class="tablet-ability-tabs"><button class="is-active" type="button">作文</button><button type="button">閱讀</button></div></header><div class="ability-placeholder"><svg viewBox="0 0 360 240" aria-hidden="true"><path d="M180 26 322 118 180 210 38 118Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M180 67 258 118 180 169 102 118Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M180 108 196 118 180 128 164 118Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><span>內容</span><span>表達</span><span>結構</span><span>字詞</span><span>思維</span></div><strong>完成作文練習後，這裡會生成能力分析</strong></div></section></div>
+    <div class="tablet-home-grid"><section class="tablet-task-card"><header><span aria-hidden="true">☷</span><h2>教師任務</h2><p>本週完成 <b>62%</b> · 剩餘 <b>3</b> 個待辦</p></header><div class="tablet-task-tabs" role="tablist" aria-label="教師任務狀態"><button type="button" data-home-task-state="pending" aria-selected="false">待完成 <b>7</b></button><button type="button" data-home-task-state="completed" aria-selected="false">已完成 <b>149</b></button><button type="button" data-home-task-state="expired" aria-selected="true">已過期 <b>153</b></button></div><div class="tablet-task-panel" data-home-task-panel="pending" hidden><div class="tablet-task-empty"><span>✓</span><h3>暫無待完成任務</h3><p>老師發布新任務後，會顯示在這裡。</p></div></div><div class="tablet-task-panel" data-home-task-panel="completed" hidden><div class="tablet-completed-grid"><a class="tablet-completed-item" href="#/student-score-report/W001"><span class="task-label">已完成</span><strong>我最喜歡的故事人物</strong><b>52分</b><small>已完成 · 2026-11-06</small><span class="task-report-button">查看報告 <i>›</i></span></a></div></div><div class="tablet-task-panel" data-home-task-panel="expired"><div class="tablet-expired-grid"><article><span>ⓘ 暫不支持</span><strong>我想感謝的人</strong><small>admin · 截止 2025-09-3…</small><em>暫不支持</em></article><article><span>ⓘ 暫不支持</span><strong>《長歌行》</strong><small>admin · 截止 2025-10-11…</small><em>暫不支持</em></article></div></div></section><section class="tablet-ability-card"><header><span aria-hidden="true">◈</span><h2>能力圖</h2><div class="tablet-ability-tabs"><button class="is-active" type="button">文言文</button><button type="button">白話文</button></div></header><div class="ability-placeholder"><div class="ability-chart"><svg viewBox="0 0 360 260" aria-label="文言文能力圖"><g fill="none" stroke="#d7dde6" stroke-width="2"><path d="M180 30 312 124 262 234 98 234 48 124Z"/><path d="M180 68 274 136 238 208 122 208 86 136Z"/><path d="M180 106 236 148 214 182 146 182 124 148Z"/><path d="M180 144 198 160 190 170 170 170 162 160Z"/></g><path d="M180 160 236 150 220 188 132 204 115 148Z" fill="#b8cdf8aa" stroke="#3d7cf7" stroke-width="6"/><g fill="#fff" stroke="#d27800" stroke-width="7"><circle cx="115" cy="148" r="11"/><circle cx="236" cy="150" r="11"/><circle cx="220" cy="188" r="11"/><circle cx="132" cy="204" r="11"/></g><circle cx="180" cy="160" r="11" fill="#fff" stroke="#9aa7b7" stroke-width="7"/></svg><span class="axis top">複述</span><span class="axis right">解釋</span><span class="axis bottom-right">重整</span><span class="axis bottom-left">伸展</span><span class="axis left">評鑑</span></div></div></section></div>
   </div>
-</main>
-<main class="student-web-home web-learning-home" data-view="student-web" hidden>
-  <div class="web-home-shell"><header class="web-home-header"><div class="web-home-brand"><span class="web-home-mark">啟</span><div><strong>啟達網頁端</strong><span>中文科 · 作文寫前指導</span></div></div><div class="web-home-student"><span class="learning-avatar learning-initial">陳</span><span><b>陳曉晴</b><small>S01 · 學生</small></span></div></header><section class="web-home-hero"><div><span class="web-eyebrow">WRITING BEFORE WRITING</span><h1>先想清楚，再寫精彩。</h1><p>從題目理解、立意、選材到結構表達，完成一份屬於自己的寫前藍圖。</p><a class="web-primary-action" href="#/student-improved?surface=web">開始寫前指導 <span>→</span></a></div><div class="web-hero-steps"><span class="is-active">01 審題立意</span><span>02 素材選擇</span><span>03 結構表達</span><span>04 完整指導</span></div></section><section class="web-home-cards"><a href="#/student-pending?surface=web"><span>待</span><div><b>待寫作文</b><small>查看老師發布的作文題目</small></div><i>›</i></a><a href="#/student-improved?surface=web"><span>寫</span><div><b>寫前指導</b><small>完成四步寫作準備</small></div><i>›</i></a><a href="#/student-records/essay/guidance?surface=web"><span>記</span><div><b>寫前指導記錄</b><small>回看已保存的寫前藍圖</small></div><i>›</i></a></section></div>
 </main>
 <main class="practice-view student-tablet-frame" data-view="student-records" hidden><div id="practiceApp"></div></main>
 <main class="pending-writing-view student-tablet-frame" data-view="student-pending" hidden><div id="pendingWritingApp"></div></main>
 <main class="student-module-view student-tablet-frame" data-view="student-module" hidden><div id="studentModuleApp"></div></main>
 <main class="student-score-report-view student-tablet-frame" data-view="student-score-report" hidden><div id="studentScoreReportApp"></div></main>
+<main class="student-after-guidance-view student-tablet-frame" data-view="student-after-guidance" hidden><div id="studentAfterGuidanceApp"></div></main>
     <div class="site-shell" data-view="legacy-student-guide">
       <header class="topbar">
         <a class="brand" href="#" aria-label="文舟 DSE 作文導航首頁">
@@ -499,46 +493,51 @@
     
 <main class="pad-guide" data-view="student-improved" hidden><div id="padApp"></div></main>
 <main class="document-view" data-title="PRD" data-view="prd" hidden>
-  <header class="doc-heading"><h1>作文寫後指導</h1><span>PRD · V0.4 · 更新日期 2026-11-24</span><span class="phase">待評審</span><p>教師在發佈作文任務時開啟寫後指導。學生完成初稿並收到批改後，逐條處理修改意見，形成修改後的文章。</p></header>
+  <header class="doc-heading"><h1>作文寫後指導</h1><span>PRD · V0.7 · 更新日期 2026-12-08</span><span class="phase">待評審</span><p>教師在發佈作文任務時開啟寫後指導。學生完成初稿並收到批改後，逐條處理修改意見，形成修改後的文章。</p></header>
   <section class="flow-section" id="ports"><h2>涉及端口 · 菜單 · 功能點</h2><ol>
     <li><b>教師後台｜發佈任務 → 任務設置 → 功能配置</b><p>按任務開啟「寫後指導（可選）」，與寫前指導並列。</p></li>
     <li><b>教師後台｜任務管理 → 寫後作文／任務詳情</b><p>在任務列表、成績概覽及學生答題情況中查看寫後指導的開啟狀態與處理進度。</p></li>
     <li><b>教師後台｜學生答題情況 → 學習作文報告 → 寫後指導</b><p>頂部「寫後指導」Tab 內使用左右聯動工作區：左側顯示合成後作文，右側逐條顯示批改意見、原文、修改後內容和學生「已修改／已忽略」狀態。</p></li>
-    <li><b>啟達平板學生端｜教師任務 → 作文批改報告 → 寫後指導</b><p>此入口路徑為待評審方案；學生逐條修改、忽略或確認意見，再完成文章。</p></li>
+    <li><b>啟達平板學生端｜教師任務／AI作文批改 → 作文評分報告 → 寫後指導</b><p>現有<a href="#/student-score-report/W001">作文評分報告示例頁</a>作為頁面與交互參考：包含評分與評語、批改信息、圖片／文字切換和批改記錄返回。現有報告的「批改信息」可進入獨立寫後指導交互頁；本輪以示例任務演示。</p></li>
   </ol></section>
   <section class="flow-section" id="rules"><h2>業務規則</h2>
     <h3>任務開關與聯動展示</h3><ol class="after-requirements">
       <li><b>R00 發佈配置</b><p>「寫後指導」是單個作文任務的可選開關，默認關閉；教師發佈任務時保存開關值。</p></li>
       <li><b>R01 任務管理列表</b><p>任務管理增加「寫後作文」Tab，展示開啟寫後指導的作文任務。任務行需要呈現寫後指導狀態及進度；具體列名、篩選條件與狀態名稱待確認。</p></li>
-      <li><b>R02 成績概覽</b><p>開啟寫後指導的任務，在「寫前指導完成」旁增加「寫後指導完成」進度卡，標題、數字格式及「已完成 X 人」說明沿用寫前指導卡。示意值為 12 / 30；分子何時增加、分母是否始終為任務學生數待確認。</p></li>
+      <li><b>R02 成績概覽</b><p>開啟寫後指導的任務，在「寫前指導完成」旁增加「寫後指導完成」進度卡，標題、數字格式及「已完成 X 人」說明沿用寫前指導卡。示意值為 12 / 30；保存修改稿成功後分子增加；分母是否始終為任務學生數待確認。</p></li>
       <li><b>R03 學生答題情況</b><p>開啟寫後指導的任務，在學生表格增加「寫後指導」列，逐人展示「未完成／已完成」等處理狀態。關閉時不展示寫後指導專屬列及進度卡。</p></li>
-      <li><b>R04 教師報告分層</b><p>在「學習作文報告」頂部，與「寫前指導」「作文批改報告」並列顯示「寫後指導」Tab。Tab 內不設子 Tab：左側把學生已修改的片段合成作文，已忽略的意見保留原文；右側逐條展示原文、批改意見、修改後內容或忽略結果、已修改／已忽略狀態。左右對應片段以可見連線與點擊定位聯動。學生完成與提交時點、空態和圖片版呈現仍待確認。</p></li>
+      <li><b>R04 教師報告分層</b><p>在「學習作文報告」頂部，與「寫前指導」「作文批改報告」並列顯示「寫後指導」Tab。Tab 內不設子 Tab：左側顯示學生保存的最終全文，已忽略意見的原片段仍可對照；右側逐條展示原文、批改意見、修改後內容或忽略結果、已修改／已忽略狀態。左右對應片段以可見連線與點擊定位聯動。保存成功後才算完成；未保存時顯示等待狀態。全文再編輯後的精確片段定位仍待研發確認。</p></li>
     </ol>
     <h3>學生端處理意見</h3><ol class="after-requirements">
-      <li><b>R05 查看意見</b><p>學生在已開啟任務的作文批改完成後，查看與原稿對應的寫後指導意見；未開啟任務不出現該功能入口。具體入口仍待評審。</p></li>
-      <li><b>R06 逐條處理</b><p>每條意見提供「修改」「忽略」「確認」操作。「修改」用於調整相應作文內容；「忽略」表示本次不採納；「確認」表示該條意見的處理已定。操作順序、能否撤回及未修改時能否直接確認待確認。</p></li>
-      <li><b>R07 完成文章</b><p>學生根據已完成修改並確認的意見形成修改後的文章；忽略的意見保留處理記錄。修改稿的編輯、保存、提交及與初稿的版本關係待確認。</p></li>
+      <li><b>R05 報告入口</b><p>平板作文評分報告頂部並列「寫前指導／作文批改報告／寫後指導」。原評分、原稿圖片／文字與批改信息在「作文批改報告」；寫後指導分「未寫」和「已寫」兩個狀態頁。未寫顯示逐條修改入口，已寫顯示保存後全文和處理記錄。佳句賞析只供閱讀，不計入進度。</p></li>
+      <li><b>R06 逐條處理</b><p>第 01 步完整列出所有待處理的原文與批改建議，點「開始逐條修改」進入第 02 步；第 02 步對照原文與批改建議，逐條選擇修改或忽略，處理後直接顯示下一條，不返回建議總覽。修改內容須與原文不同，忽略保留原文；全部處理且至少修改一條時直接進入全文預覽。保存最終稿前可在第 02 步切換條目重新處理。</p></li>
+      <li><b>R07 全文預覽、保存與回看</b><p>按原文順序合成逐條結果；「修改稿預覽」頁允許編輯完整文章，確認保存後進入獨立「修改稿已保存」結果頁。學生報告在「寫後指導」Tab 左右並列展示修改後全文、原文批註與逐條處理結果，與教師端讀取同一保存版本；「作文批改報告」保留修改前圖片／文字與原評分，不重新評分。保存失敗保留草稿並可重試。保存後不再開放逐條處理，從處理入口直接查看修改後文章。</p></li>
     </ol>
   </section>
-  <section class="flow-section" id="examples"><h2>示例</h2><p>教師發佈給 2A 班的作文任務時開啟寫後指導。任務進入「寫後作文」Tab；學生完成初稿並收到批改後，處理各條意見。任務詳情示意顯示「寫後指導 12/30」，學生表格可見逐人「未完成／已完成」。12/30 僅表示展示位置與格式，完成口徑待確認。</p></section>
+  <section class="flow-section" id="student-after-prototype"><h2>學生寫後指導 · 交互原型</h2>
+    <p>固定 1024×768 平板畫布。左側目錄可分別打開<a href="#/student-score-report/W099?tab=post">未寫頁</a>和<a href="#/student-score-report/W098?tab=post">已寫頁</a>。未寫頁點「開始逐條修改」進入<a href="#/student-after-guidance/W099">逐條修改</a>，依次完成修改內容、修改稿預覽與保存；已寫頁直接展示修改後文章。保存成功後再次進入處理步驟時，直接查看報告中的修改後文章。</p>
+    <ol><li><b>01 逐條修改</b>：總覽全部需要處理的原文與批改建議，底部按鈕開始處理。</li><li><b>02 修改內容</b>：依次修改或忽略每條，處理後前往下一條；上方序號可查看與重處理，全部完成後直接進入預覽。</li><li><b>03 修改稿預覽</b>：至少修改一條才可進入；可編輯完整文章，保存前檢查非空且與初稿不同。</li><li><b>04 保存結果</b>：確認保存後進入獨立結果頁，直接返回報告查看修改後文章。</li></ol>
+    <p>本輪使用同一瀏覽器的本地原型記錄；正式跨設備接口與鑑權待研發確認；修改稿只允許保存一次。</p>
+  </section>
+  <section class="flow-section" id="examples"><h2>示例</h2><p>教師發佈給 2A 班的作文任務時開啟寫後指導。任務進入「寫後作文」Tab；學生完成初稿並收到批改後，處理各條意見。任務詳情示意顯示「寫後指導 12/30」，學生表格可見逐人「未完成／已完成」。12/30 僅表示展示位置與格式；分子以保存修改稿成功的人數計算。</p></section>
   <section class="flow-section" id="acceptance"><h2>功能需求與驗收</h2><div class="table-scroll"><table><thead><tr><th>編號</th><th>操作與預期結果</th><th>狀態</th></tr></thead><tbody>
     <tr><td>R00</td><td>發佈作文任務時可勾選寫後指導；默認未勾選，發佈後保留該任務的開關值。</td><td>待驗收</td></tr>
     <tr><td>R01</td><td>任務管理切換「寫後作文」Tab，可看到符合條件的作文任務及其寫後狀態。</td><td>待驗收</td></tr>
     <tr><td>R02</td><td>開啟任務的成績概覽顯示寫後指導進度卡；關閉任務不顯示該卡。</td><td>待驗收</td></tr>
     <tr><td>R03</td><td>開啟任務的學生表格逐人顯示寫後指導狀態；關閉任務不顯示該列。</td><td>待驗收</td></tr>
     <tr><td>R04</td><td>開啟任務的單生報告可切換「寫後指導」；左側合成作文與右側逐條意見並排，已修改／已忽略狀態、修改後內容與連線對應正確。</td><td>待驗收</td></tr>
-    <tr><td>R05</td><td>已開啟任務完成批改後，學生可查看與原稿對應的寫後指導意見。</td><td>待驗收</td></tr>
-    <tr><td>R06</td><td>學生對一條意見操作修改、忽略或確認後，該條展示對應處理結果。</td><td>待驗收</td></tr>
-    <tr><td>R07</td><td>學生完成意見處理後，可形成並查看修改後的文章。</td><td>待驗收</td></tr>
+    <tr><td>R05</td><td>已開啟任務完成批改後，學生可從作文評分報告進入寫後指導並查看對應意見。</td><td>待評審</td></tr>
+    <tr><td>R06</td><td>建議總覽只供閱讀；開始後在修改內容頁連續處理各條，保存或忽略後直接前往下一條，最後一條處理完且至少一條已修改時直接進入預覽。全部忽略則留在修改內容頁調整，佳句賞析不計入進度。</td><td>待評審</td></tr>
+    <tr><td>R07</td><td>修改稿預覽頁可編輯全文；保存後進入獨立結果頁；再次點選處理入口直接打開學生報告「寫後指導」Tab，雙欄展示修改後全文與逐條處理結果，教師端讀取同一版本且原評分不變。</td><td>待評審</td></tr>
   </tbody></table></div></section>
   <section class="flow-section" id="questions"><h2>待確認事項</h2><ol>
     <li>「寫後作文」Tab 是獨立任務分類，還是「命題作文」的篩選視圖？任務列表的寫後狀態與進度列如何命名？</li>
     <li>寫後指導 12/30 的分子以「已確認全部意見」「已提交修改稿」還是其他節點計數？分母是否為任務學生總數？</li>
-    <li>學生表格的「未完成／已完成」如何判定？未開始、修改中、全部忽略、部分意見未處理如何展示？</li>
-    <li>學生從作文報告進入寫後指導是否合適？是否復用現有「批改記錄」列表？</li>
-    <li>「修改／忽略／確認」的準確順序、撤回規則及保存方式是什麼？如何處理同一原文片段上的多條意見？</li>
-    <li>修改後的文章由學生全文編輯、逐條替換生成，還是拍照上傳？何時算完成，能否再次提交？</li>
-    <li>左右聯動的寫後報告是否展示處理時間、是否提供圖片版／初稿對照、是否重新評分？未處理意見與同一片段多條意見如何展示？</li>
+    <li>學生表格是否需要區分「未開始」與「修改中」？未保存或全部忽略均不能標為已完成。</li>
+    <li>正式任務開關與教師任務、學生自助 AI 作文批改兩種來源如何關聯？</li>
+    <li>同一片段有多條優化建議時如何合併處理？</li>
+    <li>正式服務端如何保存逐條草稿、全文修改稿與版本，並跨設備同步？</li>
+    <li>教師報告在學生完成全文再編輯後，如何維持每條意見與最終段落的精確定位？</li>
     <li>教師、AI 各自提供哪些寫後指導內容？</li>
     <li>開關與學生自助上傳／教師統一上傳、「顯示成績和報告」的關係，以及已發佈任務能否更改開關？</li>
   </ol></section>
@@ -555,21 +554,33 @@
     </div>
   </div>
   <section class="after-flow-surface" aria-label="寫後指導橫向流程圖">
-    <div class="after-flow-scroll" id="afterFlowScroll"><img id="afterFlowImage" src="assets/写后指导流程图-横版.svg?v=20261124-linked-report" width="1560" height="760" alt="四欄橫向流程圖：後台發佈任務與寫後開關、學生初稿與批改、逐條處理意見並形成修改稿、後台查看寫後結果。"></div>
+    <div class="after-flow-scroll" id="afterFlowScroll"><img id="afterFlowImage" src="assets/写后指导流程图-横版.svg?v=20261208-linear-flow" width="1560" height="760" alt="四欄橫向流程圖：後台發佈任務與寫後開關、學生初稿與批改、連續逐條處理意見並形成修改稿、後台查看寫後結果。"></div>
   </section>
-  <p class="after-flow-note">完成判定、意見處理與修改稿提交的待確認規則見 <a href="#/prd/questions">PRD 待確認事項</a>。</p>
+  <section class="after-flow-detail" aria-label="學生端與後台補充流程"><h2>學生端與後台補充流程</h2>
+    <div class="after-flow-lanes">
+      <div class="after-flow-lane"><strong>教師後台</strong><span>發佈任務，選擇是否開啟寫後指導</span><span>查看批改結果與學生逐條處理狀態</span><span>讀取與學生報告同一版修改後文章</span></div>
+      <div class="after-flow-lane"><strong>學生平板端</strong><span>作文評分報告 → 寫後指導 Tab → 建議總覽</span><span>修改內容逐條連續處理；至少修改一條</span><span>直接預覽並編輯全文 → 保存結果 → 報告寫後指導 Tab</span></div>
+      <div class="after-flow-lane"><strong>服務端與資料</strong><span>按任務、學生、提交編號返回開關與批改意見</span><span>按意見編號保存操作與正文版本；失敗保留草稿</span><span>保存最終全文版本；原分不變，學生與教師讀取同一版本</span></div>
+    </div><p>每列按上到下閱讀；橫向對齊的節點屬於同一階段。圖片與文字定位及正式跨設備接口仍待評審；修改稿只允許保存一次。</p>
+  </section>
+  <p class="after-flow-note">同段意見定位與正式接口待確認，詳見 <a href="#/prd/questions">PRD 待確認事項</a>。</p>
 </main>
 
     <script src="app.js?v=20261117-genre"></script>
     <script src="teacher-progress.js?v=20261117-genre"></script>
     <script src="practice-records.js?v=20261117-genre"></script>
     <script src="student-improved.js?v=20261117-genre"></script>
-    <script src="student-modules.js?v=7b1a5c3d9e"></script>
+    <script src="student-modules.js?v=20261203-fixed-2"></script>
+    <script src="student-home.js?v=20261203-fixed-2"></script>
     <script src="pending-writing.js?v=20261112-guidance-name"></script>
     <script src="writing-report-essay-data.js?v=9a2d5f7c1b"></script>
     <script src="writing-report-score-data.js?v=5c7e1a9d2b"></script>
-    <script src="student-score-report.js?v=6e2b9c4a1d"></script>
-    <script src="flow.js?v=20261123-horizontal-flow"></script>
+    <script src="post-guidance-store.js?v=20261203-post-states"></script>
+    <script src="writing-report.js?v=20261203-post-states"></script>
+    <script src="student-score-post-links.js?v=20261203-three-tabs"></script>
+    <script src="student-score-report.js?v=20261204-no-status-badge"></script>
+    <script src="student-after-guidance.js?v=20261208-linear-flow"></script>
+    <script src="flow.js?v=20261208-linear-flow"></script>
     <script src="after-flow.js?v=20261123-horizontal"></script>
   </body>
 </html>

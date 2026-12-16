@@ -66,6 +66,15 @@
     }
     const position = () => {
       if (card.hidden || page.hidden) return;
+      if (pageId === 'report-prompt') {
+        const report = page.querySelector('.report-page')?.getBoundingClientRect();
+        const source = page.querySelector('.source-panel')?.getBoundingClientRect();
+        if (report && source && report.left - card.offsetWidth >= 20 && source.right < report.left) {
+          card.style.left = `${Math.max(12, report.left - card.offsetWidth - 12)}px`;
+          card.style.top = `${Math.max(60, Math.min(source.bottom + 12, window.innerHeight - card.offsetHeight - 12))}px`;
+          return;
+        }
+      }
       const anchor = trigger.matches('.theme-switch-badge, .export-badge')
         ? trigger.parentElement : trigger.querySelector('.demand-badge') || trigger;
       const rect = anchor.getBoundingClientRect();

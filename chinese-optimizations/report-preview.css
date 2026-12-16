@@ -1,0 +1,17 @@
+/* The report canvas follows the supplied 634 × 918 first-page reference. */
+#report-prompt .workspace{grid-template-columns:200px minmax(0,1fr)}
+#report-prompt .source-panel .panel-heading{display:block}
+#report-prompt .source-panel .panel-heading h2{font-size:14px;line-height:22px}
+#report-prompt .source-panel .panel-heading span{display:block;margin-top:6px}
+#report-prompt .report-page{position:relative;display:flex;flex-direction:column;width:100%;max-width:634px;min-height:0;aspect-ratio:634/918;padding:0;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 3px 14px #102a4d12;background:#fff}
+#report-prompt .report-header{position:relative;z-index:1;flex:none;min-height:11.66%;padding:4.7% 3.9% 0;border:0;background:#fff}
+#report-prompt .report-header h2{margin:0 0 1.2%;text-align:center;font-size:clamp(13px,1.5vw,18px);line-height:1.25;font-weight:700;color:#2683bb}
+#report-prompt .student-meta{display:flex;flex-wrap:wrap;gap:0 10px;font-size:clamp(8px,.8vw,10px);line-height:1.5;color:#242424}
+#report-prompt .topic-title{margin-top:0;font-size:clamp(8px,.8vw,10px);line-height:1.5;color:#242424}
+#report-prompt .report-prompt{max-height:none;overflow:visible;display:block;white-space:pre-line;overflow-wrap:anywhere}
+#report-prompt .report-reference-body{position:relative;flex:1;min-height:0;overflow:hidden}
+#report-prompt .report-reference-body img{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;transform:translateY(-11.66%)}
+#report-prompt .report-footer{position:absolute;z-index:1;left:0;right:0;bottom:0;height:4%;margin:0;padding:0 3.4% 1.4%;display:flex;align-items:flex-end;justify-content:flex-end;background:#fff;color:#777;font-size:clamp(8px,.78vw,10px);line-height:1}
+@media(max-width:1100px){#report-prompt .shared-backend-main{overflow-x:auto}#report-prompt .workspace{grid-template-columns:1fr;min-width:700px}#report-prompt .report-header h2{font-size:18px}#report-prompt .student-meta,#report-prompt .topic-title,#report-prompt .report-footer{font-size:10px}}
+@media(max-width:760px){#report-prompt .report-page{min-height:0;padding:0}#report-prompt .report-header{padding-top:4.7%}#report-prompt .report-header h2{font-size:clamp(13px,2.7vw,18px)}#report-prompt .student-meta,#report-prompt .topic-title,#report-prompt .report-footer{font-size:clamp(8px,1.5vw,10px)}}
+@media print{@page{size:A4;margin:0}#report-prompt .workspace{min-width:0}#report-prompt .shared-backend-main{overflow:visible}#report-prompt .report-page{width:210mm;max-width:none;height:297mm;aspect-ratio:auto;border:0;box-shadow:none}#report-prompt .report-header h2{font-size:18px}#report-prompt .student-meta,#report-prompt .topic-title,#report-prompt .report-footer{font-size:10px}#report-prompt .report-reference-body img{width:100%}}
