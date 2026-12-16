@@ -139,6 +139,17 @@
           "businessCategory": "中文科",
           "updatedAt": "2026-12-16",
           "createdAt": "2026-12-14"
+        },
+        {
+          "id": "LOCAL-closure-logs",
+          "status": "in-progress",
+          "title": "用户注销记录",
+          "folderName": "用户注销记录",
+          "localSource": "02 可开发-进入排期/用户注销记录",
+          "previewUrl": "./closure-logs/",
+          "businessCategory": "中文路",
+          "updatedAt": "2026-12-16",
+          "createdAt": "2026-12-16"
         }
       ],
       "expanded": true,
