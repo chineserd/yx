@@ -132,9 +132,9 @@
         {
           "id": "REQ-COMPOSITION-TRIAL",
           "status": "in-progress",
-          "title": "作文批量批改－免匹配學生",
-          "folderName": "作文批量批改－免匹配學生",
-          "localSource": "02 可开发-进入排期/中文科/作文批量批改－免匹配學生",
+          "title": "作文批量批改－免匹配班级",
+          "folderName": "作文批量批改－免匹配班级",
+          "localSource": "02 可开发-进入排期/中文科/作文批量批改－免匹配班级",
           "previewUrl": "./essay-trial/",
           "businessCategory": "中文科",
           "updatedAt": "2026-12-16",

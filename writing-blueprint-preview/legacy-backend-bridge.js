@@ -101,14 +101,14 @@
       root.innerHTML=shell;
       document.getElementById('writingReloadButton')?.addEventListener('click',()=>location.reload());
       document.getElementById('writingPublishEntry')?.removeAttribute('hidden');
-      ['backend.css','writing-report.css','task-management.css','writing-publish.css','blueprint-preview.css','composition-bank.css'].forEach(name=>{const link=document.createElement('link');link.rel='stylesheet';link.href=`./${name}?legacy=20261214-bank-entry`;document.head.appendChild(link);});
+      ['backend.css','writing-report.css','task-management.css','writing-publish.css','blueprint-preview.css','composition-bank.css'].forEach(name=>{const link=document.createElement('link');link.rel='stylesheet';link.href=`./${name}?legacy=20261216-use-guide`;document.head.appendChild(link);});
     }
     if(!scriptsLoaded){
       scriptsLoaded=true;
       try{
         const backendScripts=embedded
-          ? ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261207-guide-badge','./composition-bank.js?legacy=20261214-shared-bank']
-          : ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261207-guide-badge','./composition-bank.js?legacy=20261214-shared-bank'];
+          ? ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261216-use-guide','./composition-bank.js?legacy=20261214-shared-bank']
+          : ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261216-use-guide','./composition-bank.js?legacy=20261214-shared-bank'];
         for(const src of backendScripts.map(src=>`${src}&v=20261109-report-summary-remove`))await load(src);
       }catch(error){console.error('作文写前指导后台脚本加载失败',error);}
       window.dispatchEvent(new CustomEvent('previewview',{detail:'backend'}));

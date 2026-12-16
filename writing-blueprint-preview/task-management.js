@@ -79,13 +79,19 @@
   previewRow.className='writing-guidance-preview-row';
   guidanceMain.before(previewRow);
   previewRow.append(guidanceMain);
-  const previewButton=document.createElement('button');
-  previewButton.type='button';
-  previewButton.className='writing-guidance-preview-button';
-  previewButton.textContent='查看写前指导';
-  previewButton.hidden=true;
-  previewButton.setAttribute('aria-haspopup','dialog');
-  previewRow.append(previewButton);
+  const useGuidanceLink=document.createElement('a');
+  useGuidanceLink.className='writing-guidance-preview-button';
+  useGuidanceLink.textContent='使用写作指导';
+  useGuidanceLink.href='student-preview.html#/student-improved-empty?surface=web';
+  useGuidanceLink.target='_blank';
+  useGuidanceLink.rel='noopener noreferrer';
+  useGuidanceLink.addEventListener('click',()=>{
+   const topic=page.querySelector('#writingPublishTopic')?.value.trim();
+   const params=new URLSearchParams({surface:'web'});
+   if(topic)params.set('topic',topic);
+   useGuidanceLink.href=`student-preview.html#/student-improved-empty?${params}`;
+  });
+  previewRow.append(useGuidanceLink);
   const blueprintDialog=document.createElement('dialog');
   blueprintDialog.id='writingBlueprintDrawer';
   blueprintDialog.className='writing-blueprint-drawer';
@@ -150,7 +156,6 @@
    }
   };
   blueprintDialog.openBlueprint=showBlueprint;
-  previewButton.addEventListener('click',()=>showBlueprint(previewButton,true));
   blueprintDialog.querySelector('.writing-blueprint-drawer-close').addEventListener('click',()=>blueprintDialog.close());
   blueprintDialog.addEventListener('click',event=>{if(event.target===blueprintDialog)blueprintDialog.close();});
   const actionStatus=blueprintDialog.querySelector('.writing-blueprint-action-status');
