@@ -82,16 +82,22 @@
   const useGuidanceLink=document.createElement('a');
   useGuidanceLink.className='writing-guidance-preview-button';
   useGuidanceLink.textContent='使用写作指导';
-  useGuidanceLink.href='student-preview.html#/student-improved-empty?surface=web';
+  useGuidanceLink.href='guidance-detail.html?topic=';
   useGuidanceLink.target='_blank';
   useGuidanceLink.rel='noopener noreferrer';
   useGuidanceLink.addEventListener('click',()=>{
    const topic=page.querySelector('#writingPublishTopic')?.value.trim();
-   const params=new URLSearchParams({surface:'web'});
-   if(topic)params.set('topic',topic);
-   useGuidanceLink.href=`student-preview.html#/student-improved-empty?${params}`;
+   const params=new URLSearchParams({topic:topic||''});
+   useGuidanceLink.href=`guidance-detail.html?${params}`;
   });
-  previewRow.append(useGuidanceLink);
+  const guidanceAction=document.createElement('span');
+  guidanceAction.className='writing-guidance-action';
+  guidanceAction.append(useGuidanceLink);
+  const guidanceBadge=document.createElement('span');
+  guidanceBadge.className='requirement-badge';
+  guidanceBadge.textContent='需求';
+  guidanceAction.append(guidanceBadge);
+  previewRow.append(guidanceAction);
   const blueprintDialog=document.createElement('dialog');
   blueprintDialog.id='writingBlueprintDrawer';
   blueprintDialog.className='writing-blueprint-drawer';

@@ -35,7 +35,7 @@
         <button type="button" class="admin-menu-group" id="toggleWritingGroup" aria-expanded="true" aria-controls="writingMenuItems"><span class="admin-menu-icon" aria-hidden="true">♙</span><span class="admin-menu-label">学生管理</span><span class="admin-menu-chevron" aria-hidden="true">⌃</span></button>
         <nav id="writingMenuItems" aria-label="中文科菜单">
           <a href="#/backend/learning-analysis" class="admin-menu-static" title="此功能暂未开放"><span class="admin-menu-icon" aria-hidden="true">⌁</span><span class="admin-menu-label">学情分析</span></a>
-          <a href="#/backend/publish-essay" class="admin-menu-static" title="发布任务"><span class="admin-menu-icon" aria-hidden="true">♧</span><span class="admin-menu-label">发布任务</span></a>
+          <a href="#/backend/publish-essay" class="admin-menu-static" title="发布任务"><span class="admin-menu-icon" aria-hidden="true">♧</span><span class="admin-menu-label">发布任务 <span class="requirement-badge">需求</span></span></a>
           <a href="#/backend/tasks" class="admin-menu-static" data-task-management title="任务管理"><span class="admin-menu-icon" aria-hidden="true">▣</span><span class="admin-menu-label">任务管理</span></a>
           <a href="#/backend/reading" class="admin-menu-static" title="此功能暂未开放"><span class="admin-menu-icon" aria-hidden="true">▤</span><span class="admin-menu-label">阅读</span></a>
           <a href="#/backend/composition-bank" class="admin-menu-static" title="作文題庫"><span class="admin-menu-icon" aria-hidden="true">✎</span><span class="admin-menu-label">作文題庫 <span class="requirement-badge">需求</span></span></a>
@@ -101,14 +101,14 @@
       root.innerHTML=shell;
       document.getElementById('writingReloadButton')?.addEventListener('click',()=>location.reload());
       document.getElementById('writingPublishEntry')?.removeAttribute('hidden');
-      ['backend.css','writing-report.css','task-management.css','writing-publish.css','blueprint-preview.css','composition-bank.css'].forEach(name=>{const link=document.createElement('link');link.rel='stylesheet';link.href=`./${name}?legacy=20261216-use-guide`;document.head.appendChild(link);});
+      ['backend.css','writing-report.css','task-management.css','writing-publish.css','blueprint-preview.css','composition-bank.css'].forEach(name=>{const link=document.createElement('link');link.rel='stylesheet';link.href=`./${name}?legacy=20261216-guidance-detail-badge`;document.head.appendChild(link);});
     }
     if(!scriptsLoaded){
       scriptsLoaded=true;
       try{
         const backendScripts=embedded
-          ? ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261216-use-guide','./composition-bank.js?legacy=20261214-shared-bank']
-          : ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261216-use-guide','./composition-bank.js?legacy=20261214-shared-bank'];
+          ? ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261216-guidance-detail-badge','./composition-bank.js?legacy=20261214-shared-bank']
+          : ['./composition-bank-data.js?legacy=20261214','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./writing-report.js?legacy=20261117-genre','./writing-publish.js?legacy=20261207-requirement-drawer','./task-management.js?legacy=20261216-guidance-detail-badge','./composition-bank.js?legacy=20261214-shared-bank'];
         for(const src of backendScripts.map(src=>`${src}&v=20261109-report-summary-remove`))await load(src);
       }catch(error){console.error('作文写前指导后台脚本加载失败',error);}
       window.dispatchEvent(new CustomEvent('previewview',{detail:'backend'}));
