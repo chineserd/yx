@@ -6,14 +6,14 @@
   const isBackendRoute=()=>location.hash===''||location.hash.startsWith('#/backend');
   const ensureBackendEntry=()=>{
     const navigation=window.performance?.getEntriesByType?.('navigation')?.[0];
-    if(!embedded&&!location.hash){
+    if(!embedded&&(!location.hash||location.hash==='#/backend')){
       history.replaceState(null,'',`${location.pathname}${location.search}#/backend/composition-bank`);
     }
   };
   const shell=`
     <nav class="preview-nav legacy-preview-nav" aria-label="需求预览导航">
       <span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">作文題庫－寫前指導－體驗入口</span></span>
-      <a class="current" href="#/backend" data-view-link="backend">後台</a>
+      <a class="current" href="#/backend/composition-bank" data-view-link="backend">後台</a>
       <a href="prd.html" data-view-link="prd">PRD</a>
       <a class="history-link" href="/">歷史需求彙總頁</a>
     </nav>
@@ -47,7 +47,7 @@
       <main class="admin-guide-main" id="writingAdminContent">
         <div class="legacy-student-context" aria-hidden="true"><span id="learningStudentAvatar"></span><span id="learningStudentName"></span><span id="learningStudentId"></span></div>
         <nav class="admin-breadcrumb" id="writingBreadcrumb" aria-label="面包屑" hidden></nav>
-        <header class="admin-title" hidden><h1 id="writingPageTitle" tabindex="-1">发布任务</h1><a class="admin-button" id="writingPageBack" href="#/backend" hidden>返回</a></header>
+        <header class="admin-title" hidden><h1 id="writingPageTitle" tabindex="-1">发布任务</h1><a class="admin-button" id="writingPageBack" href="#/backend/composition-bank" hidden>返回</a></header>
         <section hidden id="studentWritingReport"></section>
         <section hidden id="compositionBankPage"></section>
         <section class="writing-task-type-entry" id="writingPublishEntry">
