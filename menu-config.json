@@ -2,7 +2,7 @@
   "meta": {
     "title": "中文路需求原型汇总",
     "subtitle": "Product Prototype Overview · 产品经理维护",
-    "updatedAt": "2026-12-16",
+    "updatedAt": "2026-12-17",
     "owner": "PM",
     "version": "1.0"
   },
@@ -150,6 +150,26 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-12-16",
           "createdAt": "2026-12-16"
+        },
+        {
+          "id": "REQ-CHINESE-REPORT",
+          "title": "班级作文报告（班级报告+ 课堂点评）",
+          "folderName": "班级作文报告（班级报告+ 课堂点评）",
+          "status": "in-progress",
+          "previewUrl": "./class-report/",
+          "updatedAt": "2026-12-16",
+          "requirementBindings": [
+            {
+              "names": [
+                "班级作文点评",
+                "班級作文點評"
+              ],
+              "backend": "#/tasks"
+            }
+          ],
+          "localSource": "02 可开发-进入排期/班级作文报告（班级报告+ 课堂点评）",
+          "createdAt": "2026-10-08",
+          "businessCategory": "中文科"
         }
       ],
       "expanded": true,
@@ -239,26 +259,6 @@
           "businessCategory": "普通话科",
           "updatedAt": "2026-12-15",
           "createdAt": "2026-12-15"
-        },
-        {
-          "id": "REQ-CHINESE-REPORT",
-          "title": "班级作文报告（班级报告+ 课堂点评）",
-          "folderName": "班级作文报告（班级报告+ 课堂点评）",
-          "status": "in-progress",
-          "previewUrl": "./class-report/",
-          "updatedAt": "2026-12-16",
-          "requirementBindings": [
-            {
-              "names": [
-                "班级作文点评",
-                "班級作文點評"
-              ],
-              "backend": "#/tasks"
-            }
-          ],
-          "localSource": "03 评审中/班级作文报告（班级报告+ 课堂点评）",
-          "createdAt": "2026-10-08",
-          "businessCategory": "中文科"
         }
       ]
     },
