@@ -799,6 +799,12 @@ function renderTable() {
       title.textContent = requirementTitle(item);
       preview.textContent = '原型未上传';
     }
+    if (item.titlePrefix) {
+      const mark = document.createElement('span');
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = item.titlePrefix + ' ';
+      title.prepend(mark);
+    }
     const updated = document.createElement('td');
     updated.className = 'prototype-updated';
     updated.textContent = item.updatedAt || '—';

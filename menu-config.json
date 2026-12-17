@@ -64,28 +64,6 @@
       "color": "blue",
       "items": [
         {
-          "id": "LOCAL-admin-login",
-          "status": "in-progress",
-          "title": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
-          "folderName": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
-          "localSource": "01 完成开发-待上线/中文路/中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
-          "previewUrl": "./admin-login/",
-          "updatedAt": "2026-12-15",
-          "createdAt": "2026-12-15",
-          "businessCategory": "中文路"
-        },
-        {
-          "id": "LOCAL-oms-phone-mask-20261214",
-          "status": "in-progress",
-          "title": "手机号码脱敏-OMS",
-          "folderName": "手机号码脱敏-OMS",
-          "localSource": "01 完成开发-待上线/中文路/手机号码脱敏-OMS",
-          "previewUrl": "./oms-phone-mask/",
-          "businessCategory": "中文路",
-          "updatedAt": "2026-12-14",
-          "createdAt": "2026-12-14"
-        },
-        {
           "id": "LOCAL-7d2a9d5bfa58",
           "status": "in-progress",
           "title": "个人短讲-普通话科",
@@ -138,7 +116,8 @@
           "previewUrl": "./essay-trial/",
           "businessCategory": "中文科",
           "updatedAt": "2026-12-16",
-          "createdAt": "2026-12-14"
+          "createdAt": "2026-12-14",
+          "titlePrefix": "🔥"
         },
         {
           "id": "LOCAL-closure-logs",
@@ -169,7 +148,8 @@
           ],
           "localSource": "02 可开发-进入排期/班级作文报告（班级报告+ 课堂点评）",
           "createdAt": "2026-10-08",
-          "businessCategory": "中文科"
+          "businessCategory": "中文科",
+          "titlePrefix": "🔥"
         }
       ],
       "expanded": true,
@@ -570,6 +550,26 @@
           "previewUrl": "./learning-report/",
           "updatedAt": "2026-12-07",
           "createdAt": "2026-09-16"
+        },
+        {
+          "id": "LOCAL-oms-phone-mask-20261214",
+          "status": "in-progress",
+          "title": "手机号码脱敏-OMS",
+          "folderName": "手机号码脱敏-OMS",
+          "localSource": "05 迭代记录/2026.12/中文路/手机号码脱敏-OMS",
+          "previewUrl": "./oms-phone-mask/",
+          "updatedAt": "2026-12-14",
+          "createdAt": "2026-12-14"
+        },
+        {
+          "id": "LOCAL-admin-login",
+          "status": "in-progress",
+          "title": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
+          "folderName": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
+          "localSource": "05 迭代记录/2026.12/中文路/中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
+          "previewUrl": "./admin-login/",
+          "updatedAt": "2026-12-15",
+          "createdAt": "2026-12-15"
         }
       ],
       "expanded": false,
