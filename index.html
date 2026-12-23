@@ -635,7 +635,7 @@ function stageLabel(group) {
 }
 function projectFor(item, group) {
   const parts = (item.localSource || '').split('/');
-  if (group.id === 'iteration-history') return ['中文科', '中文路'].includes(parts[2]) ? parts[2] : '未分类';
+  if (group.id === 'iteration-history') return BUSINESS_CATEGORIES.includes(parts[2]) ? parts[2] : '未分类';
   if (BUSINESS_CATEGORIES.includes(parts[1])) return parts[1];
   return BUSINESS_CATEGORIES.includes(item.businessCategory) ? item.businessCategory : '未分类';
 }

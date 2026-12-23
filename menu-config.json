@@ -2,7 +2,7 @@
   "meta": {
     "title": "中文路需求原型汇总",
     "subtitle": "Product Prototype Overview · 产品经理维护",
-    "updatedAt": "2026-12-17",
+    "updatedAt": "2026-12-23",
     "owner": "PM",
     "version": "1.0"
   },
@@ -64,15 +64,24 @@
       "color": "blue",
       "items": [
         {
-          "id": "LOCAL-7d2a9d5bfa58",
+          "id": "REQ-CHINESE-REPORT",
+          "title": "班级作文报告（班级报告+ 课堂点评）",
+          "folderName": "班级作文报告（班级报告+ 课堂点评）",
           "status": "in-progress",
-          "title": "个人短讲-普通话科",
-          "folderName": "个人短讲-普通话科",
-          "localSource": "01 完成开发-待上线/普通话科/个人短讲-普通话科",
-          "previewUrl": "./short-talk/",
-          "updatedAt": "2026-12-02",
-          "createdAt": "2026-10-13",
-          "businessCategory": "普通话科"
+          "previewUrl": "./class-report/",
+          "updatedAt": "2026-12-23",
+          "requirementBindings": [
+            {
+              "names": [
+                "班级作文点评",
+                "班級作文點評"
+              ],
+              "backend": "#/tasks"
+            }
+          ],
+          "localSource": "01 完成开发-待上线/中文科/班级作文报告（班级报告+ 课堂点评）",
+          "createdAt": "2026-10-08",
+          "businessCategory": "中文科"
         }
       ],
       "expanded": true,
@@ -86,17 +95,6 @@
       "color": "blue",
       "items": [
         {
-          "id": "LOCAL-b79da6453d86",
-          "status": "in-progress",
-          "title": "作文題庫－寫前指導－體驗入口",
-          "folderName": "作文題庫－寫前指導－體驗入口",
-          "localSource": "02 可开发-进入排期/中文科/作文題庫－寫前指導－體驗入口",
-          "previewUrl": "./writing-blueprint-preview/",
-          "updatedAt": "2026-12-16",
-          "createdAt": "2026-11-17",
-          "businessCategory": "中文科"
-        },
-        {
           "id": "REQ-CHINESE-OPTIMIZATIONS",
           "status": "in-progress",
           "title": "中文科-优化汇总",
@@ -108,18 +106,6 @@
           "businessCategory": "未分类"
         },
         {
-          "id": "REQ-COMPOSITION-TRIAL",
-          "status": "in-progress",
-          "title": "作文批量批改－免匹配班级",
-          "folderName": "作文批量批改－免匹配班级",
-          "localSource": "02 可开发-进入排期/中文科/作文批量批改－免匹配班级",
-          "previewUrl": "./essay-trial/",
-          "businessCategory": "中文科",
-          "updatedAt": "2026-12-16",
-          "createdAt": "2026-12-14",
-          "titlePrefix": "🔥"
-        },
-        {
           "id": "LOCAL-closure-logs",
           "status": "in-progress",
           "title": "用户注销记录",
@@ -129,27 +115,6 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-12-16",
           "createdAt": "2026-12-16"
-        },
-        {
-          "id": "REQ-CHINESE-REPORT",
-          "title": "班级作文报告（班级报告+ 课堂点评）",
-          "folderName": "班级作文报告（班级报告+ 课堂点评）",
-          "status": "in-progress",
-          "previewUrl": "./class-report/",
-          "updatedAt": "2026-12-22",
-          "requirementBindings": [
-            {
-              "names": [
-                "班级作文点评",
-                "班級作文點評"
-              ],
-              "backend": "#/tasks"
-            }
-          ],
-          "localSource": "02 可开发-进入排期/班级作文报告（班级报告+ 课堂点评）",
-          "createdAt": "2026-10-08",
-          "businessCategory": "中文科",
-          "titlePrefix": "🔥"
         }
       ],
       "expanded": true,
@@ -522,6 +487,28 @@
           "createdAt": "2026-11-26"
         },
         {
+          "id": "REQ-COMPOSITION-TRIAL",
+          "status": "in-progress",
+          "title": "作文批量批改－免匹配班级",
+          "folderName": "作文批量批改－免匹配班级",
+          "localSource": "05 迭代记录/2026.12/中文科/作文批量批改－免匹配班级",
+          "previewUrl": "./essay-trial/",
+          "businessCategory": "中文科",
+          "updatedAt": "2026-12-17",
+          "createdAt": "2026-12-14"
+        },
+        {
+          "id": "LOCAL-b79da6453d86",
+          "status": "in-progress",
+          "title": "作文題庫－寫前指導－體驗入口",
+          "folderName": "作文題庫－寫前指導－體驗入口",
+          "localSource": "05 迭代记录/2026.12/中文科/作文題庫－寫前指導－體驗入口",
+          "previewUrl": "./writing-blueprint-preview/",
+          "updatedAt": "2026-12-16",
+          "createdAt": "2026-11-17",
+          "businessCategory": "中文科"
+        },
+        {
           "id": "LOCAL-f22d65f34152",
           "status": "in-progress",
           "title": "个人短讲-C 端-高级模式(中文路 app)",
@@ -530,6 +517,26 @@
           "previewUrl": "./short-speech-c/",
           "updatedAt": "2026-12-15",
           "createdAt": "2026-11-23"
+        },
+        {
+          "id": "LOCAL-admin-login",
+          "status": "in-progress",
+          "title": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
+          "folderName": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
+          "localSource": "05 迭代记录/2026.12/中文路/中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
+          "previewUrl": "./admin-login/",
+          "updatedAt": "2026-12-15",
+          "createdAt": "2026-12-15"
+        },
+        {
+          "id": "LOCAL-oms-phone-mask-20261214",
+          "status": "in-progress",
+          "title": "手机号码脱敏-OMS",
+          "folderName": "手机号码脱敏-OMS",
+          "localSource": "05 迭代记录/2026.12/中文路/手机号码脱敏-OMS",
+          "previewUrl": "./oms-phone-mask/",
+          "updatedAt": "2026-12-14",
+          "createdAt": "2026-12-14"
         },
         {
           "id": "LOCAL-e99ab3dfd7bb",
@@ -552,24 +559,15 @@
           "createdAt": "2026-09-16"
         },
         {
-          "id": "LOCAL-oms-phone-mask-20261214",
+          "id": "LOCAL-7d2a9d5bfa58",
           "status": "in-progress",
-          "title": "手机号码脱敏-OMS",
-          "folderName": "手机号码脱敏-OMS",
-          "localSource": "05 迭代记录/2026.12/中文路/手机号码脱敏-OMS",
-          "previewUrl": "./oms-phone-mask/",
-          "updatedAt": "2026-12-14",
-          "createdAt": "2026-12-14"
-        },
-        {
-          "id": "LOCAL-admin-login",
-          "status": "in-progress",
-          "title": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
-          "folderName": "中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
-          "localSource": "05 迭代记录/2026.12/中文路/中文路-新增隐私与用户协议（后台登录页+用户候选记录）",
-          "previewUrl": "./admin-login/",
-          "updatedAt": "2026-12-15",
-          "createdAt": "2026-12-15"
+          "title": "个人短讲-普通话科",
+          "folderName": "个人短讲-普通话科",
+          "localSource": "05 迭代记录/2026.12/普通话科/个人短讲-普通话科",
+          "previewUrl": "./short-talk/",
+          "updatedAt": "2026-12-02",
+          "createdAt": "2026-10-13",
+          "businessCategory": "普通话科"
         }
       ],
       "expanded": false,
