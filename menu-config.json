@@ -106,15 +106,15 @@
           "businessCategory": "未分类"
         },
         {
-          "id": "LOCAL-closure-logs",
+          "id": "LOCAL-recitation-20261215",
           "status": "in-progress",
-          "title": "用户注销记录",
-          "folderName": "用户注销记录",
-          "localSource": "02 可开发-进入排期/用户注销记录",
-          "previewUrl": "./closure-logs/",
-          "businessCategory": "中文路",
-          "updatedAt": "2026-12-16",
-          "createdAt": "2026-12-16"
+          "title": "朗诵比赛",
+          "folderName": "朗诵比赛",
+          "localSource": "02 可开发-进入排期/朗诵比赛",
+          "previewUrl": "./recitation/",
+          "businessCategory": "普通话科",
+          "updatedAt": "2026-12-23",
+          "createdAt": "2026-12-15"
         }
       ],
       "expanded": true,
@@ -193,17 +193,6 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-12-08",
           "createdAt": "2026-10-29"
-        },
-        {
-          "id": "LOCAL-recitation-20261215",
-          "status": "in-progress",
-          "title": "朗诵比赛",
-          "folderName": "朗诵比赛",
-          "localSource": "03 评审中/朗诵比赛",
-          "previewUrl": "./recitation/",
-          "businessCategory": "普通话科",
-          "updatedAt": "2026-12-15",
-          "createdAt": "2026-12-15"
         }
       ]
     },
@@ -568,6 +557,17 @@
           "updatedAt": "2026-12-02",
           "createdAt": "2026-10-13",
           "businessCategory": "普通话科"
+        },
+        {
+          "id": "LOCAL-closure-logs",
+          "status": "in-progress",
+          "title": "用户注销记录",
+          "folderName": "用户注销记录",
+          "localSource": "05 迭代记录/2026.12/中文路/用户注销记录",
+          "previewUrl": "./closure-logs/",
+          "businessCategory": "中文路",
+          "updatedAt": "2026-12-16",
+          "createdAt": "2026-12-16"
         }
       ],
       "expanded": false,

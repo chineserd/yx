@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1330" viewBox="0 0 1520 1330" font-family="PingFang HK, PingFang TC, Microsoft JhengHei, Noto Sans CJK TC, sans-serif">
+<defs><marker id="tip" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="13" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10Z" fill="#47617a"/></marker></defs>
+<rect x="0" y="0" width="1520" height="1330" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<rect x="22" y="20" width="58" height="58" rx="11" fill="#142d46" stroke="none" stroke-width="1"/>
+<text x="51" y="57.6" text-anchor="middle" font-size="25" font-weight="600" fill="white">01</text>
+<text x="212" y="59.0" text-anchor="middle" font-size="32" font-weight="600" fill="#142d46">報名與名單管理</text>
+<text x="795" y="42.2" text-anchor="middle" font-size="18" font-weight="600" fill="#425670">第五屆「曾憲備·紫荊盃」全港少兒普通話朗誦比賽</text>
+<text x="795" y="72.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">1 月 5 日 10:00 開始報名</text>
+<text x="1285" y="40.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">◇  條件判斷　　　→  操作順序</text>
+<text x="1285" y="70.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">⇢  可選或參考　　 ▬  賽事節點</text>
+<rect x="21" y="98" width="368" height="1154" rx="0" fill="#f0f9f6" stroke="none" stroke-width="1"/>
+<rect x="21" y="98" width="368" height="69" rx="0" fill="#007967" stroke="none" stroke-width="1"/>
+<text x="205" y="128.3" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff">學生</text>
+<text x="205" y="153.5" text-anchor="middle" font-size="16" font-weight="400" fill="#ffffff">本人或家長</text>
+<rect x="391" y="98" width="368" height="1154" rx="0" fill="#f1f6fe" stroke="none" stroke-width="1"/>
+<rect x="391" y="98" width="368" height="69" rx="0" fill="#215db9" stroke="none" stroke-width="1"/>
+<text x="575" y="128.3" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff">App</text>
+<text x="575" y="153.5" text-anchor="middle" font-size="16" font-weight="400" fill="#ffffff">ChineseRd Plus</text>
+<rect x="761" y="98" width="368" height="1154" rx="0" fill="#fff8ed" stroke="none" stroke-width="1"/>
+<rect x="761" y="98" width="368" height="69" rx="0" fill="#995410" stroke="none" stroke-width="1"/>
+<text x="945" y="128.3" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff">老師</text>
+<text x="945" y="153.5" text-anchor="middle" font-size="16" font-weight="400" fill="#ffffff">學校或機構</text>
+<rect x="1131" y="98" width="368" height="1154" rx="0" fill="#f6f4fd" stroke="none" stroke-width="1"/>
+<rect x="1131" y="98" width="368" height="69" rx="0" fill="#5a47a6" stroke="none" stroke-width="1"/>
+<text x="1315" y="128.3" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff">學校後台</text>
+<text x="1315" y="153.5" text-anchor="middle" font-size="16" font-weight="400" fill="#ffffff">中文路朗誦比賽</text>
+<polyline points="345,230 435,230" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="345,230 435,230" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="575,268 575,312" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="575,268 575,312" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="575,388 575,423" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="575,388 575,423" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="205,277 205,312" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="205,277 205,312" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="205,388 205,432" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="205,388 205,432" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="575,517 575,552" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="575,517 575,552" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="715,590 744,590 744,350 715,350" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="715,590 744,590 744,350 715,350" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="435,470 397,470 397,830 435,830" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="435,470 397,470 397,830 435,830" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="575,868 575,1041" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="575,868 575,1041" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1085,230 1175,230" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1085,230 1175,230" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1315,277 1315,312" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1315,277 1315,312" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1175,350 1085,350" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1175,350 1085,350" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="945,388 945,410 380,410 380,350 345,350" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="945,388 945,410 380,410 380,350 345,350" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="205,508 205,552" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="205,508 205,552" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="205,628 205,792" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="205,628 205,792" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="205,868 205,1010 1315,1010 1315,988" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="205,868 205,1010 1315,1010 1315,988" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1455,230 1480,230 1480,470 1455,470" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1455,230 1480,230 1480,470 1455,470" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1085,470 1175,470" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1085,470 1175,470" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1315,508 1315,543" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1315,508 1315,543" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1175,590 1085,590" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1175,590 1085,590" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="945,552 945,508" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="945,552 945,508" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1315,637 1315,672" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1315,637 1315,672" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1175,710 1085,710" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1175,710 1085,710" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1175,830 1085,830" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1175,830 1085,830" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="945,748 945,770 1315,770 1315,792" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="945,748 945,770 1315,770 1315,792" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="945,868 945,890 1315,890 1315,912" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="945,868 945,890 1315,890 1315,912" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1175,950 1085,950" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1175,950 1085,950" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="945,988 945,1041" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="945,988 945,1041" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="205,1099 205,1159" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="205,1099 205,1159" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="345,1190 435,1190" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="345,1190 435,1190" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="945,1099 945,1159" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="945,1099 945,1159" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1175,1190 1085,1190" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1175,1190 1085,1190" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+<path d="M65 230L205 183L345 230L205 277Z" fill="#fff" stroke="#007967" stroke-width="2.4"/>
+<text x="205" y="236.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">按身分選擇報名方式</text>
+<rect x="435" y="192" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>
+<text x="575" y="223.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">開啟個人報名表</text>
+<text x="575" y="250.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">App 或官方活動網站</text>
+<rect x="805" y="192" width="280" height="76" rx="12" fill="#ffffff" stroke="#995410" stroke-width="2.2"/>
+<text x="945" y="223.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">學校或機構登入</text>
+<text x="945" y="250.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">新校先到官網登記並領取賬戶</text>
+<path d="M1175 230L1315 183L1455 230L1315 277Z" fill="#fff" stroke="#5a47a6" stroke-width="2.4"/>
+<text x="1315" y="236.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">選擇學校報名方式</text>
+<rect x="65" y="312" width="280" height="76" rx="12" fill="#ffffff" stroke="#007967" stroke-width="2.2"/>
+<text x="205" y="343.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">接收學校專屬連結</text>
+<text x="205" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">掃描二維碼或打開連結</text>
+<rect x="435" y="312" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>
+<text x="575" y="343.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">填寫姓名及聯絡資料</text>
+<text x="575" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">姓名須與證件相符</text>
+<path d="M435 470L575 423L715 470L575 517Z" fill="#fff" stroke="#215db9" stroke-width="2.4"/>
+<text x="575" y="476.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">同一電話超過三人？</text>
+<rect x="435" y="552" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>
+<text x="575" y="583.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">更改聯絡電話</text>
+<text x="575" y="610.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">同一號碼最多供三人報名</text>
+<rect x="435" y="792" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>
+<text x="575" y="823.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">提交個人報名</text>
+<text x="575" y="850.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">3 月 8 日 20:00 截止</text>
+<rect x="805" y="312" width="280" height="76" rx="12" fill="#ffffff" stroke="#995410" stroke-width="2.2"/>
+<text x="945" y="343.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">發放二維碼、通告或連結</text>
+<text x="945" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">交學生或家長自行登記</text>
+<rect x="1175" y="312" width="280" height="76" rx="12" fill="#ffffff" stroke="#5a47a6" stroke-width="2.2"/>
+<text x="1315" y="343.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">新增學生</text>
+<text x="1315" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">下載本校二維碼或複製連結</text>
+<rect x="65" y="432" width="280" height="76" rx="12" fill="#ffffff" stroke="#007967" stroke-width="2.2"/>
+<text x="205" y="463.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">掃碼填寫學生資料</text>
+<text x="205" y="490.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">姓名、年級、學號、密碼及電話</text>
+<rect x="65" y="552" width="280" height="76" rx="12" fill="#ffffff" stroke="#007967" stroke-width="2.2"/>
+<text x="205" y="583.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">提交學校報名資料</text>
+<text x="205" y="610.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">3 月 8 日 20:00 截止</text>
+<rect x="65" y="792" width="280" height="76" rx="12" fill="#ffffff" stroke="#007967" stroke-width="2.2"/>
+<text x="205" y="823.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">加入本校參賽名單</text>
+<text x="205" y="850.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">毋須老師再選取學生</text>
+<rect x="805" y="432" width="280" height="76" rx="12" fill="#ffffff" stroke="#995410" stroke-width="2.2"/>
+<text x="945" y="463.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">整理全校學生資料</text>
+<text x="945" y="489.5" text-anchor="middle" font-size="13" font-weight="400" fill="#425670">下載範本，於 3 月 4 日 20:00 前上載</text>
+<rect x="1175" y="432" width="280" height="76" rx="12" fill="#ffffff" stroke="#5a47a6" stroke-width="2.2"/>
+<text x="1315" y="463.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">批量添加學生</text>
+<text x="1315" y="490.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">讀取表格並檢查資料</text>
+<rect x="805" y="552" width="280" height="76" rx="12" fill="#ffffff" stroke="#995410" stroke-width="2.2"/>
+<text x="945" y="583.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">修正錯漏及重複資料</text>
+<text x="945" y="610.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">按提示修改表格後重新上載</text>
+<path d="M1175 590L1315 543L1455 590L1315 637Z" fill="#fff" stroke="#5a47a6" stroke-width="2.4"/>
+<text x="1315" y="596.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">資料正確？</text>
+<rect x="805" y="672" width="280" height="76" rx="12" fill="#ffffff" stroke="#995410" stroke-width="2.2"/>
+<text x="945" y="703.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">確認名單</text>
+<text x="945" y="730.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">完成匯入後仍須選擇參賽學生</text>
+<rect x="1175" y="672" width="280" height="76" rx="12" fill="#ffffff" stroke="#5a47a6" stroke-width="2.2"/>
+<text x="1315" y="703.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">預覽匯入名單</text>
+<text x="1315" y="730.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">原有學生可直接進入選擇頁</text>
+<rect x="805" y="792" width="280" height="76" rx="12" fill="#ffffff" stroke="#995410" stroke-width="2.2"/>
+<text x="945" y="823.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">勾選學生或一鍵全選</text>
+<text x="945" y="850.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">提交參賽名單並確認參賽</text>
+<rect x="1175" y="792" width="280" height="76" rx="12" fill="#ffffff" stroke="#5a47a6" stroke-width="2.2"/>
+<text x="1315" y="823.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">選擇參賽學生</text>
+<text x="1315" y="850.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">按年級、班別或姓名篩選</text>
+<rect x="805" y="912" width="280" height="76" rx="12" fill="#ffffff" stroke="#995410" stroke-width="2.2"/>
+<text x="945" y="943.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">核對學生組別及登入資料</text>
+<text x="945" y="970.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">有需要時重設密碼</text>
+<rect x="1175" y="912" width="280" height="76" rx="12" fill="#ffffff" stroke="#5a47a6" stroke-width="2.2"/>
+<text x="1315" y="943.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">參賽名單</text>
+<text x="1315" y="970.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">顯示掃碼及已確認參賽的學生</text>
+<rect x="60" y="1041" width="1400" height="58" rx="8" fill="#e6eef6" stroke="#a8bdd1" stroke-width="1.6"/>
+<text x="760" y="1076.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">主辦方核實報名資料　｜　審核無誤後三個工作日內發出確認電郵或短訊　｜　個人及掃碼報名截止時間為 3 月 8 日 20:00</text>
+<rect x="65" y="1159" width="280" height="62" rx="31" fill="#007967" stroke="#007967" stroke-width="2.2"/>
+<text x="205" y="1183.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">收取確認通知</text>
+<text x="205" y="1210.9" text-anchor="middle" font-size="17" font-weight="400" fill="#ffffff">按通知登入參加初賽</text>
+<rect x="435" y="1152" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>
+<text x="575" y="1183.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">登入比賽專區</text>
+<text x="575" y="1210.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">個人賬戶或學校賬戶</text>
+<rect x="805" y="1159" width="280" height="62" rx="31" fill="#995410" stroke="#995410" stroke-width="2.2"/>
+<text x="945" y="1183.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">協助本校學生登入</text>
+<text x="945" y="1210.9" text-anchor="middle" font-size="17" font-weight="400" fill="#ffffff">按名單選取參賽學生</text>
+<rect x="1175" y="1152" width="280" height="76" rx="12" fill="#ffffff" stroke="#5a47a6" stroke-width="2.2"/>
+<text x="1315" y="1183.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">操作指南</text>
+<text x="1315" y="1210.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">第 9 頁起為 App 操作示例</text>
+<rect x="368" y="217" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="390" y="235.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">個人</text>
+<rect x="183" y="281" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="205" y="299.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">學校</text>
+<rect x="561" y="521" width="28" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="575" y="539.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">是</text>
+<rect x="722" y="512" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="744" y="530.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">更改</text>
+<rect x="383" y="647" width="28" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="397" y="665.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">否</text>
+<rect x="537" y="941" width="76" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="575" y="959.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">個人報名</text>
+<rect x="1293" y="281" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1315" y="299.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">掃碼</text>
+<rect x="777" y="397" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="799" y="415.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">派發</text>
+<rect x="779" y="997" width="108" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="833" y="1015.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">學校掃碼報名</text>
+<rect x="1458" y="333" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1480" y="351.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">批量</text>
+<rect x="1116" y="577" width="28" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1130" y="595.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">否</text>
+<rect x="923" y="517" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="945" y="535.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">重交</text>
+<rect x="1301" y="641" width="28" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1315" y="659.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">是</text>
+<rect x="1092" y="757" width="76" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1130" y="775.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">完成匯入</text>
+<rect x="1090" y="877" width="76" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1128" y="895.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">確認參賽</text>
+<rect x="1108" y="1177" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1130" y="1195.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">參考</text>
+<text x="760" y="1295.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">更改個人資料或誤報組別須於 3 月 8 日 20:00 前聯絡主辦方，附通知截圖。轉組後原成績作廢，只保留剩餘次數。</text></svg>

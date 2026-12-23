@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1040" viewBox="0 0 1520 1040" font-family="PingFang HK, PingFang TC, Microsoft JhengHei, Noto Sans CJK TC, sans-serif">
+<defs><marker id="tip" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="13" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L12 5 L0 10Z" fill="#47617a"/></marker></defs>
+<rect x="0" y="0" width="1520" height="1040" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<rect x="18" y="17" width="56" height="52" rx="10" fill="#193750" stroke="none" stroke-width="1"/>
+<text x="46" y="51.3" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff">00</text>
+<text x="219" y="54.0" text-anchor="middle" font-size="32" font-weight="600" fill="#15324b">全程泳道總覽</text>
+<text x="593" y="49.2" text-anchor="middle" font-size="18" font-weight="400" fill="#465f76">第五屆「曾憲備·紫荊盃」全港少兒普通話朗誦比賽</text>
+<text x="1237" y="48.9" text-anchor="middle" font-size="17" font-weight="400" fill="#465f76">→  流程及資料交接　　 ⇢  可選途徑　　 —  無需操作</text>
+<rect x="18" y="84" width="177" height="51" rx="8" fill="#215db9" stroke="none" stroke-width="1"/>
+<text x="106.5" y="115.9" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">全部路徑</text>
+<rect x="205" y="84" width="425" height="51" rx="8" fill="#edf3f9" stroke="none" stroke-width="1"/>
+<text x="417.5" y="115.9" text-anchor="middle" font-size="20" font-weight="600" fill="#274861">A　自行報名 → 學生自行參賽</text>
+<rect x="640" y="84" width="425" height="51" rx="8" fill="#edf3f9" stroke="none" stroke-width="1"/>
+<text x="852.5" y="115.9" text-anchor="middle" font-size="20" font-weight="600" fill="#274861">B　學校報名 → 學生自行參賽</text>
+<rect x="1075" y="84" width="427" height="51" rx="8" fill="#edf3f9" stroke="none" stroke-width="1"/>
+<text x="1288.5" y="115.9" text-anchor="middle" font-size="20" font-weight="600" fill="#274861">C　學校報名 → 老師協助參賽</text>
+<rect x="18" y="151" width="1484" height="86" rx="0" fill="#193750" stroke="none" stroke-width="1"/>
+<text x="81" y="199.9" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">階段  →</text>
+<rect x="144" y="151" width="1" height="86" rx="0" fill="#50708c" stroke="none" stroke-width="1"/>
+<text x="241" y="185.6" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">01   報名</text>
+<text x="241" y="217.5" text-anchor="middle" font-size="16" font-weight="400" fill="#d4e8f8">2026 年 1 月 5 日起</text>
+<rect x="338" y="151" width="1" height="86" rx="0" fill="#50708c" stroke="none" stroke-width="1"/>
+<text x="435" y="185.6" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">02   賽前準備</text>
+<text x="435" y="217.9" text-anchor="middle" font-size="17" font-weight="400" fill="#d4e8f8">報名確認後</text>
+<rect x="532" y="151" width="1" height="86" rx="0" fill="#50708c" stroke="none" stroke-width="1"/>
+<text x="629" y="185.6" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">03   初賽</text>
+<text x="629" y="217.2" text-anchor="middle" font-size="15" font-weight="400" fill="#d4e8f8">3 月 8 日 22:00 截止</text>
+<rect x="726" y="151" width="1" height="86" rx="0" fill="#50708c" stroke="none" stroke-width="1"/>
+<text x="823" y="185.6" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">04   初賽結果</text>
+<text x="823" y="217.9" text-anchor="middle" font-size="17" font-weight="400" fill="#d4e8f8">3 月 10 日公布</text>
+<rect x="920" y="151" width="1" height="86" rx="0" fill="#50708c" stroke="none" stroke-width="1"/>
+<text x="1017" y="185.6" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">05   複賽</text>
+<text x="1017" y="216.8" text-anchor="middle" font-size="14" font-weight="400" fill="#d4e8f8">3 月 22 日 22:00 截止</text>
+<rect x="1114" y="151" width="1" height="86" rx="0" fill="#50708c" stroke="none" stroke-width="1"/>
+<text x="1211" y="185.6" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">06   決賽</text>
+<text x="1211" y="217.9" text-anchor="middle" font-size="17" font-weight="400" fill="#d4e8f8">4 月 25 日</text>
+<rect x="1308" y="151" width="1" height="86" rx="0" fill="#50708c" stroke="none" stroke-width="1"/>
+<text x="1405" y="185.6" text-anchor="middle" font-size="22" font-weight="600" fill="#ffffff">07   賽後</text>
+<text x="1405" y="217.9" text-anchor="middle" font-size="17" font-weight="400" fill="#d4e8f8">頒獎及查詢</text>
+<rect x="18" y="237" width="1484" height="112" rx="0" fill="#eff9f6" stroke="none" stroke-width="1"/>
+<rect x="18" y="237" width="126" height="111" rx="0" fill="#007967" stroke="none" stroke-width="1"/>
+<text x="81" y="288.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">學生</text>
+<text x="81" y="315.2" text-anchor="middle" font-size="15" font-weight="400" fill="#ffffff">本人或家長</text>
+<rect x="144" y="348" width="1358" height="1" rx="0" fill="#ccd9e3" stroke="none" stroke-width="1"/>
+<rect x="337" y="237" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="531" y="237" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="725" y="237" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="919" y="237" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1113" y="237" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1307" y="237" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1501" y="237" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="18" y="349" width="1484" height="112" rx="0" fill="#fff8ed" stroke="none" stroke-width="1"/>
+<rect x="18" y="349" width="126" height="111" rx="0" fill="#995410" stroke="none" stroke-width="1"/>
+<text x="81" y="400.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">老師</text>
+<text x="81" y="427.2" text-anchor="middle" font-size="15" font-weight="400" fill="#ffffff">學校或機構</text>
+<rect x="144" y="460" width="1358" height="1" rx="0" fill="#ccd9e3" stroke="none" stroke-width="1"/>
+<rect x="337" y="349" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="531" y="349" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="725" y="349" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="919" y="349" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1113" y="349" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1307" y="349" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1501" y="349" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="18" y="461" width="1484" height="112" rx="0" fill="#f0f6ff" stroke="none" stroke-width="1"/>
+<rect x="18" y="461" width="126" height="111" rx="0" fill="#215db9" stroke="none" stroke-width="1"/>
+<text x="81" y="512.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">App</text>
+<text x="81" y="538.8" text-anchor="middle" font-size="14" font-weight="400" fill="#ffffff">ChineseRd Plus</text>
+<rect x="144" y="572" width="1358" height="1" rx="0" fill="#ccd9e3" stroke="none" stroke-width="1"/>
+<rect x="337" y="461" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="531" y="461" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="725" y="461" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="919" y="461" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1113" y="461" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1307" y="461" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<text x="1211" y="523.9" text-anchor="middle" font-size="20" font-weight="400" fill="#9aabba">—</text>
+<rect x="1501" y="461" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<text x="1405" y="523.9" text-anchor="middle" font-size="20" font-weight="400" fill="#9aabba">—</text>
+<rect x="18" y="573" width="1484" height="112" rx="0" fill="#f6f4ff" stroke="none" stroke-width="1"/>
+<rect x="18" y="573" width="126" height="111" rx="0" fill="#5a47a6" stroke="none" stroke-width="1"/>
+<text x="81" y="624.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">學校後台</text>
+<text x="81" y="651.2" text-anchor="middle" font-size="15" font-weight="400" fill="#ffffff">校內管理</text>
+<rect x="144" y="684" width="1358" height="1" rx="0" fill="#ccd9e3" stroke="none" stroke-width="1"/>
+<rect x="337" y="573" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="531" y="573" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="725" y="573" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="919" y="573" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1113" y="573" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1307" y="573" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<text x="1211" y="635.9" text-anchor="middle" font-size="20" font-weight="400" fill="#9aabba">—</text>
+<rect x="1501" y="573" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="18" y="685" width="1484" height="112" rx="0" fill="#eff8fb" stroke="none" stroke-width="1"/>
+<rect x="18" y="685" width="126" height="111" rx="0" fill="#116b86" stroke="none" stroke-width="1"/>
+<text x="81" y="736.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">活動官網</text>
+<text x="81" y="763.2" text-anchor="middle" font-size="15" font-weight="400" fill="#ffffff">公開資訊</text>
+<rect x="144" y="796" width="1358" height="1" rx="0" fill="#ccd9e3" stroke="none" stroke-width="1"/>
+<rect x="337" y="685" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="531" y="685" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="725" y="685" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="919" y="685" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1113" y="685" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1307" y="685" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1501" y="685" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="18" y="797" width="1484" height="112" rx="0" fill="#fff3f6" stroke="none" stroke-width="1"/>
+<rect x="18" y="797" width="126" height="111" rx="0" fill="#9c4059" stroke="none" stroke-width="1"/>
+<text x="81" y="848.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">主辦方</text>
+<text x="81" y="875.2" text-anchor="middle" font-size="15" font-weight="400" fill="#ffffff">及評審</text>
+<rect x="144" y="908" width="1358" height="1" rx="0" fill="#ccd9e3" stroke="none" stroke-width="1"/>
+<rect x="337" y="797" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="531" y="797" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="725" y="797" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="919" y="797" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1113" y="797" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1307" y="797" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<rect x="1501" y="797" width="1" height="112" rx="0" fill="#d5e1e9" stroke="none" stroke-width="1"/>
+<polyline points="318,293 358,293" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="318,293 358,293" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="512,293 552,293" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="512,293 552,293" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="706,293 746,293" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="706,293 746,293" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="900,293 940,293" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="900,293 940,293" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1094,293 1134,293" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1094,293 1134,293" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1288,293 1328,293" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1288,293 1328,293" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="241,377 241,321" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="241,377 241,321" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+<polyline points="241,433 241,447 152,447 152,587 241,587 241,601" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="241,433 241,447 152,447 152,587 241,587 241,601" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="435,321 435,335 346,335 346,475 435,475 435,489" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="435,321 435,335 346,335 346,475 435,475 435,489" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="629,433 629,489" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="629,433 629,489" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+<polyline points="629,321 629,335 540,335 540,475 574,475 574,489" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="629,321 629,335 540,335 540,475 574,475 574,489" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="629,545 629,601" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="629,545 629,601" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="823,825 823,769" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="823,825 823,769" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="823,601 823,587 734,587 734,447 823,447 823,433" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="823,601 823,587 734,587 734,447 823,447 823,433" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1017,321 1017,377" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1017,321 1017,377" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+<polyline points="1017,433 1017,447 928,447 928,587 1017,587 1017,601" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1017,433 1017,447 928,447 928,587 1017,587 1017,601" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+<polyline points="1017,769 1017,825" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1017,769 1017,825" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1094,853 1114,853 1114,741 1134,741" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1094,853 1114,853 1114,741 1134,741" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1211,769 1211,825" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1211,769 1211,825" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1211,377 1211,321" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1211,377 1211,321" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#tip)"/>
+<polyline points="1405,825 1405,769" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1405,825 1405,769" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1405,601 1405,587 1316,587 1316,447 1405,447 1405,433" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1405,601 1405,587 1316,587 1316,447 1405,447 1405,433" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="241,769 241,825" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="241,769 241,825" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="706,853 746,853" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="706,853 746,853" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<polyline points="1288,853 1328,853" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="1288,853 1328,853" fill="none" stroke="#47617a" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#tip)"/>
+<rect x="896" y="324" width="48" height="24" rx="6" fill="#d5f1e7" stroke="none" stroke-width="1"/>
+<text x="920" y="341.2" text-anchor="middle" font-size="15" font-weight="600" fill="#006450">晉級</text>
+<rect x="1090" y="324" width="48" height="24" rx="6" fill="#d5f1e7" stroke="none" stroke-width="1"/>
+<text x="1114" y="341.2" text-anchor="middle" font-size="15" font-weight="600" fill="#006450">晉級</text>
+<rect x="253" y="337.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="284" y="354.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">報名碼</text>
+<rect x="641" y="449.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="672" y="466.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">選人</text>
+<rect x="641" y="561.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="672" y="578.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">紀錄</text>
+<rect x="835" y="785.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="866" y="802.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">名單</text>
+<rect x="1029" y="337.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1060" y="354.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">原片</text>
+<rect x="1029" y="785.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1060" y="802.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">影片</text>
+<rect x="1223" y="785.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1254" y="802.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">名單</text>
+<rect x="1223" y="337.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1254" y="354.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">提醒</text>
+<rect x="1417" y="785.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="1448" y="802.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">獎項</text>
+<rect x="253" y="785.0" width="62" height="24" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="284" y="802.2" text-anchor="middle" font-size="15" font-weight="600" fill="#465f76">資料</text>
+<rect x="18" y="923" width="508" height="59" rx="9" fill="#e9f2f9" stroke="none" stroke-width="1"/>
+<text x="116" y="958.9" text-anchor="middle" font-size="20" font-weight="600" fill="#164d79">初賽 → 複賽</text>
+<text x="362.0" y="958.6" text-anchor="middle" font-size="19" font-weight="400" fill="#15324b">每組首 100 名入圍。</text>
+<rect x="537" y="923" width="965" height="59" rx="9" fill="#e9f2f9" stroke="none" stroke-width="1"/>
+<text x="635" y="958.9" text-anchor="middle" font-size="20" font-weight="600" fill="#164d79">複賽 → 決賽</text>
+<text x="1109.5" y="958.6" text-anchor="middle" font-size="19" font-weight="400" fill="#15324b">一般組別首 10 名，閃亮組及飛躍組各組首 6 名。</text>
+<text x="760" y="1017.2" text-anchor="middle" font-size="18" font-weight="400" fill="#465f76">兩輪同分同名次者一同晉級，未入圍者止於該輪。複賽重交以最後一次合規影片為準，逾期不獲接納。</text>
+<text x="241" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">個人或學校報名</text>
+<text x="241" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">填表或掃碼登記</text>
+<text x="435" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">登入比賽專區</text>
+<text x="435" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">選篇及練習</text>
+<text x="629" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">本人朗讀</text>
+<text x="629" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">提交初賽錄音</text>
+<text x="823" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">查看成績</text>
+<text x="823" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">抽獎及查入圍名單</text>
+<text x="1017" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">錄製背誦影片</text>
+<text x="1017" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">自行或交老師上載</text>
+<text x="1211" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">按通知報到</text>
+<text x="1211" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">現場背誦一次</text>
+<text x="1405" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">查閱獎項</text>
+<text x="1405" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">領獎狀及評分紙</text>
+<text x="241" y="397.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">派發報名碼</text>
+<text x="241" y="426.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">或匯入及確認名單</text>
+<text x="435" y="397.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">核對組別</text>
+<text x="435" y="426.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">協助學生登入</text>
+<text x="629" y="397.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">跟進參賽</text>
+<text x="629" y="426.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">可在 App 選學生</text>
+<text x="823" y="397.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">核對入圍名單</text>
+<text x="823" y="426.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">通知本校學生</text>
+<text x="1017" y="397.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">核對原片</text>
+<text x="1017" y="426.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">可代學生上載</text>
+<text x="1211" y="397.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">提醒報到</text>
+<text x="1211" y="426.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">演出時不可提示</text>
+<text x="1405" y="397.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">下載成績</text>
+<text x="1405" y="426.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">跟進學生表現</text>
+<text x="241" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">個人報名</text>
+<text x="241" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">驗證聯絡電話</text>
+<text x="435" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">提供示範錄音</text>
+<text x="435" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">練習不限次數</text>
+<text x="629" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">AI 語音評測</text>
+<text x="629" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">五次取最高分</text>
+<text x="823" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">顯示評分報告</text>
+<text x="823" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">每次參賽可抽一次</text>
+<text x="1017" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">接收學生影片</text>
+<text x="1017" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">可重新提交</text>
+<text x="241" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">管理參賽名單</text>
+<text x="241" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">匯入後須確認參賽</text>
+<text x="435" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">管理學生賬戶</text>
+<text x="435" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">可重設密碼</text>
+<text x="629" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">顯示練習紀錄</text>
+<text x="629" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">統計參賽進度</text>
+<text x="823" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">查詢成績</text>
+<text x="823" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">本校排名及參賽率</text>
+<text x="1017" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">複賽視頻上傳</text>
+<text x="1017" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">預覽及核對狀態</text>
+<text x="1405" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">匯出成績</text>
+<text x="1405" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">查看數據統計</text>
+<text x="241" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">受理報名</text>
+<text x="241" y="761.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">個人填表或學校登記</text>
+<text x="435" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">提供比賽誦材</text>
+<text x="435" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">每組五篇</text>
+<text x="629" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">列明比賽規則</text>
+<text x="629" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">提供初賽指引</text>
+<text x="823" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">公布複賽名單</text>
+<text x="823" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">可查個人或學校</text>
+<text x="1017" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">接收參賽影片</text>
+<text x="1017" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">可重新提交</text>
+<text x="1211" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">公布決賽名單</text>
+<text x="1211" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">3 月 31 日</text>
+<text x="1405" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">成績公示</text>
+<text x="1405" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">發布決賽報道</text>
+<text x="241" y="845.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">審核報名資料</text>
+<text x="241" y="874.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">發確認電郵或短訊</text>
+<text x="435" y="845.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">處理更改申請</text>
+<text x="435" y="874.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">核對組別及資料</text>
+<text x="629" y="845.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">按組別排名</text>
+<text x="629" y="874.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">採用最高有效分</text>
+<text x="823" y="845.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">確定複賽資格</text>
+<text x="823" y="874.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">各組首 100 名</text>
+<text x="1017" y="845.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">評審影片</text>
+<text x="1017" y="874.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">確定決賽資格</text>
+<text x="1211" y="845.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">現場評分</text>
+<text x="1211" y="874.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">選出各組獎項</text>
+<text x="1405" y="845.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">公布獎項</text>
+<text x="1405" y="874.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">頒發獎狀及評分紙</text></svg>
