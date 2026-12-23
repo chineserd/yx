@@ -186,7 +186,7 @@
 <text x="241" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">App 或官網報名</text>
 <text x="435" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">登入個人賬戶</text>
 <text x="435" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">點按比賽橫幅</text>
-<text x="629" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">自行選篇朗讀</text>
+<text x="629" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">朗讀指定誦材</text>
 <text x="629" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">提交初賽錄音</text>
 <text x="823" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">查看成績</text>
 <text x="823" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">抽獎及查入圍名單</text>
@@ -197,11 +197,11 @@
 <text x="1405" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">查閱獎項</text>
 <text x="1405" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">領獎狀及評分紙</text>
 <text x="241" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">個人報名</text>
-<text x="241" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">驗證聯絡電話</text>
+<text x="241" y="537.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">勾選同意章程及聲明</text>
 <text x="435" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">提供示範錄音</text>
 <text x="435" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">練習不限次數</text>
-<text x="629" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">AI 語音評測</text>
-<text x="629" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">五次取最高分</text>
+<text x="629" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">按組別指定誦材</text>
+<text x="629" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">五次評測取最高分</text>
 <text x="823" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">顯示評分報告</text>
 <text x="823" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">每次參賽可抽一次</text>
 <text x="1017" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">接收學生影片</text>
@@ -209,7 +209,7 @@
 <text x="241" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">受理個人報名</text>
 <text x="241" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">核對姓名及電話</text>
 <text x="435" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">提供比賽誦材</text>
-<text x="435" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">每組五篇</text>
+<text x="435" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">初賽每組一篇</text>
 <text x="629" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">列明比賽規則</text>
 <text x="629" y="762.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">提供初賽指引</text>
 <text x="823" y="733.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">公布複賽名單</text>
