@@ -57,8 +57,8 @@
   "groups": [
     {
       "id": "ready-development",
-      "title": "01 完成开发-待上线",
-      "displayTitle": "✅ 01 完成开发-待上线",
+      "title": "01 完成-验收与上线",
+      "displayTitle": "✅ 01 完成-验收与上线",
       "displayNote": "（上线后移入 05）",
       "subtitle": "",
       "color": "blue",
@@ -79,7 +79,7 @@
               "backend": "#/tasks"
             }
           ],
-          "localSource": "01 完成开发-待上线/中文科/班级作文报告（班级报告+ 课堂点评）",
+          "localSource": "01 完成-验收与上线/中文科/班级作文报告（班级报告+ 课堂点评）",
           "createdAt": "2026-10-08",
           "businessCategory": "中文科"
         }
