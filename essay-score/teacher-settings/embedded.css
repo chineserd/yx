@@ -1,0 +1,5 @@
+/* 只隐藏已实体复制页面的外壳；教学设置表单、数据和交互保留原源码。 */
+html, body, #app, .prototype-workspace, #prototype-panel { min-width: 0 !important; width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+.workspace-tabs, .topbar, .sidebar, .school-settings > .crumb, .school-settings > .page-title, .school-settings > .teaching-tabs { display: none !important; }
+.school-settings { margin: 0 !important; width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important; padding: 0 !important; overflow: visible !important; background: transparent !important; }
+#essay-settings-panel { display: block !important; }
