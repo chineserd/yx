@@ -95,6 +95,17 @@
       "color": "blue",
       "items": [
         {
+          "id": "LOCAL-essay-score-20261224",
+          "status": "in-progress",
+          "title": "作文評分設置",
+          "folderName": "作文評分設置",
+          "localSource": "02 可开发-进入排期/中文科/作文評分設置",
+          "previewUrl": "./essay-score/",
+          "businessCategory": "中文科",
+          "createdAt": "2026-12-24",
+          "updatedAt": "2026-12-24"
+        },
+        {
           "id": "REQ-CHINESE-OPTIMIZATIONS",
           "status": "in-progress",
           "title": "中文科-优化汇总",
@@ -129,17 +140,6 @@
       "color": "green",
       "showEmpty": true,
       "items": [
-        {
-          "id": "LOCAL-essay-score-20261224",
-          "status": "in-progress",
-          "title": "作文评分分数设置",
-          "folderName": "作文评分分数设置",
-          "localSource": "03 评审中/中文科/作文评分分数设置",
-          "previewUrl": "./essay-score/",
-          "businessCategory": "中文科",
-          "createdAt": "2026-12-24",
-          "updatedAt": "2026-12-24"
-        },
         {
           "id": "LOCAL-8a99c8a5b6eb",
           "status": "in-progress",
