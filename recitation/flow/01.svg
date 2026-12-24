@@ -103,7 +103,7 @@
 <text x="205" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">掃描二維碼或打開連結</text>
 <rect x="435" y="312" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>
 <text x="575" y="343.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">填寫報名資料</text>
-<text x="575" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">App 年級與組別互相篩選</text>
+<text x="575" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">按是否非華語篩選年級及組別</text>
 <path d="M435 470L575 423L715 470L575 517Z" fill="#fff" stroke="#215db9" stroke-width="2.4"/>
 <text x="575" y="476.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">同一電話超過三人？</text>
 <rect x="435" y="552" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>

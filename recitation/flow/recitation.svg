@@ -191,7 +191,7 @@
 <text x="362.0" y="958.6" text-anchor="middle" font-size="19" font-weight="400" fill="#15324b">每組首 100 名入圍。</text>
 <rect x="537" y="923" width="965" height="59" rx="9" fill="#e9f2f9" stroke="none" stroke-width="1"/>
 <text x="635" y="958.9" text-anchor="middle" font-size="20" font-weight="600" fill="#164d79">複賽 → 決賽</text>
-<text x="1109.5" y="958.6" text-anchor="middle" font-size="19" font-weight="400" fill="#15324b">一般組別首 10 名，閃亮組及飛躍組各組首 6 名。</text>
+<text x="1109.5" y="958.6" text-anchor="middle" font-size="19" font-weight="400" fill="#15324b">一般組別首 10 名，閃亮組(SEN)及飛躍組(NCS)各組首 6 名。</text>
 <text x="760" y="1017.2" text-anchor="middle" font-size="18" font-weight="400" fill="#465f76">兩輪同分同名次者一同晉級，未入圍者止於該輪。複賽重交以最後一次合規影片為準，逾期不獲接納。</text>
 <text x="241" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">個人或學校報名</text>
 <text x="241" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">填表或掃碼登記</text>
@@ -231,12 +231,12 @@
 <text x="823" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">每次參賽可抽一次</text>
 <text x="1017" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">接收學生影片</text>
 <text x="1017" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">可重新提交</text>
-<text x="241" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">管理參賽名單</text>
-<text x="241" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">匯入後須確認參賽</text>
+<text x="241" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">新增或選擇學生</text>
+<text x="241" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">確認參賽名單</text>
 <text x="435" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">比賽誦材</text>
-<text x="435" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">按組別查看篇章</text>
+<text x="435" y="649.2" text-anchor="middle" font-size="15" font-weight="400" fill="#425670">按組別及賽程彈窗預覽</text>
 <text x="629" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">初賽音頻上傳</text>
-<text x="629" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">配對學生及錄音</text>
+<text x="629" y="649.2" text-anchor="middle" font-size="15" font-weight="400" fill="#425670">配對後上傳，成功扣次</text>
 <text x="823" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">比賽成績查詢</text>
 <text x="823" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">查看本校成績</text>
 <text x="1017" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">複賽影片上傳</text>
@@ -374,7 +374,7 @@
 <text x="205" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">掃描二維碼或打開連結</text>
 <rect x="435" y="312" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>
 <text x="575" y="343.2" text-anchor="middle" font-size="21" font-weight="600" fill="#142d46">填寫報名資料</text>
-<text x="575" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">App 年級與組別互相篩選</text>
+<text x="575" y="370.9" text-anchor="middle" font-size="17" font-weight="400" fill="#425670">按是否非華語篩選年級及組別</text>
 <path d="M435 470L575 423L715 470L575 517Z" fill="#fff" stroke="#215db9" stroke-width="2.4"/>
 <text x="575" y="476.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">同一電話超過三人？</text>
 <rect x="435" y="552" width="280" height="76" rx="12" fill="#ffffff" stroke="#215db9" stroke-width="2.2"/>
@@ -813,7 +813,7 @@
 <text x="1315" y="1063.2" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff">未按時提交</text>
 <text x="1315" y="1090.9" text-anchor="middle" font-size="17" font-weight="400" fill="#ffffff">止於複賽</text>
 <rect x="60" y="1161" width="1400" height="58" rx="8" fill="#e6eef6" stroke="#a8bdd1" stroke-width="1.6"/>
-<text x="760" y="1196.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">3 月 31 日官網公布決賽名單　｜　一般組別各取首 10 名，閃亮組及飛躍組各取首 6 名。同分同名次者一同晉級，其餘止於複賽。</text>
+<text x="760" y="1196.6" text-anchor="middle" font-size="19" font-weight="600" fill="#142d46">3 月 31 日官網公布決賽名單　｜　一般組別各取首 10 名，閃亮組(SEN)及飛躍組(NCS)各取首 6 名。同分同名次者一同晉級，其餘止於複賽。</text>
 <rect x="368" y="577" width="44" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="390" y="595.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">自行</text>
 <rect x="550" y="457" width="60" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
@@ -987,4 +987,4 @@
 <text x="390" y="1075.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">否</text>
 <rect x="537" y="1117" width="76" height="26" rx="6" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="575" y="1135.5" text-anchor="middle" font-size="16" font-weight="600" fill="#47617a">指定地點</text>
-<text x="760" y="1295.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">金、銀、銅、優異獎名額依次為一般組別每組 1、2、3、4 名，閃亮組及飛躍組每組 1、1、1、3 名。另設造型、語音及台風獎。</text></g></svg>
+<text x="760" y="1295.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">金、銀、銅、優異獎名額依次為一般組別每組 1、2、3、4 名，閃亮組(SEN)及飛躍組(NCS)每組 1、1、1、3 名。另設造型、語音及台風獎。</text></g></svg>

@@ -194,7 +194,7 @@
 <text x="362.0" y="958.6" text-anchor="middle" font-size="19" font-weight="400" fill="#15324b">每組首 100 名入圍。</text>
 <rect x="537" y="923" width="965" height="59" rx="9" fill="#e9f2f9" stroke="none" stroke-width="1"/>
 <text x="635" y="958.9" text-anchor="middle" font-size="20" font-weight="600" fill="#164d79">複賽 → 決賽</text>
-<text x="1109.5" y="958.6" text-anchor="middle" font-size="19" font-weight="400" fill="#15324b">一般組別首 10 名，閃亮組及飛躍組各組首 6 名。</text>
+<text x="1109.5" y="958.6" text-anchor="middle" font-size="19" font-weight="400" fill="#15324b">一般組別首 10 名，閃亮組(SEN)及飛躍組(NCS)各組首 6 名。</text>
 <text x="760" y="1017.2" text-anchor="middle" font-size="18" font-weight="400" fill="#465f76">兩輪同分同名次者一同晉級，未入圍者止於該輪。複賽重交以最後一次合規影片為準，逾期不獲接納。</text>
 <text x="241" y="285.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">經學校報名</text>
 <text x="241" y="314.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">掃碼或由老師登記</text>
@@ -232,12 +232,12 @@
 <text x="823" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">每次參賽可抽一次</text>
 <text x="1017" y="509.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">接收學生影片</text>
 <text x="1017" y="538.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">可重新提交</text>
-<text x="241" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">管理參賽名單</text>
-<text x="241" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">匯入後須確認參賽</text>
+<text x="241" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">新增或選擇學生</text>
+<text x="241" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">確認參賽名單</text>
 <text x="435" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">比賽誦材</text>
-<text x="435" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">按組別查看篇章</text>
+<text x="435" y="649.2" text-anchor="middle" font-size="15" font-weight="400" fill="#425670">按組別及賽程彈窗預覽</text>
 <text x="629" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">初賽音頻上傳</text>
-<text x="629" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">配對學生及錄音</text>
+<text x="629" y="649.2" text-anchor="middle" font-size="15" font-weight="400" fill="#425670">配對後上傳，成功扣次</text>
 <text x="823" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">比賽成績查詢</text>
 <text x="823" y="650.2" text-anchor="middle" font-size="18" font-weight="400" fill="#425670">查看本校成績</text>
 <text x="1017" y="621.9" text-anchor="middle" font-size="20" font-weight="600" fill="#142d46">複賽影片上傳</text>
