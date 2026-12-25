@@ -18,10 +18,10 @@
     <link rel="stylesheet" href="student-improved.css?v=e4409d0d9d" />
     <link rel="stylesheet" href="student-modules.css?v=3a7c1e5d9b" />
     <link rel="stylesheet" href="student-score-report.css?v=20261203-revision-nav" />
-    <link rel="stylesheet" href="writing-report.css?v=20261225-post-card-final" />
+    <link rel="stylesheet" href="writing-report.css?v=20261225-links3" />
     <link rel="stylesheet" href="student-correction.css?v=20261203-report-2" />
     <link rel="stylesheet" href="student-tablet-fixed.css?v=20261203-fixed-2" />
-    <link rel="stylesheet" href="student-score-report-flow.css?v=20261225-post-card-final" />
+    <link rel="stylesheet" href="student-score-report-flow.css?v=20261225-links3" />
     <link rel="stylesheet" href="student-after-guidance.css?v=20261208-linear-flow" />
     <link rel="stylesheet" href="after-flow.css?v=20261123-horizontal" />
   <style>.requirement-identity.requirement-identity{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;flex-shrink:0;gap:0;margin:0 12px 0 0;padding:0 0 0 11px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#334155;font:700 12px/18px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;white-space:nowrap;cursor:default;text-decoration:none}.requirement-identity::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:28px;border-radius:2px;background:#5478e8}.requirement-identity>.requirement-label{font:400 10px/14px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:1px;color:#8793a5;cursor:default}.requirement-identity>.requirement-name{font:inherit;color:#334155;cursor:default}</style><style>.after-requirements{padding-left:20px}.after-requirements li+li{margin-top:10px}.after-requirements p{margin-top:3px}</style><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
@@ -509,9 +509,9 @@
       <li><b>R04 教師報告分層</b><p>在「學習作文報告」頂部，與「寫前指導」「作文批改報告」並列顯示「寫後指導」Tab。「寫後指導」內分為「修改後文章」與「作文批改报告（二次批改）」。在「修改後文章」中，左側顯示學生保存的最終全文，已忽略意見的原片段仍可對照；右側逐條展示原文、批改意見、修改後內容或忽略結果、已修改／已忽略狀態。左右對應片段以可見連線與點擊定位聯動。學生保存修改稿後才算完成；點選學生表格的「已完成」可直接查看「寫後指導」。未保存時顯示等待狀態。全文再編輯後的精確片段定位仍待研發確認。</p></li>
     </ol>
     <h3>學生端處理意見</h3><ol class="after-requirements">
-      <li><b>R05 報告入口</b><p>平板作文評分報告頂部並列「寫前指導／作文批改报告／寫後指導」。原評分、原稿圖片／文字與批改信息在「作文批改報告」；寫後指導分「未寫」和「已寫」兩個狀態頁。未寫顯示逐條修改入口，已寫可在「修改後文章」查看保存後全文和自己的修改記錄，並切換至「作文批改报告（二次批改）」。佳句賞析只供閱讀，不計入進度。</p></li>
+      <li><b>R05 報告入口</b><p>平板作文評分報告頂部並列「寫前指導／作文批改报告／寫後指導」。原評分、原稿圖片／文字與批改信息在「作文批改報告」；寫後指導分「未寫」和「已寫」兩個狀態頁。未寫顯示逐條修改入口，已寫可在「修改後文章」查看保存後全文和自己的修改記錄，並切換至「作文批改报告（二次批改）」。佳句賞析只供閱讀，不計入進度。平板及教師後台的首輪原稿（圖片與文字）、修改後文章和二次批改文字均以連線對應批註卡片。點選卡片或文中標記，可定位另一側的對應內容。</p></li>
       <li><b>R06 逐條處理</b><p>第 01 步完整列出所有待處理的原文與批改建議，點「開始逐條修改」進入第 02 步；第 02 步對照原文與批改建議，逐條選擇修改或忽略，處理後直接顯示下一條，不返回建議總覽。修改內容須與原文不同，忽略保留原文；全部處理且至少修改一條時直接進入全文預覽。保存最終稿前可在第 02 步切換條目重新處理。</p></li>
-      <li><b>R07 全文預覽、保存與回看</b><p>按原文順序合成逐條結果；「修改稿預覽」頁允許編輯完整文章，確認保存後進入獨立「修改稿已保存」結果頁。學生報告在「寫後指導」Tab 左右並列展示修改後全文、原文批註與逐條處理結果，與教師端讀取同一保存版本；首輪「作文批改報告」保留修改前圖片／文字與原評分。「作文批改报告（二次批改）」原型沿用首輪報告的內容和數據。保存失敗保留草稿並可重試。保存後不再開放逐條處理，從處理入口直接查看修改後文章。</p></li>
+      <li><b>R07 全文預覽、保存與回看</b><p>按原文順序合成逐條結果；「修改稿預覽」頁允許編輯完整文章，確認保存後進入獨立「修改稿已保存」結果頁。學生報告在「寫後指導」Tab 左右並列展示修改後全文、原文批註與逐條處理結果，與教師端讀取同一保存版本；首輪「作文批改報告」保留修改前圖片／文字與原評分。「作文批改报告（二次批改）」只顯示學生保存的修改稿文字，評分與批改意見沿用首輪報告數據作示例。保存失敗保留草稿並可重試。保存後不再開放逐條處理，從處理入口直接查看修改後文章。</p></li>
     </ol>
   </section>
   <section class="flow-section" id="student-after-prototype"><h2>學生寫後指導 · 交互原型</h2>
@@ -525,8 +525,8 @@
     <tr><td>R01</td><td>在「命題作文」選擇「寫後作文」，只顯示已開啟寫後指導的命題作文任務及其進度。</td><td>待驗收</td></tr>
     <tr><td>R02</td><td>開啟任務的成績概覽顯示寫後指導進度卡；關閉任務不顯示該卡。</td><td>待驗收</td></tr>
     <tr><td>R03</td><td>開啟任務的學生表格逐人顯示寫後指導狀態；關閉任務不顯示該列。</td><td>待驗收</td></tr>
-    <tr><td>R04</td><td>點選學生表格的「已完成」，單生報告直接開啟「寫後指導」；「修改後文章」顯示全文與逐條批改建議，狀態、修改內容及連線互相對應；可切換至「作文批改报告（二次批改）」查看報告示例。</td><td>待驗收</td></tr>
-    <tr><td>R05</td><td>已開啟任務完成批改後，學生可從作文評分報告進入寫後指導並查看對應意見。</td><td>待評審</td></tr>
+    <tr><td>R04</td><td>點選學生表格的「已完成」，單生報告直接開啟「寫後指導」；「修改後文章」顯示全文與逐條批改建議，狀態、修改內容及連線互相對應；可切換至「作文批改报告（二次批改）」只查看修改稿文字和報告示例。</td><td>待驗收</td></tr>
+    <tr><td>R05</td><td>已開啟任務完成批改後，學生可從作文評分報告進入寫後指導並查看對應意見。首輪原稿、修改稿和二次批改均可雙向定位批註，滾動後連線跟隨對應片段。</td><td>待評審</td></tr>
     <tr><td>R06</td><td>建議總覽只供閱讀；開始後在修改內容頁連續處理各條，保存或忽略後直接前往下一條，最後一條處理完且至少一條已修改時直接進入預覽。全部忽略則留在修改內容頁調整，佳句賞析不計入進度。</td><td>待評審</td></tr>
     <tr><td>R07</td><td>修改稿預覽頁可編輯全文；保存後進入獨立結果頁；再次點選處理入口直接打開學生報告「寫後指導」Tab，雙欄展示修改後全文與逐條處理結果，教師端讀取同一版本且原評分不變。</td><td>待評審</td></tr>
   </tbody></table></div></section>
@@ -575,9 +575,9 @@
     <script src="writing-report-essay-data.js?v=9a2d5f7c1b"></script>
     <script src="writing-report-score-data.js?v=5c7e1a9d2b"></script>
     <script src="post-guidance-store.js?v=20261225-post-card-final"></script>
-    <script src="writing-report.js?v=20261225-post-card-final"></script>
-    <script src="student-score-post-links.js?v=20261203-three-tabs"></script>
-    <script src="student-score-report.js?v=20261225-post-card-final"></script>
+    <script src="writing-report.js?v=20261225-links3"></script>
+    <script src="student-score-post-links.js?v=20261225-links3"></script>
+    <script src="student-score-report.js?v=20261225-links3"></script>
     <script src="student-after-guidance.js?v=20261208-linear-flow"></script>
     <script src="flow.js?v=20261208-linear-flow"></script>
     <script src="after-flow.js?v=20261123-horizontal"></script>

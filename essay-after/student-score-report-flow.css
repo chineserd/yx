@@ -39,3 +39,11 @@
 .student-score-report-view .writing-report-post-review {
   height: 100%;
 }
+
+.student-score-regrading-title {
+  margin: 0;
+  color: #24324a;
+  font-size: 16px;
+  line-height: 24px;
+}
+.student-score-regrading-text p { white-space: pre-line; overflow-wrap: anywhere; }

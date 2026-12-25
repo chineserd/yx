@@ -99,8 +99,8 @@
       scriptsLoaded=true;
       try{
         const backendScripts=embedded
-          ? ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./post-guidance-store.js?legacy=20261225-post-card-final','./writing-report.js?legacy=20261225-post-card-final','./writing-publish.js?legacy=20261123-after-switch','./task-management.js?legacy=20261225-post-card-final']
-          : ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./post-guidance-store.js?legacy=20261225-post-card-final','./writing-report.js?legacy=20261225-post-card-final','./writing-publish.js?legacy=20261123-after-switch','./task-management.js?legacy=20261225-post-card-final'];
+          ? ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./post-guidance-store.js?legacy=20261225-post-card-final','./student-score-post-links.js?legacy=20261225-links3','./writing-report.js?legacy=20261225-links3','./writing-publish.js?legacy=20261123-after-switch','./task-management.js?legacy=20261225-post-card-final']
+          : ['./composition-bank-data.js?legacy=20261108','./writing-report-essay-data.js?legacy=20261108','./writing-report-score-data.js?legacy=20261108','./post-guidance-store.js?legacy=20261225-post-card-final','./student-score-post-links.js?legacy=20261225-links3','./writing-report.js?legacy=20261225-links3','./writing-publish.js?legacy=20261123-after-switch','./task-management.js?legacy=20261225-post-card-final'];
         for(const src of backendScripts.map(src=>`${src}&v=20261109-report-summary-remove`))await load(src);
       }catch(error){console.error('作文写前指导后台脚本加载失败',error);}
       window.dispatchEvent(new CustomEvent('previewview',{detail:'backend'}));
