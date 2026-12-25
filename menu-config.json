@@ -152,17 +152,6 @@
           "createdAt": "2026-09-03"
         },
         {
-          "id": "LOCAL-07dff58e21e0",
-          "status": "in-progress",
-          "title": "作文比赛-后台-OMS",
-          "folderName": "作文比赛-后台-OMS",
-          "localSource": "03 评审中/中文科/作文比赛-后台-OMS",
-          "previewUrl": "./qida-essay-contest/",
-          "businessCategory": "中文科",
-          "updatedAt": "2026-12-07",
-          "createdAt": "2026-12-04"
-        },
-        {
           "id": "LOCAL-teacher-leave-20261208",
           "status": "in-progress",
           "title": "老师请假-后台-OMS",
