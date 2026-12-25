@@ -1,35 +1,51 @@
 // 学生作文报告：按任务配置展示写前指导、作文批改与写后指导入口。
 const reportText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reportPercent=(score,max)=>Math.round(score/max*100);
-const reportSectionLabels={guidance:'写前指导',grading:'作文批改报告',post:'写后指导'};
+const reportSectionLabels={guidance:'寫前指導',grading:'作文批改报告',post:'寫後指導'};
 const reportGenreLabel=value=>['記敍文','記敘文','記敘抒情','记叙文'].includes(value)?'記敍抒情':['議論文','议论文'].includes(value)?'論說文':value;
-// 寫後結果讀取學生端保存的同一版本；未提交時顯示等待狀態。
-let postGuidanceDecisions=[];
+// 寫後結果以最終保存的全文及逐條記錄為準。
 function postGuidanceEssayMarkup(paragraphs,decisions){
  return paragraphs.map(paragraph=>{
-  const anchors=decisions.map((item,index)=>({item,index,start:paragraph.indexOf(item.status==='modified'?item.revised:item.anchor)})).filter(entry=>entry.start>=0).sort((a,b)=>a.start-b.start);
+  const anchors=decisions.map((item,index)=>{
+   const shown=item.status==='modified'?item.revised:item.anchor;
+   return {item,index,shown,start:shown?paragraph.indexOf(shown):-1};
+  }).filter(entry=>entry.start>=0).sort((a,b)=>a.start-b.start);
   let position=0,content='';
-  for(const {item,index,start} of anchors){
+  for(const {item,index,shown,start} of anchors){
    if(start<position)continue;
    content+=reportText(paragraph.slice(position,start));
-   const shown=item.status==='modified'?item.revised:item.anchor;
    content+=`<span role="button" tabindex="0" class="writing-report-post-mark ${item.status}" data-post-mark="${index}" aria-label="第 ${index+1} 條意見，${item.status==='modified'?'已修改':'已忽略'}">${reportText(shown)}<sup>${index+1}</sup></span>`;
    position=start+shown.length;
   }
   return `<p>${content+reportText(paragraph.slice(position))}</p>`;
  }).join('');
 }
+function writingPostTabsMarkup(selected='revision'){
+ return `<nav class="writing-report-post-tabs" role="group" aria-label="寫後指導內容">${[
+  ['revision','修改後文章'],['regrading','作文批改报告（二次批改）']
+ ].map(([key,label])=>`<button type="button" data-post-tab="${key}" aria-pressed="${selected===key}">${label}</button>`).join('')}</nav>`;
+}
 function postGuidanceMarkup(result){
- const saved=window.PostGuidanceStore?.load(result.id);
- if(!saved?.saved){postGuidanceDecisions=[];return '<div class="writing-report-guidance-empty">學生尚未保存修改後文章。完成寫後指導後，這裡顯示同一版本的全文與逐條處理記錄。</div>';}
- postGuidanceDecisions=window.PostGuidanceStore.notes().map(note=>({noteIndex:note.index,status:saved.decisions[note.index]?.status||'ignored',anchor:note.anchor,revised:saved.decisions[note.index]?.text||''}));
- const changed=postGuidanceDecisions.filter(item=>item.status==='modified').length;
- const ignored=postGuidanceDecisions.length-changed;
- const notes=postGuidanceDecisions.map((item,index)=>{
-  const note=essayData.notes[item.noteIndex];
-  return `<button type="button" class="writing-report-post-note" data-post-select="${index}" aria-pressed="false"><span class="writing-report-post-note-head"><span class="writing-report-post-number">${index+1}</span><span class="writing-report-post-note-title"><b>${reportText(note.category)}</b><small>原文批註</small></span><span class="writing-report-post-status ${item.status}">${item.status==='modified'?'已修改':'已忽略'}</span></span><span class="writing-report-post-note-body"><span><b>原文</b>${reportText(item.anchor)}</span><span><b>批改意見</b>${reportText(note.comment)}</span><span><b>${item.status==='modified'?'逐條修改內容':'學生處理'}</b>${item.status==='modified'?reportText(item.revised):'忽略此條意見，原文保留'}</span></span></button>`;
+ const store=window.PostGuidanceStore;
+ const saved=result.compactStudent?store?.load(result.id):result.postRevision;
+ if(!saved?.saved||!saved.previewText?.trim()){
+  return '<div class="writing-report-guidance-empty writing-report-post-empty"><h3>寫後指導尚未完成</h3><p>學生保存修改稿後，便可在此查看全文和逐條修改記錄。</p><button type="button" data-post-open-grading>查看作文批改報告</button></div>';
+ }
+ const forStudent=Boolean(result.compactStudent);
+ const decisions=(saved.notes||store.notes()).flatMap(note=>{
+  const decision=saved.decisions[note.index];
+  if(!['modified','ignored'].includes(decision?.status))return [];
+  return [{...note,status:decision.status,revised:decision.text||''}];
+ });
+ const changed=decisions.filter(item=>item.status==='modified').length;
+ const notes=decisions.map((item,index)=>{
+  const modified=item.status==='modified';
+  const dispositionLabel=modified?(forStudent?'我的修改':'修改後內容'):(forStudent?'我的選擇':'處理結果');
+  const disposition=modified?item.revised:(forStudent?'我略過了這條建議。':'已忽略這條建議。');
+  return `<button type="button" class="writing-report-post-note" data-post-select="${index}" aria-pressed="false"><span class="writing-report-post-note-head"><span class="writing-report-post-number">${String(index+1).padStart(2,'0')}</span><span class="writing-report-post-note-type">優化建議</span><span class="writing-report-post-note-category">${reportText(item.category)}</span><span class="writing-report-post-status ${item.status}">${modified?'已修改':'已忽略'}</span></span><span class="writing-report-post-note-body"><span class="writing-report-post-quote"><b>原文</b>${reportText(item.anchor)}</span><span><b>批改建議</b>${reportText(item.comment)}</span><span><b>${dispositionLabel}</b>${reportText(disposition)}</span></span></button>`;
  }).join('');
- return `<div class="writing-report-post-workspace"><svg class="writing-report-post-links" aria-hidden="true"></svg><section class="writing-report-post-essay" aria-label="修改後文章"><div class="writing-report-post-heading"><div><h3>修改後文章</h3>${result.compactStudent ? '' : '<p>學生保存的最終全文；原作文評分不變。</p>'}</div><span>已修改 ${changed} 條 · 已忽略 ${ignored} 條</span></div><div class="writing-report-post-essay-text">${postGuidanceEssayMarkup(saved.previewText.split(/\n\s*\n/),postGuidanceDecisions)}</div><footer class="writing-report-post-legend"><span><i class="modified"></i>已修改片段</span><span><i class="ignored"></i>保留原文</span><span>最終全文調整後，部分原文定位可能變動</span></footer></section><aside class="writing-report-post-review" aria-label="批改意見與學生處理"><div class="writing-report-post-heading"><div><h3>批改信息與學生處理</h3>${result.compactStudent ? '' : `<p>共 ${postGuidanceDecisions.length} 條意見 · 與學生端同一版本</p>`}</div></div><div class="writing-report-post-notes">${notes}</div></aside></div>`;
+ const title=forStudent?'我的修改記錄':'批改建議與修改記錄';
+ return `<div class="writing-report-post-workspace"><svg class="writing-report-post-links" aria-hidden="true"></svg><section class="writing-report-post-essay" aria-label="修改後文章"><div class="writing-report-post-heading"><div><h3>修改後文章</h3>${forStudent?'':'<p>學生保存的全文</p>'}</div><span>已修改 ${changed} 條 · 已忽略 ${decisions.length-changed} 條</span></div><div class="writing-report-post-essay-text">${postGuidanceEssayMarkup(saved.previewText.split(/\n\s*\n/),decisions)}</div><footer class="writing-report-post-legend"><span><i class="modified"></i>已修改片段</span><span><i class="ignored"></i>保留原文</span></footer></section><aside class="writing-report-post-review" aria-label="${title}"><div class="writing-report-post-heading"><div><h3>${title}</h3>${forStudent?'':`<p>共 ${decisions.length} 條建議；點選卡片可查看對應片段。</p>`}</div></div><div class="writing-report-post-notes">${notes}</div></aside></div>`;
 }
 const reportGuidanceSteps=result=>[
  {title:'審題立意',label:reportGenreLabel(result.genre)||'命題作文',body:[result.stance,result.keywords,result.thesis].filter(Boolean)},
@@ -62,7 +78,7 @@ function writingReportMarkup(result,initialSection,essay,scores,gradingOnly){
  const scoreRows=scores.dimensions.map(item=>`<article class="writing-report-score-row"><div class="writing-report-score-heading"><b>${reportText(item.label)}</b><span><strong>${item.score}</strong> / ${item.max}</span><button type="button" data-report-score="${scores.dimensions.indexOf(item)}" aria-expanded="false" aria-label="${reportText(item.label)}評語">⌄</button></div><div class="writing-report-score-track"><i style="width:${reportPercent(item.score,item.max)}%"></i></div><p hidden>${reportText(item.comment)}</p></article>`).join('');
  const activeClass=name=>activeSection===name?'active':'';
  const hidden=name=>activeSection===name?'':' hidden';
- return `<div class="writing-report-shell"><header class="writing-report-header"><div class="writing-report-heading-main"><a class="writing-report-back" href="#/backend/tasks/${encodeURIComponent(result.taskId||'T001')}?section=students" aria-label="返回學生答題情況" title="返回學生答題情況">←</a><div><h2>學習作文報告</h2><p><span>命題作文</span>《${reportText(result.topicTitle||essay.essayTitle)}》</p></div></div><div class="writing-report-header-actions"><span>提交編號：${reportText(result.id)}</span><button type="button" class="admin-button" hidden data-report-print>打印報告</button></div></header><nav class="writing-report-section-tabs" role="tablist" aria-label="學習作文報告內容"><button type="button" class="${activeClass('guidance')}" data-report-section="guidance" role="tab" aria-selected="${activeSection==='guidance'}">${reportSectionLabels.guidance}</button><button type="button" class="${activeClass('grading')}" data-report-section="grading" role="tab" aria-selected="${activeSection==='grading'}">${reportSectionLabels.grading}</button><button type="button" class="${activeClass('post')}" data-report-section="post" role="tab" aria-selected="${activeSection==='post'}">${reportSectionLabels.post}</button></nav><section class="writing-report-section-pane writing-report-guidance-view" data-report-section-pane="guidance"${hidden('guidance')}>${result.guidanceEnabled?guidanceCardsMarkup(result):'<div class="writing-report-guidance-empty">此任務未開啟寫前指導，暫無寫前指導內容。</div>'}</section><section class="writing-report-section-pane" data-report-section-pane="grading"${hidden('grading')}><div class="writing-report-workspace"><section class="writing-report-original"><div class="writing-report-toolbar"><div class="writing-report-segmented" role="tablist" aria-label="作文版本"><button type="button" role="tab" aria-selected="true" class="selected" data-report-view="image">▧ 圖片</button><button type="button" role="tab" aria-selected="false" data-report-view="text">▤ 文字</button></div>${essay.wordCount!=null || essay.typoCount!=null ? `<div class="writing-report-counts" data-report-counts>${essay.wordCount!=null?`總字數 <b>${reportText(essay.wordCount)}</b> 字`:''}${essay.wordCount!=null && essay.typoCount!=null?' <i>｜</i> ':''}${essay.typoCount!=null?`疑似錯別字 <strong>${reportText(essay.typoCount)}</strong> 字`:''}</div>`:''}</div><div class="writing-report-pages" data-report-pages>${(essay.pages.length ? essay.pages.map((page,index)=>reportPageMarkup(page,index,essay)).join('') : '<p class="writing-report-empty">暫無原稿</p>')}</div><article class="writing-report-text" hidden data-report-text>${(essay.paragraphs.length ? essay.paragraphs.map(p=>`<p>${reportText(p)}</p>`).join('') : '<p class="writing-report-empty">暫無作文文字</p>')}</article><footer class="writing-report-legend"><span>ⓘ 點擊原文標記可查看批註</span><span><i class="legend-praise"></i>佳句賞析 <i class="legend-correction"></i>優化建議${essay.pages.some(page=>page.typos?.length)?' <i class="legend-typo"></i>疑似錯別字':''}</span></footer></section><aside class="writing-report-review"><div class="writing-report-review-tabs" role="tablist" aria-label="作文批改報告內容"><button type="button" class="active" data-report-pane="score" role="tab" aria-selected="true">評分與評語</button><button type="button" data-report-pane="notes" role="tab" aria-selected="false">批改信息</button></div><section class="writing-report-score-pane" data-report-score-pane><div class="writing-report-summary"><div class="writing-report-summary-copy"><h3>總評</h3><p class="writing-report-overall">${reportText(overall)}</p></div><div class="writing-report-total" aria-label="作文總評 ${total} 分"><div><strong>${total}</strong><small>/100</small></div><b>等級：5</b></div></div><div class="writing-report-score-list">${scoreRows}</div><section class="writing-report-insights"><h3>整體優點</h3><ul>${scores.strengths.map(item=>`<li>${reportText(item)}</li>`).join('')}</ul></section><section class="writing-report-insights"><h3>整體改善建議</h3><ol>${scores.suggestions.map(item=>`<li>${reportText(item)}</li>`).join('')}</ol></section></section><section class="writing-report-notes-pane" data-report-notes-pane hidden><p class="writing-report-note-count">${essay.notes.length ? `共 ${essay.notes.length} 條批改 · 原文與評語雙向聯動` : '暫無批註'}</p>${essay.notes.map(reportNoteMarkup).join('')}</section></aside></div></section><section class="writing-report-section-pane writing-report-post-view" data-report-section-pane="post"${hidden('post')}>${gradingOnly?'':postGuidanceMarkup(result)}</section></div>`;
+ return `<div class="writing-report-shell"><header class="writing-report-header"><div class="writing-report-heading-main"><a class="writing-report-back" href="#/backend/tasks/${encodeURIComponent(result.taskId||'T001')}?section=students" aria-label="返回學生答題情況" title="返回學生答題情況">←</a><div><h2>學習作文報告</h2><p><span>命題作文</span>《${reportText(result.topicTitle||essay.essayTitle)}》</p></div></div><div class="writing-report-header-actions"><span>提交編號：${reportText(result.id)}</span><button type="button" class="admin-button" hidden data-report-print>打印報告</button></div></header><nav class="writing-report-section-tabs" role="tablist" aria-label="學習作文報告內容"><button type="button" class="${activeClass('guidance')}" data-report-section="guidance" role="tab" aria-selected="${activeSection==='guidance'}">${reportSectionLabels.guidance}</button><button type="button" class="${activeClass('grading')}" data-report-section="grading" role="tab" aria-selected="${activeSection==='grading'}">${reportSectionLabels.grading}</button><button type="button" class="${activeClass('post')}" data-report-section="post" role="tab" aria-selected="${activeSection==='post'}">${reportSectionLabels.post}</button></nav><section class="writing-report-section-pane writing-report-guidance-view" data-report-section-pane="guidance"${hidden('guidance')}>${result.guidanceEnabled?guidanceCardsMarkup(result):'<div class="writing-report-guidance-empty">此任務未開啟寫前指導，暫無寫前指導內容。</div>'}</section><section class="writing-report-section-pane" data-report-section-pane="grading"${hidden('grading')}><div class="writing-report-workspace"><section class="writing-report-original"><div class="writing-report-toolbar"><div class="writing-report-segmented" role="tablist" aria-label="作文版本"><button type="button" role="tab" aria-selected="true" class="selected" data-report-view="image">▧ 圖片</button><button type="button" role="tab" aria-selected="false" data-report-view="text">▤ 文字</button></div>${essay.wordCount!=null || essay.typoCount!=null ? `<div class="writing-report-counts" data-report-counts>${essay.wordCount!=null?`總字數 <b>${reportText(essay.wordCount)}</b> 字`:''}${essay.wordCount!=null && essay.typoCount!=null?' <i>｜</i> ':''}${essay.typoCount!=null?`疑似錯別字 <strong>${reportText(essay.typoCount)}</strong> 字`:''}</div>`:''}</div><div class="writing-report-pages" data-report-pages>${(essay.pages.length ? essay.pages.map((page,index)=>reportPageMarkup(page,index,essay)).join('') : '<p class="writing-report-empty">暫無原稿</p>')}</div><article class="writing-report-text" hidden data-report-text>${(essay.paragraphs.length ? essay.paragraphs.map(p=>`<p>${reportText(p)}</p>`).join('') : '<p class="writing-report-empty">暫無作文文字</p>')}</article><footer class="writing-report-legend"><span>ⓘ 點擊原文標記可查看批註</span><span><i class="legend-praise"></i>佳句賞析 <i class="legend-correction"></i>優化建議${essay.pages.some(page=>page.typos?.length)?' <i class="legend-typo"></i>疑似錯別字':''}</span></footer></section><aside class="writing-report-review"><div class="writing-report-review-tabs" role="tablist" aria-label="作文批改報告內容"><button type="button" class="active" data-report-pane="score" role="tab" aria-selected="true">評分與評語</button><button type="button" data-report-pane="notes" role="tab" aria-selected="false">批改信息</button></div><section class="writing-report-score-pane" data-report-score-pane><div class="writing-report-summary"><div class="writing-report-summary-copy"><h3>總評</h3><p class="writing-report-overall">${reportText(overall)}</p></div><div class="writing-report-total" aria-label="作文總評 ${total} 分"><div><strong>${total}</strong><small>/100</small></div><b>等級：5</b></div></div><div class="writing-report-score-list">${scoreRows}</div><section class="writing-report-insights"><h3>整體優點</h3><ul>${scores.strengths.map(item=>`<li>${reportText(item)}</li>`).join('')}</ul></section><section class="writing-report-insights"><h3>整體改善建議</h3><ol>${scores.suggestions.map(item=>`<li>${reportText(item)}</li>`).join('')}</ol></section></section><section class="writing-report-notes-pane" data-report-notes-pane hidden><p class="writing-report-note-count">${essay.notes.length ? `共 ${essay.notes.length} 條批改 · 原文與評語雙向聯動` : '暫無批註'}</p>${essay.notes.map(reportNoteMarkup).join('')}</section></aside></div></section><section class="writing-report-section-pane writing-report-post-view" data-report-section-pane="post"${hidden('post')}>${gradingOnly?'':result.postRevision?`${writingPostTabsMarkup()}<div data-post-revision>${postGuidanceMarkup(result)}</div><div data-post-regrading hidden></div>`:postGuidanceMarkup(result)}</section></div>`;
 }
 function renderWritingReport(student,result,initialSection='guidance',options={}){
  const panel=options.panel??document.getElementById('studentWritingReport');
@@ -154,6 +170,47 @@ function renderWritingReport(student,result,initialSection='guidance',options={}
  panel.querySelectorAll('[data-post-select]').forEach(button=>button.addEventListener('click',()=>selectPostDecision(button.dataset.postSelect,'note')));
  panel.querySelectorAll('[data-post-mark]').forEach(button=>{button.addEventListener('click',()=>selectPostDecision(button.dataset.postMark,'essay'));button.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPostDecision(button.dataset.postMark,'essay');}});});
  const workspace=panel.querySelector('.writing-report-post-workspace');
+ const postTabs=[...panel.querySelectorAll('[data-post-tab]')];
+ const gradingWorkspace=gradingPane?.querySelector('.writing-report-workspace');
+ const regradingPane=panel.querySelector('[data-post-regrading]');
+ let postTab=new URLSearchParams(location.hash.split('?')[1]).get('postTab')==='regrading'?'regrading':'revision';
+ function syncPostTab(section){
+  if(!regradingPane)return;
+  const secondary=section==='post'&&postTab==='regrading';
+  postTabs.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.postTab===postTab)));
+  panel.querySelector('[data-post-revision]').hidden=secondary;
+  regradingPane.hidden=!secondary;
+  const target=secondary?regradingPane:gradingPane;
+  if(gradingWorkspace.parentElement!==target)target.append(gradingWorkspace);
+  scoreRows.forEach(row=>{row.querySelector('input').readOnly=secondary||readOnly;});
+  overallParagraph.hidden=!secondary&&!overallEditor.hidden&&overallEdit.hidden;
+  if(secondary){overallEditor.hidden=true;overallEdit.hidden=true;}
+  else if(overallEditor.hidden)overallEdit.hidden=readOnly;
+ }
+ function setSectionLocation(section){
+  const [route,search]=location.hash.split('?');
+  const params=new URLSearchParams(search);
+  params.set('tab',section);
+  if(section==='post'&&postTab==='regrading')params.set('postTab',postTab);
+  else params.delete('postTab');
+  history.replaceState(history.state,'',`${route}?${params}`);
+  panel.querySelectorAll('[data-report-nav]').forEach(nav=>{
+   if(!nav.dataset.reportNav)return;
+   const [target,query]=nav.dataset.reportNav.split('?');
+   const navParams=new URLSearchParams(query);
+   navParams.set('tab',section);
+   if(section==='post'&&postTab==='regrading')navParams.set('postTab',postTab);
+   else navParams.delete('postTab');
+   nav.dataset.reportNav=`${target}?${navParams}`;
+  });
+ }
+ postTabs.forEach(button=>button.addEventListener('click',()=>{
+  postTab=button.dataset.postTab;
+  syncPostTab('post');
+  setSectionLocation('post');
+  schedulePostLinks();
+ }));
+ syncPostTab(activeSection);
  const links=workspace?.querySelector('.writing-report-post-links');
  const scrollers=[panel.querySelector('.writing-report-post-essay-text'),panel.querySelector('.writing-report-post-notes')].filter(Boolean);
  let linkFrame=0;
@@ -163,8 +220,9 @@ function renderWritingReport(student,result,initialSection='guidance',options={}
   const bounds=workspace.getBoundingClientRect(),width=bounds.width,height=bounds.height;
   links.setAttribute('viewBox',`0 0 ${width} ${height}`);
   const paths=[];
-  postGuidanceDecisions.forEach((_,index)=>{
-   const mark=panel.querySelector(`[data-post-mark="${index}"]`),note=panel.querySelector(`[data-post-select="${index}"]`);
+  panel.querySelectorAll('[data-post-select]').forEach(note=>{
+   const index=note.dataset.postSelect;
+   const mark=panel.querySelector(`[data-post-mark="${index}"]`);
    if(!mark||!note)return;
    const a=mark.getBoundingClientRect(),b=note.getBoundingClientRect();
    const leftView=scrollers[0].getBoundingClientRect(),rightView=scrollers[1].getBoundingClientRect();
@@ -186,12 +244,20 @@ function renderWritingReport(student,result,initialSection='guidance',options={}
  if(postResizeObserver)postResizeObserver.observe(workspace);
  panel._postLinkCleanup=()=>{if(linkFrame)cancelAnimationFrame(linkFrame);scrollers.forEach(item=>item.removeEventListener('scroll',schedulePostLinks));window.removeEventListener('resize',schedulePostLinks);postResizeObserver?.disconnect();};
  if(workspace)schedulePostLinks();
+ if(!gradingOnly&&activeSection==='post')setSectionLocation(activeSection);
+ panel.querySelector('[data-post-open-grading]')?.addEventListener('click',()=>{
+  const gradingTab=panel.querySelector('[data-report-section="grading"]');
+  gradingTab?.click();
+  gradingTab?.focus();
+ });
  panel.querySelector('[data-report-print]')?.addEventListener('click',()=>window.print());
  panel.querySelectorAll('[data-report-section]').forEach(button=>button.addEventListener('click',()=>{
   const section=button.dataset.reportSection;
   panel.querySelectorAll('[data-report-section]').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-selected',String(selected));});
   panel.querySelectorAll('[data-report-section-pane]').forEach(item=>{item.hidden=item.dataset.reportSectionPane!==section;});
   syncSectionActions(section);
+  syncPostTab(section);
+  setSectionLocation(section);
   if(section==='post')schedulePostLinks();
  }));
  panel.querySelectorAll('[data-report-view]').forEach(button=>button.addEventListener('click',()=>{

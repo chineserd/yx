@@ -199,3 +199,32 @@
 .task-management-table{min-width:1470px}
 .task-management-table .task-post-list-column{min-width:116px}
 .task-post-list-progress{display:block;margin-top:4px;color:#596b83;font-size:12px;font-variant-numeric:tabular-nums}
+
+.task-essay-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+}
+.task-essay-filters[hidden] { display: none; }
+.task-essay-filters button {
+  padding: 4px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  background: #fff;
+  color: #344258;
+  font: 14px/22px var(--font-sans);
+  cursor: pointer;
+}
+.task-essay-filters button:hover,
+.task-essay-filters button[aria-pressed="true"] {
+  border-color: #2365f6;
+  background: #edf3ff;
+  color: #174bba;
+}
+.task-post-completed:hover { text-decoration: underline; }
+.task-post-completed:focus-visible,
+.task-essay-filters button:focus-visible {
+  outline: 2px solid #2365f6;
+  outline-offset: 2px;
+}

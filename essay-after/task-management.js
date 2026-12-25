@@ -4,6 +4,7 @@
  const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const seedTasks=[
   {id:'T001',type:'essay',title:'《我最喜歡的故事人物》',className:'2A',grade:'S2',total:30,submit:'20 / 30',completionSubmitted:8,completionTotal:8,guidanceEnabled:true,guidance:'18 / 30',postGuidanceEnabled:true,postGuidance:'12 / 30',average:'51.8',highest:'65',grading:'15 / 20',start:'2026-10-16',end:'2026-10-28',passRate:'25.0%'},
+  {id:'T1798194990626',type:'essay',title:'《我的一天》',className:'2A',grade:'S2',total:30,submit:'20 / 30',guidanceEnabled:false,postGuidanceEnabled:true,average:'51.8',highest:'65',grading:'15 / 20',start:'2026-12-25',end:'2027-01-08',passRate:'25.0%'},
   {id:'T002',type:'essay',title:'《窗》',className:'2B',grade:'S2',total:30,submit:'20 / 30',completionSubmitted:8,completionTotal:8,guidanceEnabled:true,guidance:'18 / 30',average:'51.8',highest:'65',grading:'15 / 20',start:'2026-10-21',end:'2026-10-28',passRate:'25.0%'}
  ];
  const withDemoData=item=>{
@@ -12,15 +13,21 @@
   const guidanceEnabled=Boolean(item.guidanceEnabled);
   return {...item,demoPreview:true,guidanceEnabled,guidanceSubmissionRequired:item.uploadMethod==='teacher'?false:Boolean(item.guidanceSubmissionRequired),submit:`${submitted} / ${total}`,guidance:guidanceEnabled?`${guided} / ${total}`:'未开始',postGuidance:item.postGuidanceEnabled?`${Math.min(12,total)} / ${total}`:'未开始',grading:`${graded} / ${submitted}`,average:'51.8',highest:'65',passRate:'25.0%'};
  };
- const savedExamplePost=()=>Boolean(window.PostGuidanceStore?.load('W001')?.saved);
+ const revisionFor=(task,writingId)=>window.PostGuidanceStore?.teacherRevision(task,writingId)??null;
+ const studentCode=index=>`S${String(index+1).padStart(2,'0')}`;
+ const writingCode=index=>`W${String(index+1).padStart(3,'0')}`;
+ const postCompletionCount=task=>{
+  const gradedCount=Number.parseInt(String(task.grading).split('/')[0],10)||0;
+  return students.slice(0,Math.min(task.total||30,gradedCount)).filter((_,index)=>revisionFor(task,writingCode(index))).length;
+ };
  const taskStorageKey='postWritingGuideTasksV1';
  let tasks=(()=>{
   try{
    const saved=JSON.parse(localStorage.getItem(taskStorageKey));
    if(!Array.isArray(saved))return [...seedTasks];
-   const seedIds=new Set(seedTasks.map(item=>item.id));
+   const seedIds=new Set(seedTasks.filter(item=>item.id!=='T1798194990626').map(item=>item.id));
    const published=saved.filter(item=>item&&typeof item.id==='string'&&!seedIds.has(item.id)).map(withDemoData);
-   return [...published,...seedTasks];
+   return [...published,...seedTasks.filter(seed=>!published.some(task=>task.id===seed.id))];
   }catch(error){return [...seedTasks];}
  })();
  const saveTasks=()=>{try{localStorage.setItem(taskStorageKey,JSON.stringify(tasks));}catch(error){/* 原型预览可在禁用存储时继续使用内存数据 */}};
@@ -47,7 +54,7 @@
    `先把${event}讲清楚，再写${change}；修改时检查是否切题、事例是否具体、段落是否连贯。`
   ];
  };
-  let query='',filter='all',classFilter='',gradeFilter='',statusFilter='',studentQuery='',activeTask=null;
+  let query='',filter='all',essayFilter='all',classFilter='',gradeFilter='',statusFilter='',studentQuery='',activeTask=null;
  window.addEventListener('writing-task-created',event=>{
   const task=event.detail;
   if(!task?.id)return;
@@ -55,7 +62,7 @@
   saveTasks();
   if(location.hash==='#/backend/tasks')renderList();
  });
- const script=document.createElement('link');script.rel='stylesheet';script.href='task-management.css?v=20261123-post-tabs-flow';document.head.appendChild(script);
+ const script=document.createElement('link');script.rel='stylesheet';script.href='task-management.css?v=20261225-post-report';document.head.appendChild(script);
  function addMenu(){
   const nav=document.getElementById('writingMenuItems');
   if(nav&&!nav.querySelector('[data-task-management]'))nav.insertAdjacentHTML('beforeend','<a class="admin-menu-static" data-task-management href="#/backend/tasks" title="任務管理"><span class="admin-menu-icon" aria-hidden="true">▦</span><span class="admin-menu-label">任務管理</span></a>');
@@ -100,7 +107,7 @@
  }
  function addTaskPanels(){
   if(document.getElementById('writingTaskManagementList'))return;
-  const list=document.createElement('section');list.id='writingTaskManagementList';list.className='admin-card task-management-card';list.hidden=true;list.innerHTML='<div class="admin-list-heading"><div><h2>任务管理</h2><span class="admin-caption">查看命题作文任务、作文提交进度与作文报告</span></div><a class="admin-button primary" href="#/backend/publish-essay">＋ 发布新任务</a></div><form class="learning-filters task-management-filters" id="taskManagementSearchForm" role="search"><label class="sr-only" for="taskManagementSearch">搜索任务</label><input id="taskManagementSearch" placeholder="搜索任务..." type="search" autocomplete="off"><select id="taskManagementClassFilter" aria-label="班级／小组"><option value="">所有班级／小组</option></select><select id="taskManagementGradeFilter" aria-label="年级"><option value="">所有年级</option></select><select id="taskManagementStatusFilter" aria-label="任务状态"><option value="">所有状态</option><option value="进行中">进行中</option><option value="已结束">已结束</option><option value="待上传">待上传</option></select><button class="admin-button primary" type="submit">查询</button><button class="admin-button" id="taskManagementReset" type="button">重置</button></form><div class="task-management-tabs" role="tablist" aria-label="任务类型"><button type="button" class="task-management-tab is-active" data-task-filter="all">全部任务</button><button type="button" class="task-management-tab" data-task-filter="practice">专项练习</button><button type="button" class="task-management-tab" data-task-filter="reading">阅读理解</button><button type="button" class="task-management-tab" data-task-filter="essay">命题作文</button><button type="button" class="task-management-tab" data-task-filter="post">写后作文</button></div><div class="table-scroll task-management-table-scroll" tabindex="0" role="region" aria-label="任务列表"><table class="learning-table task-management-table"><thead><tr><th class="task-name-column">任务名称</th><th>作文提交进度</th><th class="task-post-list-column"><span class="task-student-requirement-tag">需求</span>写后指导</th><th>类型</th><th>班级／小组</th><th>年级</th><th>开始时间</th><th>截止时间</th><th>平均分</th><th>最高得分</th><th class="action-cell task-action-column">操作</th></tr></thead><tbody id="taskManagementRows"></tbody></table></div><div class="admin-table-footer"><span id="taskManagementCount"></span><span>进入任务详情查看指导进度、学生答题情况和作文报告</span></div></section>';
+  const list=document.createElement('section');list.id='writingTaskManagementList';list.className='admin-card task-management-card';list.hidden=true;list.innerHTML='<div class="admin-list-heading"><div><h2>任务管理</h2><span class="admin-caption">查看命题作文任务、作文提交进度与作文报告</span></div><a class="admin-button primary" href="#/backend/publish-essay">＋ 发布新任务</a></div><form class="learning-filters task-management-filters" id="taskManagementSearchForm" role="search"><label class="sr-only" for="taskManagementSearch">搜索任务</label><input id="taskManagementSearch" placeholder="搜索任务..." type="search" autocomplete="off"><select id="taskManagementClassFilter" aria-label="班级／小组"><option value="">所有班级／小组</option></select><select id="taskManagementGradeFilter" aria-label="年级"><option value="">所有年级</option></select><select id="taskManagementStatusFilter" aria-label="任务状态"><option value="">所有状态</option><option value="进行中">进行中</option><option value="已结束">已结束</option><option value="待上传">待上传</option></select><button class="admin-button primary" type="submit">查询</button><button class="admin-button" id="taskManagementReset" type="button">重置</button></form><div class="task-management-tabs" role="group" aria-label="任務類型"><button type="button" class="task-management-tab is-active" data-task-filter="all">全部任務</button><button type="button" class="task-management-tab" data-task-filter="practice">專項練習</button><button type="button" class="task-management-tab" data-task-filter="reading">閱讀理解</button><button type="button" class="task-management-tab" data-task-filter="essay">命題作文</button></div><div class="task-essay-filters" role="group" aria-label="命題作文篩選" hidden><button type="button" data-essay-filter="all" aria-pressed="true">全部命題作文</button><button type="button" data-essay-filter="post" aria-pressed="false">寫後作文</button></div><div class="table-scroll task-management-table-scroll" tabindex="0" role="region" aria-label="任务列表"><table class="learning-table task-management-table"><thead><tr><th class="task-name-column">任务名称</th><th>作文提交进度</th><th class="task-post-list-column"><span class="task-student-requirement-tag">需求</span>寫後指導</th><th>類型</th><th>班级／小组</th><th>年级</th><th>开始时间</th><th>截止时间</th><th>平均分</th><th>最高得分</th><th class="action-cell task-action-column">操作</th></tr></thead><tbody id="taskManagementRows"></tbody></table></div><div class="admin-table-footer"><span id="taskManagementCount"></span><span>进入任务详情查看指导进度、学生答题情况和作文报告</span></div></section>';
   ['className','grade'].forEach(key=>{const select=list.querySelector(key==='className'?'#taskManagementClassFilter':'#taskManagementGradeFilter');[...new Set(tasks.map(item=>item[key]).filter(Boolean))].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option);});});
   const detail=document.createElement('section');detail.id='writingTaskManagementDetail';detail.className='admin-card task-management-card';detail.hidden=true;detail.innerHTML='<div class="task-management-detail-heading"><div class="task-detail-heading-main"><a class="task-detail-back" href="#/backend/tasks" aria-label="返回任务列表">←</a><div class="task-detail-heading-copy"><h2 id="taskManagementTitle"></h2><p class="admin-caption" data-task-meta>2026-10-16　|　2A (30人)</p></div></div><div class="task-management-actions"><button type="button" class="admin-button primary">成绩公布　未公布</button><button type="button" class="admin-button">刷新</button><button type="button" class="admin-button">导出成绩表</button></div></div><div class="task-management-section-heading"><h3>成绩概览</h3></div><div class="task-management-pane" data-task-pane="overview"><div class="task-management-stat-grid"><article><span>平均分</span><strong data-task-average>51.8</strong></article><article><span>最高分</span><strong class="green" data-task-highest>65</strong></article><article><span>完成率</span><strong data-task-completion>100.0%</strong><small data-task-completion-note>8 / 8 人</small></article><article><span>写前指导完成</span><strong class="purple" data-task-guidance-stat>18 / 30</strong><small data-task-guidance-note>已完成 18 人</small></article></div></div><div class="task-management-pane task-management-students" data-task-pane="students"><div class="task-student-toolbar"><div class="task-student-statuses"><button type="button" class="task-management-pill is-selected">全班 8 人</button><button type="button" class="task-management-pill gray">未导入 0 人</button><button type="button" class="task-management-pill blue">批改中 0 人</button><button type="button" class="task-management-pill green">已批改 8 人</button></div><div class="task-student-actions"><button type="button" class="admin-button">刷新</button><button type="button" class="admin-button primary">查看成绩 <span>8人</span></button></div><form class="task-student-search" id="taskStudentSearchForm" role="search"><label class="sr-only" for="taskStudentSearch">搜索班級編號／姓名</label><input id="taskStudentSearch" placeholder="搜尋班級編號／姓名" type="search" autocomplete="off"><button class="admin-button" id="taskStudentReset" type="button">重置</button></form></div><p class="task-demo-note">以下学生记录为原型模拟数据</p><div class="table-scroll task-student-table-scroll"><table class="learning-table task-student-table"><thead><tr><th>排名</th><th>班級編號</th><th>姓名</th><th>写前指导</th><th>作文内容</th><th>得分</th><th>提交时间</th><th>完成用时</th><th>提交情况</th><th>批改状态</th><th class="action-cell">操作</th></tr></thead><tbody id="taskManagementStudentRows"></tbody></table></div></div><div class="task-management-pane" data-task-pane="report" hidden><div class="task-management-report-grid"><a class="task-management-report-card" href="#/backend/report"><strong>写前指导</strong><span>查看学生本次写前指导内容</span></a><a class="task-management-report-card" href="#/backend/student/S01/result/W001/report?tab=grading"><strong>作文批改</strong><span>图片／文字　进入作文报告</span></a></div></div>';
   const studentPane=detail.querySelector('[data-task-pane="students"]');
@@ -113,7 +120,7 @@
   studentPane.querySelector('.task-student-toolbar')?.remove();
   studentPane.querySelector('.task-demo-note')?.remove();
   const listHeading=list.querySelector('.admin-list-heading'),filterForm=list.querySelector('#taskManagementSearchForm'),tabs=list.querySelector('.task-management-tabs');
-  if(listHeading&&filterForm&&tabs){const filterCard=document.createElement('div');filterCard.className='task-management-filter-card';const filterRow=document.createElement('div');filterRow.className='task-management-filter-row';filterRow.append(filterForm,listHeading.querySelector('a'));filterCard.append(filterRow,tabs);listHeading.replaceWith(filterCard);}
+  if(listHeading&&filterForm&&tabs){const filterCard=document.createElement('div');filterCard.className='task-management-filter-card';const filterRow=document.createElement('div');filterRow.className='task-management-filter-row';filterRow.append(filterForm,listHeading.querySelector('a'));filterCard.append(filterRow,tabs,list.querySelector('.task-essay-filters'));listHeading.replaceWith(filterCard);}
   detail.querySelector('.task-management-detail-heading>div>.admin-caption')?.remove();
   const reportCards=detail.querySelectorAll('.task-management-report-card');
   if(reportCards[0]){reportCards[0].dataset.reportCard='guidance';reportCards[0].href='#/backend/student/S01/result/W001/report?tab=guidance';reportCards[0].querySelector('strong').textContent='写前指导';}
@@ -126,12 +133,20 @@
   bindPanels(list,detail);
  }
  function renderList(){
+  const list=document.getElementById('writingTaskManagementList');
+  list.querySelectorAll('[data-task-filter]').forEach(button=>{
+   const selected=button.dataset.taskFilter===filter;
+   button.classList.toggle('is-active',selected);
+   button.setAttribute('aria-pressed',String(selected));
+  });
+  list.querySelector('.task-essay-filters').hidden=filter!=='essay';
+  list.querySelectorAll('[data-essay-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.essayFilter===essayFilter)));
   const rows=tasks.filter(item=>{
    const submitCount=Number.parseInt(String(item.submit).split('/')[0],10)||0,total=item.total||30;
    const state=submitCount>=total?'已结束':submitCount?'进行中':'待上传';
-   return (filter==='all'||filter===item.type||filter==='post'&&item.type==='essay'&&item.postGuidanceEnabled)&&item.title.includes(query)&&(!classFilter||item.className===classFilter)&&(!gradeFilter||item.grade===gradeFilter)&&(!statusFilter||state===statusFilter);
+   return (filter==='all'||filter===item.type)&&(filter!=='essay'||essayFilter!=='post'||item.postGuidanceEnabled)&&item.title.includes(query)&&(!classFilter||item.className===classFilter)&&(!gradeFilter||item.grade===gradeFilter)&&(!statusFilter||state===statusFilter);
   });
-  document.getElementById('taskManagementRows').innerHTML=rows.length?rows.map(item=>{const submitCount=Number.parseInt(String(item.submit).split('/')[0],10)||0,total=item.total||30;const state=submitCount>=total?'已结束':submitCount?'进行中':'待上传';return `<tr><td class="topic-cell task-name-column"><a class="admin-text-link" href="#/backend/tasks/${item.id}">${esc(item.title)}</a></td><td><span class="task-submit-cell"><b class="task-management-pill ${state==='已结束'?'blue':'green'}">${state}</b><strong>${item.submit}</strong><i><em style="width:${Math.min(100,Math.round(submitCount/total*100))}%"></em></i></span></td><td class="task-post-list-column"><span class="task-management-pill ${item.postGuidanceEnabled?'green':'gray'}">${item.postGuidanceEnabled?'已开启':'未开启'}</span><span class="task-post-list-progress">${item.postGuidanceEnabled?esc(item.id==='T001'&&savedExamplePost()?'13 / 30':item.postGuidance||`0 / ${total}`):'—'}</span></td><td><span class="task-management-type">命题作文</span></td><td>${esc(item.className)}</td><td>${esc(item.grade)}</td><td>${item.start||'—'}</td><td class="task-deadline">${item.end||'—'}</td><td>${item.average}</td><td>${item.highest}</td><td class="action-cell task-action-column"><a class="admin-text-link" href="#/backend/tasks/${item.id}">查看详情</a><button type="button" class="admin-text-link task-delete-action" data-task-delete="${item.id}">删除</button></td></tr>`;}).join(''):'<tr><td colspan="11" class="learning-empty">没有符合条件的任务</td></tr>';
+  document.getElementById('taskManagementRows').innerHTML=rows.length?rows.map(item=>{const submitCount=Number.parseInt(String(item.submit).split('/')[0],10)||0,total=item.total||30;const state=submitCount>=total?'已结束':submitCount?'进行中':'待上传';return `<tr><td class="topic-cell task-name-column"><a class="admin-text-link" href="#/backend/tasks/${item.id}">${esc(item.title)}</a></td><td><span class="task-submit-cell"><b class="task-management-pill ${state==='已结束'?'blue':'green'}">${state}</b><strong>${item.submit}</strong><i><em style="width:${Math.min(100,Math.round(submitCount/total*100))}%"></em></i></span></td><td class="task-post-list-column"><span class="task-management-pill ${item.postGuidanceEnabled?'green':'gray'}">${item.postGuidanceEnabled?'已開啟':'未開啟'}</span><span class="task-post-list-progress">${item.postGuidanceEnabled?esc(`${postCompletionCount(item)} / ${total}`):'—'}</span></td><td><span class="task-management-type">命題作文</span></td><td>${esc(item.className)}</td><td>${esc(item.grade)}</td><td>${item.start||'—'}</td><td class="task-deadline">${item.end||'—'}</td><td>${item.average}</td><td>${item.highest}</td><td class="action-cell task-action-column"><a class="admin-text-link" href="#/backend/tasks/${item.id}">查看详情</a><button type="button" class="admin-text-link task-delete-action" data-task-delete="${item.id}">删除</button></td></tr>`;}).join(''):'<tr><td colspan="11" class="learning-empty">没有符合条件的任务</td></tr>';
   document.getElementById('taskManagementCount').textContent=`共 ${rows.length} 個任務`;
  }
  function renderDetail(task){
@@ -159,8 +174,8 @@
   const guidanceText=guidanceEnabled?task.guidance:'未开始';
   document.querySelector('[data-task-guidance-stat]').textContent=guidanceText;
   document.querySelector('[data-task-guidance-note]').textContent=task.guidanceEnabled?`已完成 ${task.guidance.split('/')[0].trim()} 人`:'写前指导未开启';
-  const postGuidanceText=postGuidanceEnabled?(task.id==='T001'&&savedExamplePost()?'13 / 30':task.postGuidance||`0 / ${total}`):'未开始';
-  const postGuidanceCount=postGuidanceEnabled?(Number.parseInt(String(postGuidanceText).split('/')[0],10)||0):0;
+  const postGuidanceCount=postGuidanceEnabled?postCompletionCount(task):0;
+  const postGuidanceText=`${postGuidanceCount} / ${total}`;
   const postGuidanceCard=document.querySelector('[data-task-post-guidance-stat]')?.closest('article');
   if(postGuidanceCard)postGuidanceCard.hidden=!postGuidanceEnabled;
   document.querySelector('[data-task-post-guidance-stat]').textContent=postGuidanceText;
@@ -173,7 +188,7 @@
   renderTaskDimensionDetails(gradedCount);
   const displayedStudents=students.slice(0,Math.min(total,10)).map((student,index)=>({...student,studentId:index+1,
    guidance:index<guidanceCount?'已完成':'未开始',submission:index<submitCount?'已提交':'未提交',
-   postGuidance:postGuidanceEnabled&&(index===0&&task.id==='T001'&&savedExamplePost()||index%2===1&&Math.floor(index/2)<postGuidanceCount)?'已完成':'未完成',
+   postCompleted:postGuidanceEnabled&&index<gradedCount&&Boolean(revisionFor(task,writingCode(index))),
    grading:index<gradedCount?'已批改':index<submitCount?'批改中':'未进入批改',
    score:index<gradedCount?student.score:'—',submissionDate:index<submitCount?submissionDate(index):'—',
    guidanceTime:index<guidanceCount?student.guidanceTime:'—',duration:index<submitCount?student.duration:'—'
@@ -181,16 +196,17 @@
   const visibleStudents=displayedStudents.filter(student=>!studentQuery||student.name.includes(studentQuery));
   document.getElementById('taskManagementStudentRows').innerHTML=visibleStudents.map(student=>{
     const status=guidanceEnabled?student.guidance:'未開啟';
-   const reportBase=`#/backend/student/S${String(student.studentId).padStart(2,'0')}/result/W${String(student.studentId).padStart(3,'0')}/report`;
+   const reportBase=`#/backend/student/${studentCode(student.studentId-1)}/result/${writingCode(student.studentId-1)}/report`;
     const reportHref=`${reportBase}?tab=grading&taskId=${encodeURIComponent(task.id)}`;
     const submitted=student.submission==='已提交',graded=student.grading==='已批改';
     const guidanceClass=status==='已完成'?'green':'gray';
-    const postStatus=student.postGuidance;
-    const postClass=postStatus==='已完成'?'green':'gray';
+    const postStatus=student.postCompleted
+     ? `<a class="task-management-pill green task-post-completed" href="${reportBase}?tab=post&taskId=${encodeURIComponent(task.id)}" aria-label="查看${esc(student.name)}已完成的寫後指導">已完成</a>`
+     : '<span class="task-management-pill gray">未完成</span>';
     const detail=graded?`<a class="task-student-detail" href="${reportHref}">查看詳情</a>`:'<button class="task-student-detail" type="button" disabled>查看詳情</button>';
     const gradingStatus=graded?'已批改':submitted?'批改中':'未提交';
     const gradingClass=graded?'green':submitted?'blue':'gray';
-    return `<tr><td><span class="task-student-rank">${graded?student.studentId:'—'}</span></td><td class="task-student-name"><span class="task-student-avatar" aria-hidden="true">${esc(student.name.slice(0,1))}</span>${esc(student.name)}</td><td class="task-student-score">${graded?esc(student.score):'—'}</td><td>${esc(student.grade||'—')}</td><td class="task-submission-date-column">${esc(student.submissionDate)}</td><td class="task-guidance-column"${guidanceEnabled?'':' hidden'}><span class="task-management-pill ${guidanceClass}">${esc(status)}</span></td><td><span class="task-management-pill ${gradingClass}">${gradingStatus}</span></td><td class="task-post-guidance-column"${postGuidanceEnabled?'':' hidden'}><span class="task-management-pill ${postClass}">${esc(postStatus)}</span></td><td class="action-cell">${detail}</td></tr>`;
+    return `<tr><td><span class="task-student-rank">${graded?student.studentId:'—'}</span></td><td class="task-student-name"><span class="task-student-avatar" aria-hidden="true">${esc(student.name.slice(0,1))}</span>${esc(student.name)}</td><td class="task-student-score">${graded?esc(student.score):'—'}</td><td>${esc(student.grade||'—')}</td><td class="task-submission-date-column">${esc(student.submissionDate)}</td><td class="task-guidance-column"${guidanceEnabled?'':' hidden'}><span class="task-management-pill ${guidanceClass}">${esc(status)}</span></td><td><span class="task-management-pill ${gradingClass}">${gradingStatus}</span></td><td class="task-post-guidance-column"${postGuidanceEnabled?'':' hidden'}>${postStatus}</td><td class="action-cell">${detail}</td></tr>`;
   }).join('');
 
  }
@@ -271,13 +287,14 @@
   document.getElementById('writingTaskManagementList')?.setAttribute('hidden','');
   document.getElementById('writingTaskManagementDetail')?.setAttribute('hidden','');
   document.getElementById('writingPublishPage')?.setAttribute('hidden','');
-  const sourceTask=tasks.find(item=>item.id===reportTaskId)||activeTask||tasks[0]||seedTasks[0];
+  const sourceTask=tasks.find(item=>item.id===reportTaskId)||(reportTaskId?null:activeTask)||seedTasks[0];
   activeTask=sourceTask;
   const visibleReportTab=!sourceTask.guidanceEnabled&&reportTab==='guidance'?'grading':reportTab;
   const studentIndex=Math.max(0,Number.parseInt(reportStudentId.slice(1),10)-1||0);
   const gradedCount=Math.max(1,Math.min(students.length,Number.parseInt(String(sourceTask.grading).split('/')[0],10)||1));
-  const reportHref=index=>`#/backend/student/S${String(index+1).padStart(2,'0')}/result/W${String(index+1).padStart(3,'0')}/report?tab=${encodeURIComponent(visibleReportTab)}&taskId=${encodeURIComponent(sourceTask.id)}`;
-  renderWritingReport(student,{...result,id:reportWritingId,taskId:sourceTask.id,guidanceEnabled:Boolean(sourceTask.guidanceEnabled),postGuidanceEnabled:Boolean(sourceTask.postGuidanceEnabled),topicTitle:sourceTask.title.replace(/[《》]/g,''),guidanceOriginal:guidanceOriginal(sourceTask,student),prevHref:studentIndex>0?reportHref(studentIndex-1):'',nextHref:studentIndex<gradedCount-1?reportHref(studentIndex+1):''},visibleReportTab);
+  const reportHref=index=>`#/backend/student/${studentCode(index)}/result/${writingCode(index)}/report?tab=${encodeURIComponent(visibleReportTab)}&taskId=${encodeURIComponent(sourceTask.id)}`;
+  const postRevision=reportStudentId===studentCode(studentIndex)&&reportWritingId===writingCode(studentIndex)?revisionFor(sourceTask,reportWritingId):null;
+  renderWritingReport(student,{...result,postRevision,id:reportWritingId,taskId:sourceTask.id,guidanceEnabled:Boolean(sourceTask.guidanceEnabled),postGuidanceEnabled:Boolean(sourceTask.postGuidanceEnabled),topicTitle:sourceTask.title.replace(/[《》]/g,''),guidanceOriginal:guidanceOriginal(sourceTask,student),prevHref:studentIndex>0?reportHref(studentIndex-1):'',nextHref:studentIndex<gradedCount-1?reportHref(studentIndex+1):''},visibleReportTab);
   panel.removeAttribute('hidden');
   return true;
  }
@@ -293,11 +310,27 @@
    dialog.showModal();
   });
   list.querySelector('#taskManagementSearchForm').addEventListener('submit',event=>{event.preventDefault();query=list.querySelector('#taskManagementSearch').value.trim();classFilter=list.querySelector('#taskManagementClassFilter').value;gradeFilter=list.querySelector('#taskManagementGradeFilter').value;statusFilter=list.querySelector('#taskManagementStatusFilter').value;renderList();});
-  list.querySelector('#taskManagementReset').addEventListener('click',()=>{query='';filter='all';classFilter='';gradeFilter='';statusFilter='';list.querySelector('#taskManagementSearch').value='';list.querySelector('#taskManagementClassFilter').value='';list.querySelector('#taskManagementGradeFilter').value='';list.querySelector('#taskManagementStatusFilter').value='';list.querySelectorAll('[data-task-filter]').forEach(button=>button.classList.toggle('is-active',button.dataset.taskFilter==='all'));renderList();});
-  list.querySelectorAll('[data-task-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.taskFilter;list.querySelectorAll('[data-task-filter]').forEach(item=>item.classList.toggle('is-active',item===button));renderList();}));
+  list.querySelector('#taskManagementReset').addEventListener('click',()=>{query='';filter='all';essayFilter='all';classFilter='';gradeFilter='';statusFilter='';list.querySelector('#taskManagementSearch').value='';list.querySelector('#taskManagementClassFilter').value='';list.querySelector('#taskManagementGradeFilter').value='';list.querySelector('#taskManagementStatusFilter').value='';updateFilterLocation();renderList();});
+  list.querySelectorAll('[data-task-filter]').forEach(button=>button.addEventListener('click',()=>{
+   filter=button.dataset.taskFilter;
+   essayFilter='all';
+   updateFilterLocation();
+   renderList();
+  }));
+  list.querySelectorAll('[data-essay-filter]').forEach(button=>button.addEventListener('click',()=>{
+   essayFilter=button.dataset.essayFilter;
+   updateFilterLocation();
+   renderList();
+  }));
   list.addEventListener('click',event=>{const button=event.target.closest('[data-task-delete]');if(!button)return;const task=tasks.find(item=>item.id===button.dataset.taskDelete);if(task&&window.confirm(`确认删除任务“${task.title}”吗？`)){tasks=tasks.filter(item=>item.id!==task.id);saveTasks();renderList();}});
   detail.querySelector('#taskStudentSearchForm')?.addEventListener('submit',event=>{event.preventDefault();studentQuery=detail.querySelector('#taskStudentSearch').value.trim();if(activeTask)renderDetail(activeTask);});
   detail.querySelector('#taskStudentReset')?.addEventListener('click',()=>{studentQuery='';const input=detail.querySelector('#taskStudentSearch');if(input)input.value='';if(activeTask)renderDetail(activeTask);});
+ }
+ function updateFilterLocation(){
+  const params=new URLSearchParams();
+  if(filter!=='all')params.set('type',filter);
+  if(filter==='essay'&&essayFilter==='post')params.set('post','1');
+  history.replaceState(history.state,'',`#/backend/tasks${params.size?'?'+params:''}`);
  }
  function renderRoute(){
   addMenu();addPublishCapability();addTaskPanels();
@@ -347,8 +380,19 @@
   if(breadcrumb){breadcrumb.hidden=isList;breadcrumb.style.display=isList?'none':'';}
   if(pageHeader){pageHeader.hidden=isList||isDetail;pageHeader.style.display=(isList||isDetail)?'none':'';}
   if(!isList&&isDetail&&pageHeader)pageHeader.hidden=true;
-  if(isList)renderList();else if(task){renderDetail(task);if(queryParams.get('section')==='students')requestAnimationFrame(()=>detail.querySelector('[data-task-pane="students"]')?.scrollIntoView({block:'start'}));}
+  if(isList){
+   const type=queryParams.get('type');
+   if(['all','practice','reading','essay'].includes(type)){
+    filter=type;
+    essayFilter=type==='essay'&&queryParams.get('post')==='1'?'post':'all';
+   }
+   renderList();
+  }else if(task){renderDetail(task);if(queryParams.get('section')==='students')requestAnimationFrame(()=>detail.querySelector('[data-task-pane="students"]')?.scrollIntoView({block:'start'}));}
  }
+ window.addEventListener('postguidancechange',()=>{
+  if(location.hash.split('?')[0]==='#/backend/tasks')renderList();
+  else if(!document.getElementById('writingTaskManagementDetail')?.hidden&&activeTask)renderDetail(activeTask);
+ });
  window.addEventListener('hashchange',renderRoute);window.addEventListener('previewview',event=>{if(event.detail==='backend')renderRoute();});
  renderRoute();
 })();

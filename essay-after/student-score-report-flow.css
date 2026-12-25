@@ -25,3 +25,17 @@
 .student-score-report-view .writing-report-post-notes{padding:12px}
 .student-score-report-view .writing-report-post-legend{min-height:36px;flex:none;align-items:center;padding:7px 14px;font-size:11px}
 .student-score-report-view .writing-report-post-note-body{font-size:11px}
+
+.student-score-report-view .writing-report-post-tabs {
+  margin-bottom: 10px;
+}
+.student-score-report-view .writing-report-post-tabs button {
+  min-height: 44px;
+}
+.student-tablet-frame.student-score-report-view .writing-report-post-tabs + :is(.writing-report-post-workspace, .student-score-layout) {
+  height: 534px;
+}
+.student-score-report-view .writing-report-post-essay,
+.student-score-report-view .writing-report-post-review {
+  height: 100%;
+}

@@ -6,6 +6,7 @@
   let pane = 'score';
   let selectedNote = 0;
   let reportTab = 'grading';
+  let postTab = 'revision';
 
   function paragraphMarkup(paragraph, quote) {
     const text = String(paragraph);
@@ -24,13 +25,16 @@
     const writingId = location.hash.split('/')[2]?.split('?')[0] || 'W001';
     const revision = window.PostGuidanceStore?.load(writingId);
     const hasRevision = Boolean(revision?.saved && revision.previewText);
+    const postVisible = reportTab === 'post' && hasRevision;
+    const showGrading = reportTab === 'grading' || (postVisible && postTab === 'regrading');
     const overall = score.overall.replace(/\d+\s*$/, '').trim();
     const total = score.dimensions.reduce((sum, item) => sum + item.score, 0);
     const note = essay.notes[selectedNote] || essay.notes[0];
     root.innerHTML = `<div class="student-score-report-shell">
       <header class="student-score-report-header"><a class="student-score-back" href="#/student-module/essay-correction">‹ 返回</a><h1>作文評分報告</h1></header>
-      <nav class="student-score-primary-tabs" role="tablist" aria-label="作文報告階段"><button type="button" role="tab" data-score-report-tab="pre" aria-selected="${reportTab === 'pre'}" class="${reportTab === 'pre' ? 'is-active' : ''}">寫前指導</button><button type="button" role="tab" data-score-report-tab="grading" aria-selected="${reportTab === 'grading'}" class="${reportTab === 'grading' ? 'is-active' : ''}">作文批改報告</button><button type="button" role="tab" data-score-report-tab="post" aria-selected="${reportTab === 'post'}" class="${reportTab === 'post' ? 'is-active' : ''}">寫後指導</button></nav>
-      ${reportTab === 'grading' ? `<div class="student-score-layout">
+      <nav class="student-score-primary-tabs" role="tablist" aria-label="作文報告階段"><button type="button" role="tab" data-score-report-tab="pre" aria-selected="${reportTab === 'pre'}" class="${reportTab === 'pre' ? 'is-active' : ''}">寫前指導</button><button type="button" role="tab" data-score-report-tab="grading" aria-selected="${reportTab === 'grading'}" class="${reportTab === 'grading' ? 'is-active' : ''}">作文批改报告</button><button type="button" role="tab" data-score-report-tab="post" aria-selected="${reportTab === 'post'}" class="${reportTab === 'post' ? 'is-active' : ''}">寫後指導</button></nav>
+      ${postVisible ? writingPostTabsMarkup(postTab) : ''}
+      ${showGrading ? `<div class="student-score-layout">
         <section class="student-score-original" aria-label="作文原稿">
           <div class="student-score-toolbar"><div class="student-score-switch" role="tablist" aria-label="作文內容"><button class="${view === 'image' ? 'is-active' : ''}" type="button" data-student-score-view="image" aria-selected="${view === 'image'}">▧ 圖片</button><button class="${view === 'text' ? 'is-active' : ''}" type="button" data-student-score-view="text" aria-selected="${view === 'text'}">文 文字</button></div><div class="student-score-count">總字數 <b>${escapeText(essay.wordCount)}</b> 字</div></div>
           <div class="student-score-pages" data-student-score-pages ${view === 'image' ? '' : 'hidden'}>${essay.pages.map((page,index) => `<article class="student-score-page"><div class="student-score-page-meta"><span>第 ${index + 1} 頁</span></div><img class="student-score-image" src="report-assets/lin-junxi-${index + 1}.jpg" alt="作文原稿第${index + 1}頁"></article>`).join('')}</div>
@@ -44,8 +48,12 @@
       </div>` : reportTab === 'pre' ? `<section class="student-score-pre" aria-label="寫前指導"><div class="student-score-pre-image"><img src="report-assets/作文寫前藍圖.png" alt="作文寫前藍圖"></div></section>` : hasRevision ? postGuidanceMarkup({ id: writingId, compactStudent: true }) : `<section class="student-score-post-empty" aria-label="尚未修改的寫後指導"><h2>尚未有修改後文章</h2><p>逐條處理批改意見後，可預覽並保存修改後的文章。</p><a href="#/student-after-guidance/${encodeURIComponent(writingId)}">開始逐條修改 →</a></section>`}
     </div>`;
     root.querySelectorAll('[data-score-report-tab]').forEach(button => button.addEventListener('click', () => { const next = button.dataset.scoreReportTab; if (next !== reportTab) location.hash = `#/student-score-report/${encodeURIComponent(writingId)}?tab=${next}`; }));
+    root.querySelectorAll('[data-post-tab]').forEach(button => button.addEventListener('click', () => {
+      const next = button.dataset.postTab;
+      if (next !== postTab) location.hash = `#/student-score-report/${encodeURIComponent(writingId)}?tab=post${next === 'regrading' ? '&postTab=regrading' : ''}`;
+    }));
     root.querySelectorAll('[data-student-score-view]').forEach(button => button.addEventListener('click', () => { view = button.dataset.studentScoreView; render(); }));
-    if (reportTab === 'post' && hasRevision) root._studentPostCleanup = window.bindStudentScorePost?.(root);
+    if (postVisible && postTab === 'revision') root._studentPostCleanup = window.bindStudentScorePost?.(root);
     root.querySelectorAll('[data-student-score-pane]').forEach(button => button.addEventListener('click', () => { pane = button.dataset.studentScorePane; render(); }));
     root.querySelectorAll('[data-student-score-note]').forEach(button => button.addEventListener('click', () => {
       const notesPanel = root.querySelector('.student-score-notes');
@@ -57,6 +65,6 @@
       if (nextPanel) nextPanel.scrollTop = previousScroll;
     }));
   }
-  window.addEventListener('previewview', event => { if (event.detail === 'student-score-report') { const query = new URLSearchParams(location.hash.split('?')[1] || ''); reportTab = ['pre', 'grading', 'post'].includes(query.get('tab')) ? query.get('tab') : query.get('version') === 'revision' ? 'post' : 'grading'; render(); } });
+  window.addEventListener('previewview', event => { if (event.detail === 'student-score-report') { const query = new URLSearchParams(location.hash.split('?')[1] || ''); reportTab = ['pre', 'grading', 'post'].includes(query.get('tab')) ? query.get('tab') : query.get('version') === 'revision' ? 'post' : 'grading'; postTab = query.get('postTab') === 'regrading' ? 'regrading' : 'revision'; render(); } });
   window.addEventListener('postguidancechange', () => { if (location.hash.startsWith('#/student-score-report/')) render(); });
 })();

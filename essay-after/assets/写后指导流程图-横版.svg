@@ -39,7 +39,7 @@
 <path d="M204 460 L204 483" stroke="#86a0bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="44" y="495" width="320" height="82" rx="10" fill="#fff" stroke="#b6cdfb"/>
 <text x="60" y="525" fill="#243247" font-size="16" font-weight="700">任務管理列表</text>
-<text x="60" y="551" fill="#60718a" font-size="14" font-weight="400">已開啟的作文進入「寫後作文」Tab。</text>
+<text x="60" y="551" fill="#60718a" font-size="14" font-weight="400">在命題作文下篩選「寫後作文」。</text>
 <rect x="44" y="607" width="320" height="68" rx="10" fill="#f8faff" stroke="#b6cdfb" stroke-dasharray="6 5"/>
 <text x="60" y="637" fill="#243247" font-size="16" font-weight="700">關閉分支</text>
 <text x="60" y="663" fill="#60718a" font-size="14" font-weight="400">沿用原作文批改流程。</text>
@@ -84,13 +84,13 @@
 <text x="828" y="637" fill="#243247" font-size="16" font-weight="700">確認保存修改後文章</text>
 <text x="828" y="663" fill="#60718a" font-size="14" font-weight="400">成功後報告回看；原評分不變。</text>
 <rect x="1196" y="112" width="320" height="82" rx="10" fill="#fff" stroke="#b6cdfb"/>
-<text x="1212" y="142" fill="#243247" font-size="16" font-weight="700">寫後作文任務列表</text>
+<text x="1212" y="142" fill="#243247" font-size="16" font-weight="700">命題作文｜寫後作文篩選</text>
 <text x="1212" y="168" fill="#60718a" font-size="14" font-weight="400">查看已開啟任務及寫後進度。</text>
 <path d="M1356 195 L1356 213" stroke="#86a0bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="1196" y="225" width="320" height="105" rx="10" fill="#fff" stroke="#b6cdfb"/>
 <text x="1212" y="255" fill="#243247" font-size="16" font-weight="700">任務詳情｜成績概覽</text>
 <text x="1212" y="281" fill="#60718a" font-size="14" font-weight="400">顯示寫後指導完成進度卡。</text>
-<text x="1212" y="304" fill="#60718a" font-size="14" font-weight="400">學生表格逐人顯示完成狀態。</text>
+<text x="1212" y="304" fill="#60718a" font-size="14" font-weight="400">點選「已完成」可查看修改稿。</text>
 <path d="M1356 331 L1356 351" stroke="#86a0bd" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="1196" y="363" width="320" height="113" rx="10" fill="#fff" stroke="#b6cdfb"/>
 <text x="1212" y="393" fill="#243247" font-size="16" font-weight="700">學習作文報告｜寫後指導</text>
