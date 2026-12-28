@@ -119,9 +119,9 @@
         {
           "id": "LOCAL-recitation-20261215",
           "status": "in-progress",
-          "title": "朗誦比賽－APP 页面优化、后台音频批量上传與诵材预览",
-          "folderName": "朗誦比賽－APP 页面优化、后台音频批量上传與诵材预览",
-          "localSource": "02 可开发-进入排期/朗誦比賽－APP 页面优化、后台音频批量上传與诵材预览",
+          "title": "朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
+          "folderName": "朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
+          "localSource": "02 可开发-进入排期/朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
           "previewUrl": "./recitation/",
           "businessCategory": "普通话科",
           "updatedAt": "2026-12-28",
