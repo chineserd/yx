@@ -67,5 +67,5 @@
 @media(max-width:1300px){#crmFilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
-#crmFilters .crm-field:has([name="source"])>span:first-child{width:102px}
+#crmFilters .crm-field:has([name="source"])>span:first-child{width:142px}
 #crmFilters .crm-requirement{display:inline-block;margin-left:2px;padding:0 3px;border-radius:3px;background:#e53935;color:#fff;font-size:10px;font-style:normal;line-height:16px}

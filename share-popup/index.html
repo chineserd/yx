@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-HK">
-<head>
+<head><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <script src="assets/file-preview-redirect.js?v=20261203"></script>
@@ -1248,18 +1248,18 @@
     }
 
   </style>
-<link rel="stylesheet" href="assets/review-nav.css?v=20261203-nav2"><link rel="stylesheet" href="assets/app-review-panels.css?v=20261203-layout3"><link rel="stylesheet" href="assets/poster-carousel.css?v=6"><link rel="stylesheet" href="assets/poster-copy.css"><link rel="stylesheet" href="assets/home-popup.css?v=20261203-poster"><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+<link rel="stylesheet" href="assets/review-nav.css?v=20261203-nav2"><link rel="stylesheet" href="assets/app-review-panels.css?v=20261207-embed1"><link rel="stylesheet" href="assets/poster-carousel.css?v=20261207-reference2"><link rel="stylesheet" href="assets/home-popup.css?v=20261203-poster">
 </head>
 <body>
   <nav class="app-preview-nav" aria-label="學生端頁面目錄"><button class="directory-toggle" type="button" aria-expanded="true">收起目錄</button><div class="app-preview-pages"><button class="home-link" type="button" data-goto="home">首頁彈窗</button><strong>分享贈堂</strong><button class="child-link" type="button" data-goto="share">01　海報分享頁</button></div></nav>
   <aside class="student-requirements" aria-label="學生端需求點">
     <h2>本次需求點 <span>需求</span></h2>
     <ol>
-      <li><strong>首頁提醒</strong><p>每月 1 至 10 日，待分享堂數大於 0 且當月未分享時，每天首次進入首頁彈出一次，最多提醒 10 天；關閉後當天不再彈出。</p></li>
-      <li><strong>統一配置與去分享</strong><p>彈窗的開關、文案與海報由後台統一配置，正文最多 100 字；點「去分享」進入海報頁並默認選中同一張海報，進入頁面本身不算分享。</p></li>
-      <li><strong>左右滑動海報</strong><p>在海報大圖上左右滑動切換；海報預覽、選中圓點和配套文案同步更新。</p></li>
-      <li><strong>停止提醒</strong><p>當天點擊任一海報分享渠道後，視為當月已分享；當月不再顯示首頁彈窗。</p></li>
-      <li><strong>老用戶與其他彈窗</strong><p>老用戶有待分享堂數，且同時命中其他首頁彈窗時，展示先後順序待確認。</p></li>
+      <li><strong>首頁提醒</strong><p>按後台規則提醒；默認每月 1 至 10 日、待分享堂數大於 0 且當月未分享時，每天首次進入首頁彈出一次；關閉後當天不再彈出。</p></li>
+      <li><strong>統一配置與去分享</strong><p>後台按角色授予「首頁彈窗配置」權限；獲授權帳號在「訂單管理 → 分享贈課」配置投放開關、展示規則、文案與海報，保留原有贈課統計及海報配置；初始取第 1 張，支持單獨更換；正文最多 100 字。點「去分享」進入海報頁並選中同一張，進入頁面本身不算分享。</p></li>
+      <li><strong>左右滑動海報</strong><p>在本月分享海報卡片的大圖區左右滑動切換，或點下方縮略圖選擇；縮略圖選中態同步更新。</p></li>
+      <li><strong>停止提醒</strong><p>點擊任一海報分享渠道後，當月不再顯示首頁彈窗。</p></li>
+      <li><strong>新老用戶與其他彈窗</strong><p>新用戶與老用戶均按相同的待分享堂數及當月分享狀態判斷；同時命中其他首頁彈窗時，展示先後順序待確認。</p></li>
     </ol>
   </aside>
   <main id="phone" class="phone" data-student-id="HKC108625" data-pending-share-lessons="1" aria-label="中文路 App 分享贈堂首頁彈窗與海報分享原型">
@@ -1288,8 +1288,8 @@
       </section>
 
       <section class="gallery-section">
-
-        <div class="poster-stage poster-carousel" role="region" aria-label="分享海報輪播" tabindex="0"><button type="button" class="poster-side poster-prev" aria-label="上一張海報"><img alt="" draggable="false"></button><img id="selectedPoster" src="assets/可分享海报/暑假中文陪学.png" alt="当前选择海报大图" draggable="false"><button type="button" class="poster-side poster-next" aria-label="下一張海報"><img alt="" draggable="false"></button></div><div class="carousel-controls"><div class="poster-pagination" id="posterDots" aria-label="選擇海報"></div><span id="posterPosition" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></div>
+        <div class="gallery-heading"><h2>本月分享海報</h2></div>
+        <div class="poster-stage poster-carousel" role="region" aria-label="分享海報輪播，可左右滑動切換" tabindex="0"><img id="selectedPoster" src="assets/可分享海报/暑假中文陪学.png" alt="当前选择海报大图" draggable="false"></div>
         <div class="poster-thumbnails" id="posterRow" aria-label="显示状态海报预览列表">
           <button class="poster-thumb-btn selected" type="button" data-poster="assets/可分享海报/暑假中文陪学.png" data-title="暑假中文陪学"><img src="assets/可分享海报/暑假中文陪学.png" alt="暑假中文陪学海报"></button>
           <button class="poster-thumb-btn" type="button" data-poster="assets/可分享海报/暑假二十五分钟png.png" data-title="暑假二十五分钟"><img src="assets/可分享海报/暑假二十五分钟png.png" alt="暑假二十五分钟海报"></button>
@@ -1304,10 +1304,8 @@
         </div>
       </section>
 
-      <section class="app-share-copy"><div><strong>分享文案</strong><button id="copyPosterText" type="button">複製文案</button></div><p id="posterCopyText"></p></section>
       <footer class="share-actions" aria-label="分享及保存操作">
         <button class="share-action" type="button" data-platform="facebook"><i class="brand-icon brand-facebook" aria-hidden="true"></i><span>Facebook</span></button>
-        <button class="share-action" type="button" data-platform="instagram"><i class="brand-icon brand-instagram" aria-hidden="true"></i><span>Instagram</span></button>
         <button class="share-action" type="button" data-platform="wechat"><i class="moments-icon" aria-hidden="true"></i><span>朋友圈</span></button>
         <button class="share-action" type="button" data-platform="whatsapp"><i class="brand-icon brand-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></button>
         <button class="share-action" id="savePoster" type="button"><img src="assets/icons/download.svg" alt=""><span>保存</span></button>
@@ -1324,18 +1322,6 @@
         <img class="carried-poster platform-poster" src="assets/可分享海报/暑假中文陪学.png" alt="带入Facebook的新帖子海报">
       </div>
       <button class="platform-bottom-cta" type="button">继续</button>
-    </section>
-
-    <section class="screen platform-page" data-screen="instagram">
-      <div class="platform-status"><span>16:23</span><span>Instagram</span></div>
-      <header class="platform-header"><button type="button" data-goto="share">返回</button><h2>新帖子</h2><span></span></header>
-      <div class="social-body instagram-body">
-        <img class="carried-poster platform-poster" src="assets/可分享海报/暑假中文陪学.png" alt="带入Instagram的新帖子海报">
-        <p class="caption-placeholder">添加配文...</p>
-        <div class="social-pills"><span>投票</span><span>话题引子</span></div>
-        <div class="option-list"><div><span>添加音频</span><b>选择</b></div><div><span>标记用户</span><b>选择</b></div><div><span>添加地点</span><b>选择</b></div></div>
-      </div>
-      <button class="instagram-share" type="button">分享</button>
     </section>
 
     <section class="screen platform-page" data-screen="wechat">
@@ -1484,6 +1470,6 @@
 
     applyDevStateFromUrl();
   </script>
-  <script src="assets/popup-copy-seed.js"></script><script src="assets/home-popup.js?v=20261203-config"></script>
-<script src="assets/review-nav.js?v=20261203-nav2"></script><script src="assets/poster-carousel.js?v=4"></script><script src="assets/poster-copy-app.js?v=20261203-config"></script><script src="assets/poster-qr.js"></script></body>
+  <script src="assets/popup-copy-seed.js?v=20261207-role-rules1"></script><script src="assets/home-popup.js?v=20261207-role-rules1"></script>
+<script src="assets/review-nav.js?v=20261203-nav2"></script><script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed-preview')</script><script src="assets/poster-source-app.js?v=20261207-scope2"></script><script src="assets/poster-carousel.js?v=20261207-reference1"></script></body>
 </html>

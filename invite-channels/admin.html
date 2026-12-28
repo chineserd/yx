@@ -218,6 +218,7 @@
   <link rel="stylesheet" href="assets/invitations.css?v=20261202-header-sort">
   <link rel="stylesheet" href="assets/date-range.css?v=20261202-single-row-2">
 <link rel="stylesheet" href="assets/gift-stats.css?v=20261202-tabs">
+  <link rel="stylesheet" href="assets/version-plan.css?v=20261208">
 <link rel="stylesheet" href="assets/review-nav.css?v=20261029-red"><style>#posterModal .modal{max-height:calc(100vh - 80px);display:flex;flex-direction:column}#posterModal .form-body{overflow-y:auto;min-height:0}#posterModal .modal>header,#posterModal .modal>footer{flex-shrink:0}</style><style>[data-panel="stats"] > .stats-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}</style><style>
 #posterModal .form-body{align-items:start;gap:20px;padding:20px}
 #posterForm{gap:18px;align-content:start}
@@ -261,7 +262,7 @@
         <button class="primary" id="openConfigModal" type="button">赠课海报配置</button>
       </header>
       <section class="card">
-        <nav class="order-tabs" aria-label="分享邀请标签"><button type="button" data-tab="invitations">邀请明细</button><button type="button" data-tab="invite-stats">邀请统计</button><button type="button" data-tab="registrations">登记列表</button><button type="button" data-tab="channels">渠道统计</button></nav>
+        <nav class="order-tabs" aria-label="分享邀请标签"><button type="button" data-tab="invitations" data-phase="v10">邀请明细 <span class="phase-badge phase-v10">V1.0</span></button><button type="button" data-tab="invite-stats" data-phase="v11">邀请统计 <span class="phase-badge phase-v11">V1.1</span></button><button type="button" data-tab="registrations" data-phase="v10">登记列表 <span class="phase-badge phase-v10">V1.0</span></button><button type="button" data-tab="channels" data-phase="v20">渠道统计 <span class="phase-badge phase-v20">V2.0</span></button></nav>
         <section class="panel active" data-panel="audit">
           <div class="filters">
             <label class="filter-field">学员<input placeholder="姓名 / 编号"></label>

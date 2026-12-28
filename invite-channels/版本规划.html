@@ -1,0 +1,170 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>版本规划</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;color:#24354b;background:#f5f7fb;font:12px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p,code,pre,table,button,a{font-size:12px;line-height:1.6}a{color:#285bd6}a:focus-visible{outline:2px solid #3563ff;outline-offset:3px}.top{position:sticky;top:0;z-index:10;height:48px;background:white;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;padding:0 16px;gap:0;overflow-x:auto;white-space:nowrap}.project{flex-shrink:0;position:relative;padding-left:14px;margin-right:24px;color:#334155;cursor:default}.project:before{content:"";position:absolute;left:0;top:2px;height:28px;width:3px;background:#5478e8;border-radius:2px}.project small{display:block;color:#8793a5;font-size:10px;line-height:14px;letter-spacing:1px}.project b{line-height:18px}.top>a{padding:0 12px;height:48px;display:flex;align-items:center;color:#758298;text-decoration:none;font-weight:500}.top>a.current{background:#f5f8ff;color:#3563ff;border-bottom:2px solid #3563ff;font-weight:600}.top>a:hover{background:#f5f8ff}.layout{max-width:1480px;margin:auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;padding:16px}.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px}.toc a{display:block;color:#526574;text-decoration:none;padding:5px 6px}.toc a:hover{background:#eff5ff;color:#2855ef}.toc .level3{padding-left:16px}.document{background:white;padding:0 20px 24px;min-width:0;border:1px solid #e2e8f0;border-radius:8px}.doc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:16px;margin-bottom:12px}.doc-head h1,.doc-head p{margin:0}.doc-head .intro{color:#53677e}.meta{color:#63758a}h2{border-top:1px solid #e2e8f0;padding-top:14px;margin:18px 0 8px;color:#193a67}h3{margin:14px 0 6px;color:#234b76}p{margin:7px 0}ul,ol{padding-left:22px}li{margin:5px 0}.table-scroll{overflow:auto;max-width:100%;border:1px solid #dbe3ef;border-radius:5px;margin:9px 0}table{width:100%;border-collapse:collapse;min-width:540px}th,td{padding:9px 10px;border-bottom:1px solid #e5ebf3;text-align:left;vertical-align:top}th{background:#edf3fa;color:#284c78}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafcff}pre{padding:12px;background:#f3f6fa;overflow:auto;border-radius:5px}code{overflow-wrap:anywhere}.document a{overflow-wrap:anywhere}@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.toc{position:static;max-height:180px}.document{padding:0 12px 18px}.top{padding:0 10px}}@media print{.top,.toc{display:none}.layout{display:block;padding:0}.document{border:0}table{min-width:0}.table-scroll{overflow:visible}tr{break-inside:avoid}}.has-review-nav{padding-top:48px}.document{font-size:14px;line-height:1.65}.document h1{font-size:24px;line-height:1.3}.document h2{font-size:18px;line-height:1.4}.document h3{font-size:16px;line-height:1.4}.document p,.document li{font-size:14px;line-height:1.65}.document th,.document td{font-size:13px;line-height:1.6}.document .doc-head{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:baseline}.document .doc-head h1{grid-column:1}.document .doc-head .meta{grid-column:2;font-size:12px}.document .doc-head .intro{grid-column:1/-1}.toc{font-size:13px}@media(max-width:760px){.document .doc-head{display:block}.document .doc-head>*{margin-bottom:4px}}.toc-title{display:block;margin:0 6px 8px;padding:4px 2px 11px;border-bottom:1px solid #dbe5f0;color:#173a62;font-size:14px;font-weight:800}.toc a.level2{margin-top:5px;padding:7px 8px;border-radius:5px;color:#274767;font-weight:700}.toc a.level3{padding:4px 8px 4px 24px;color:#657992;font-size:12px}.document h2{margin:22px 0 10px;padding:10px 12px;border:1px solid #dce8f5;border-radius:6px;background:#f5f8fc}.document h3{margin:16px 0 7px;color:#1e4b79;font-size:15px}</style><link rel="stylesheet" href="assets/review-nav.css"><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+</head><body><nav class="top" aria-label="需求导航"><div class="project"><small>需求名稱</small><b>分享邀請－諮詢登記與渠道轉化統計</b></div><a href="admin.html">後台</a><a href="index.html?screen=share">學生端</a><a  href="简洁版PRD.html">PRD</a><a  href="海报分享赠堂-PRD.html">原版PRD</a><a  href="接口说明.html">接口說明</a><a  href="业务流程.html">業務流程</a><a class="current" aria-current="page" href="版本规划.html">版本规划</a></nav><div class="layout"><aside class="toc" aria-label="文档目录"><strong class="toc-title">版本规划</strong><a class="level2" href="#section-1">总览</a><a class="level2" href="#section-2">V1.0 邀请登记闭环</a><a class="level3" href="#section-3">App／H5 原型</a><a class="level3" href="#section-4">后台原型</a><a class="level2" href="#section-5">V1.1 邀请人成效</a><a class="level3" href="#section-6">后台原型</a><a class="level2" href="#section-7">V2.0 渠道成效</a><a class="level3" href="#section-8">后台原型</a><a class="level2" href="#section-9">V3.0 免费课程融合</a><a class="level3" href="#section-10">Web／H5 原型</a><a class="level3" href="#section-11">后台原型</a><a class="level3" href="#section-12">联动规则待定</a></aside><main class="document"><header class="doc-head"><h1>版本规划</h1><p class="meta">分享邀請－諮詢登記與渠道轉化統計 · 2026-12-08 · 待评审</p><p class="intro">V1.0 的 App／H5 与后台同版交付；V1.1、V2.0 逐步增加统计，V3.0 融合免费课程。版本标记表示规划归属，不代表已开发或已验收。</p></header>
+<h2 id="section-1">总览</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>本期目标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>V1.0 邀请登记闭环</strong></td>
+<td>App 分享、扫码登记、后台查询和顾问线索一起跑通。</td>
+</tr>
+<tr>
+<td><strong>V1.1 邀请人成效</strong></td>
+<td>按邀请人查看成果。</td>
+</tr>
+<tr>
+<td><strong>V2.0 渠道成效</strong></td>
+<td>按分享渠道查看转化。</td>
+</tr>
+<tr>
+<td><strong>V3.0 免费课程融合</strong></td>
+<td>让邀请来源与现有免费领课、观看流程衔接。</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-2">V1.0 邀请登记闭环</h2>
+<h3 id="section-3">App／H5 原型</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>本期内容</th>
+<th>验收结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="index.html?screen=share">分享页面</a></td>
+<td>展示海报、文案、渠道及专属链接／二维码。</td>
+<td>可发起带来源的分享。</td>
+</tr>
+<tr>
+<td><a href="index.html?screen=landing">扫码进入</a></td>
+<td>被邀请人登记，重复提交按去重规则处理。</td>
+<td>登记资料和邀请来源被保存。</td>
+</tr>
+<tr>
+<td><a href="index.html?screen=invitations">我的邀请</a></td>
+<td>展示本人邀请人数及脱敏记录。</td>
+<td>完成登记后能看到对应记录。</td>
+</tr>
+</tbody></table></div>
+<h3 id="section-4">后台原型</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>页面／数据</th>
+<th>本期内容</th>
+<th>验收结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="admin.html?tab=invitations">邀请明细</a></td>
+<td>查询邀请关系与分享渠道。</td>
+<td>能定位 App 中的一笔邀请。</td>
+</tr>
+<tr>
+<td><a href="admin.html?tab=registrations">登记列表</a></td>
+<td>查询登记资料及关联线索状态。</td>
+<td>与扫码登记记录对应。</td>
+</tr>
+<tr>
+<td><a href="admin.html?page=leads">线索管理</a>／<a href="admin.html?page=follow">线索跟进</a></td>
+<td>以「客户来源：分享赠堂」承接登记线索。</td>
+<td>顾问可识别并继续跟进。</td>
+</tr>
+<tr>
+<td>来源记录</td>
+<td>保存邀请人、渠道、海报、登记时间及访问来源，供后续统计复用。</td>
+<td>App、登记、邀请明细和线索指向同一笔业务记录。</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-5">V1.1 邀请人成效</h2>
+<h3 id="section-6">后台原型</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>本期内容</th>
+<th>验收结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="admin.html?tab=invite-stats">邀请统计</a></td>
+<td>按邀请人汇总邀请新用户数与最近邀请时间，支持筛选、升降序和导出。</td>
+<td>结果能与 V1.0 邀请明细核对。</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-7">V2.0 渠道成效</h2>
+<h3 id="section-8">后台原型</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>本期内容</th>
+<th>验收结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="admin.html?tab=channels">渠道统计</a></td>
+<td>汇总访问、登记、试课、报名人数及转化率，展示统计规则；复用 V1.0 来源数据。</td>
+<td>按日期、渠道筛选后，结果可回溯到登记、线索和访问记录。</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-9">V3.0 免费课程融合</h2>
+<h3 id="section-10">Web／H5 原型</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>融合内容</th>
+<th>验收结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../free-course/?view=form">免费领课页</a></td>
+<td>沿用领课表单，衔接分享邀请来源。</td>
+<td>领课记录能保留邀请来源。</td>
+</tr>
+<tr>
+<td><a href="../free-course/?view=courses">课程列表与播放页</a></td>
+<td>保留手机号码登录、领后观看及重温。</td>
+<td>原有领课与观看流程可用。</td>
+</tr>
+</tbody></table></div>
+<h3 id="section-11">后台原型</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>页面／数据</th>
+<th>融合内容</th>
+<th>验收结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../free-course/admin.html">免费课数据</a></td>
+<td>关联邀请人、渠道与免费领课记录；免费课主页／视频 PV、UV 和分享邀请指标分别按原口径统计。</td>
+<td>能追溯邀请来源，两个需求的指标不混算。</td>
+</tr>
+</tbody></table></div>
+<h3 id="section-12">联动规则待定</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>评审项</th>
+<th>待确认内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>跨需求衔接</td>
+<td>分享链接跳转、两套登记的用户识别与去重、顾问线索映射、领取后的权益关系。对照<a href="../free-course/PRD.html">免费课程 PRD</a>与<a href="%E7%AE%80%E6%B4%81%E7%89%88PRD.html">分享邀请 PRD</a>共同确定。</td>
+</tr>
+<tr>
+<td>赠课边界</td>
+<td>赠课审核与发放属于独立需求，登记成功本身不触发赠课。</td>
+</tr>
+</tbody></table></div>
+</main></div><script src="assets/review-nav.js"></script></body></html>

@@ -36,7 +36,7 @@
     else if (kind === 'date') control = '<span class="crm-date-range"><input type="date" name="' + name + 'Start" aria-label="' + label + '开始日期"><span>~</span><input type="date" name="' + name + 'End" aria-label="' + label + '结束日期"></span>';
     else if (kind === 'phone') control = '<span class="crm-phone-filter"><select name="contactType" aria-label="联系方式类型"><option>手机号</option><option>WhatsApp</option></select><input name="' + name + '" placeholder="请输入手机号"></span>';
     else control = '<input name="' + name + '" placeholder="请输入">';
-    return '<label class="crm-field"><span>' + label + '：' + (name === 'source' ? '<em class="crm-requirement">需求</em>' : '') + '</span>' + control + '</label>';
+    return '<label class="crm-field"><span>' + label + '：' + (name === 'source' ? '<em class="crm-requirement">需求</em><em class="phase-badge phase-v10">V1.0</em>' : '') + '</span>' + control + '</label>';
   }
   function source(row) {
     if (row.source) return row.source;

@@ -1,0 +1,6 @@
+.phase-badge{display:inline-flex;align-items:center;justify-content:center;margin-left:4px;padding:0 5px;min-height:17px;border:1px solid currentColor;border-radius:3px;font-size:10px;font-style:normal;font-weight:700;line-height:1.4;white-space:nowrap;vertical-align:middle}
+.phase-v10{color:#0873a6;background:#edf8fc}
+.phase-v11{color:#235dc7;background:#edf4ff}
+.phase-v20{color:#6948aa;background:#f5f1ff}
+.order-tabs button .phase-badge{font-size:10px;font-weight:700}
+#crmFilters .crm-field .phase-badge{margin-left:3px}

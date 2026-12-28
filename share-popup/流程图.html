@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-HK">
-<head>
+<head><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
 <meta name="robots" content="noindex, nofollow">
-<meta charset="utf-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>分享贈堂流程</title>
   <link rel="stylesheet" href="assets/review-nav.css?v=20261203-nav2">
@@ -15,31 +15,31 @@
     .pending{border-left:3px solid #d48806;background:#fff9ed;padding:13px 16px;margin-top:14px}.pending strong{display:block;margin-bottom:5px}.pending ul{margin:4px 0 0;padding-left:20px}.pending li+li{margin-top:4px}.source-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.source-list a{display:block;padding:13px;border:1px solid #e2e7ee;border-radius:8px;text-decoration:none}.source-list a:hover{background:#f5f8ff}.source-list strong{display:block;color:#243247}.source-list span{display:block;color:#66758a;font-size:12px;margin-top:4px}
     @media(max-width:850px){.lane{grid-template-columns:1fr;gap:6px}.lane-name{place-items:start}.nodes{flex-direction:column}.arrow{align-self:center;transform:rotate(90deg)}.handoff{margin-left:0}.source-list{grid-template-columns:1fr}.branch{grid-template-columns:1fr}}
   </style>
-<script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
+
 </head>
 <body>
   <main>
     <h1>分享贈堂流程</h1>
-    <p class="intro">本需求包含後台彈窗管理、學生／家長 App 首頁彈窗及海報分享頁。</p>
+    <p class="intro">本需求包含訂單管理中分享贈課頁的首頁彈窗配置、學生／家長 App 首頁彈窗及海報分享頁。</p>
 
     <section class="board" aria-labelledby="main-flow">
       <h2 id="main-flow">主流程</h2>
       <div class="lane"><div class="lane-name">運營後台</div><div class="nodes">
-        <div class="node"><strong>彈窗管理 → 分享贈堂</strong><p>從「彈窗配置」一次保存啟用開關、標題、100 字以內的正文及海報圖片；正文建議簡短，不進入既有贈課海報配置。</p><a href="admin.html">查看彈窗管理</a></div>
+        <div class="node"><strong>訂單管理 → 分享贈課</strong><p>沿用原有贈課統計、列表及海報配置。按角色獲授「首頁彈窗配置」權限的帳號，可在右側抽屜頂部設唯一投放開關，下方保存展示日期、待分享堂數門檻、提醒頻率、標題、100 字以內正文及海報；初始海報取現有配置第 1 張，可單獨更換。</p><a href="admin.html">查看分享贈課</a></div>
       </div></div>
       <div class="handoff">保存的統一彈窗配置供 App 首頁讀取；停用時不展示</div>
       <div class="lane"><div class="lane-name">學生／家長 App</div><div class="nodes">
-        <div class="node"><strong>每天首次進入中文路首頁</strong><p>檢查是否為每月 1 至 10 日、待分享堂數大於 0、當月未分享，且當天尚未展示彈窗。</p><a href="index.html?screen=home">查看首頁</a></div>
+        <div class="node"><strong>每天首次進入中文路首頁</strong><p>新老用戶均按後台保存的展示規則檢查日期、待分享堂數、提醒頻率及分享狀態；默認為 1–10 日、至少 1 堂、當月未分享且當天未展示。</p><a href="index.html?screen=home">查看首頁</a></div>
         <span class="arrow" aria-hidden="true">→</span>
         <div class="node"><strong>條件全部符合 → 展示彈窗</strong><p>當天標記為已展示；顯示後台保存的標題、正文及配置海報，主操作為「去分享」。</p><a href="index.html?screen=home">查看彈窗</a></div>
       </div></div>
-      <div class="branch" aria-label="彈窗操作分支"><div class="node no"><span class="tag">關閉</span><strong>停留首頁</strong><p>當天再次進入首頁不再彈出；次日仍符合條件可再展示。</p></div><div class="node yes"><span class="tag">點擊「去分享」</span><strong>進入海報分享頁</strong><p>默認選中彈窗預覽的海報；大圖左右滑動切換海報，預覽、圓點及配套文案同步更新。進入頁面不算已點擊分享。</p><a href="index.html?screen=share">查看海報分享頁</a></div></div>
-      <div class="handoff">點擊任一海報分享渠道後視為當月已分享，當月不再展示首頁彈窗</div>
+      <div class="branch" aria-label="彈窗操作分支"><div class="node no"><span class="tag">關閉</span><strong>停留首頁</strong><p>按提醒頻率停止重複展示；默認每天首次，關閉後當天不再彈出，次日仍符合條件可再展示。</p></div><div class="node yes"><span class="tag">點擊「去分享」</span><strong>進入海報分享頁</strong><p>默認選中彈窗預覽的海報；大圖左右滑動或點縮略圖切換，縮略圖選中態同步更新。進入頁面不算已點擊分享。</p><a href="index.html?screen=share">查看海報分享頁</a></div></div>
+      <div class="handoff">點擊任一分享渠道後記錄渠道點擊，當月不再展示首頁彈窗</div>
     </section>
 
     <section class="board" aria-labelledby="exceptions"><h2 id="exceptions">配置與操作分支</h2>
-      <div class="branch"><div class="node no"><span class="tag">日期超出 1 至 10 日／待分享堂數為 0／當月已分享／當天已展示</span><strong>停留首頁</strong><p>不顯示分享贈堂彈窗。</p></div><div class="node yes"><span class="tag">條件符合且文案可讀</span><strong>按保存內容展示</strong><p>彈窗標題、正文取自後台；不將海報分享文案代入彈窗。</p></div></div>
-      <div class="pending"><strong>待評審決定</strong><ul><li>老用戶有待分享堂數、同時命中其他首頁彈窗時的展示先後順序。</li><li>正式彈窗標題、正文與按鈕文案；目前原型展示的文字取自既有分享需求，僅供評審。</li></ul></div>
+      <div class="branch"><div class="node no"><span class="tag">日期超出 1 至 10 日／待分享堂數為 0／當月已分享／當天已展示</span><strong>停留首頁</strong><p>不顯示分享贈堂彈窗。</p></div><div class="node yes"><span class="tag">條件符合且文案可讀</span><strong>按保存內容展示</strong><p>彈窗標題、正文取自後台；本版不涉及二維碼與分享文案。</p></div></div>
+      <div class="pending"><strong>待評審決定</strong><ul><li>新老用戶同時命中其他首頁彈窗時的展示先後順序。</li><li>正式彈窗標題、正文與按鈕文案；目前原型展示的文字取自既有分享需求，僅供評審。</li></ul></div>
     </section>
 
   </main>

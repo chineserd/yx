@@ -27,12 +27,14 @@
     try { localStorage.setItem(key, '1'); } catch (_) {}
   }
 
-  function eligible() {
+  function eligible(config) {
     const current = period();
+    const rules = { ...window.SharePopupCopySeed.rules, ...(config.rules || {}) };
     const pending = Number(phone.dataset.pendingShareLessons);
-    if (current.day < 1 || current.day > 10 || !Number.isFinite(pending) || pending <= 0) return false;
+    if (current.day < rules.startDay || current.day > rules.endDay || !Number.isFinite(pending) || pending < rules.minPendingLessons) return false;
     if (clickedShareMonth === current.month || stored(`${statePrefix}share:${current.month}`)) return false;
-    if (shownDate === current.date || stored(`${statePrefix}shown:${current.date}`)) return false;
+    const shownKey = rules.frequency === 'monthly' ? current.month : current.date;
+    if (shownDate === current.date || stored(`${statePrefix}shown:${shownKey}`)) return false;
     return true;
   }
 
@@ -41,7 +43,14 @@
     let saved = null;
     try { legacy = JSON.parse(localStorage.getItem(legacyKey) || 'null'); } catch (_) {}
     try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) {}
-    const config = { ...window.SharePopupCopySeed, ...(legacy || {}), ...(saved || {}) };
+    let config = { ...window.SharePopupCopySeed, ...(legacy || {}), ...(saved || {}) };
+    if (config.body === '選擇海報和配套文案分享，透過專屬短鏈接或二維碼邀請好友諮詢。') config.body = window.SharePopupCopySeed.body;
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      try { config = { ...config, ...JSON.parse(sessionStorage.getItem('chineserd-share-gift-home-popup-preview-v1') || '{}') }; } catch (_) {}
+    }
+    config.rules = { ...window.SharePopupCopySeed.rules, ...(config.rules || {}) };
+    delete config.rules.closeSuppress;
+    delete config.rules.stopAfterShare;
     const params = new URLSearchParams(location.search);
     const previewTitle = params.get('popupTitle');
     const previewBody = params.get('popupBody');
@@ -62,8 +71,8 @@
   }
 
   function show(previewRefresh = false) {
-    if (!previewRefresh && !eligible()) return;
     const config = readConfig();
+    if (!previewRefresh && !eligible(config)) return;
     window.SharePopupConfig = config;
     if (config.enabled === false || !config.title?.trim() || !config.body?.trim() || !config.posterImage) return;
     previousFocus = document.activeElement;
@@ -74,7 +83,7 @@
     document.querySelectorAll('#phone .screen').forEach(screen => { screen.inert = true; });
     layer.hidden = false;
     shownDate = period().date;
-    remember(`${statePrefix}shown:${shownDate}`);
+    remember(`${statePrefix}shown:${config.rules.frequency === 'monthly' ? period().month : shownDate}`);
     close.focus();
   }
 
