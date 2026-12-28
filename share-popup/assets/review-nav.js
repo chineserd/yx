@@ -12,7 +12,7 @@
   const overviewHref = location.protocol === 'file:'
     ? 'http://macbook-pro-3.local:8770/'
     : location.port === '8770' ? new URL('/', location.origin).href : '../';
-  nav.innerHTML = '<div class="review-title"><small>需求名稱</small><strong>分享贈堂-彈窗提醒</strong></div>' +
+  nav.innerHTML = '<div class="review-title"><small>需求名稱</small><strong>分享贈堂－App 首頁彈窗與投放配置</strong></div>' +
     links.map(([url, label]) => `<a href="${url}" ${url.split('?')[0] === current ? 'aria-current="page"' : ''}>${label}</a>`).join('') +
     '<a class="review-history" href="' + overviewHref + '">← 返回原型汇总</a>';
   document.body.prepend(nav);

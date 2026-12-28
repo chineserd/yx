@@ -1,32 +1,73 @@
 const defaults=essayData.notes.map(n=>[n.category,n.quote,n.comment,n.good]);
 const $=s=>document.querySelector(s);let notes=structuredClone(defaults),active=1,editing=-1,dirty=false,mode='image',currentTab='score',summaryEditing=false;
-try{const saved=primaryReportContext?null:JSON.parse(localStorage.getItem('essay-handwritten-lin-junxi-v1'));if(Array.isArray(saved)&&saved.length===8)notes=saved}catch{}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isTeacherCommentReview = new URLSearchParams(location.search).get('review') === 'teacher-comments';
+const teacherCommentCategory = $('#teacher-comment-label').textContent;
+const teacherCommentLabel = isTeacherCommentReview ? '老師評語' : teacherCommentCategory;
+const originalNotesKey = 'essay-handwritten-lin-junxi-v1';
+const notesKey = isTeacherCommentReview ? 'primary-essay-teacher-comments-review' : originalNotesKey;
+
+function loadAnnotations() {
+  try {
+    if (!primaryReportContext) {
+      const saved = JSON.parse(localStorage.getItem(notesKey) || localStorage.getItem(originalNotesKey));
+      if (Array.isArray(saved) && (isTeacherCommentReview ? saved.length >= defaults.length : saved.length === defaults.length)) return saved;
+    }
+  } catch {}
+  return structuredClone(defaults);
+}
+notes = loadAnnotations();
+
+const teacherEditor = isTeacherCommentReview && !primaryReportContext ? createTeacherCommentEditor({
+  gridRows: essayData.gridRows,
+  getNotes: () => notes,
+  canEdit: () => editing < 0 && !summaryEditing,
+  redraw: render,
+  defaultTitle: teacherCommentLabel,
+  addComment(selection, comment, title) {
+    notes.push([teacherCommentCategory, selection.quote, comment, false, selection, title]);
+    markDirty();
+    render();
+    select(notes.length - 1, 'anchor');
+  },
+}) : null;
+if (isTeacherCommentReview) {
+  $('#preview-one').hidden = true;
+  $('#print-one .primary-download-badge').remove();
+  document.title = '作文批改－自定義批註改名（預設「老師評語」）';
+  $('.preview .identity b').textContent = document.title;
+  $('.preview a[href="../index.html?section=prd"]').href = '../../teacher-comments/需求說明.md';
+}
+const displayAnnotationCategory = note => note[0] === teacherCommentCategory
+  ? (isTeacherCommentReview && note[5] ? note[5] : teacherCommentLabel)
+  : note[0];
 function notify(t){$('#toast').textContent=t;$('#toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('#toast').style.display='none',2600)}
 function markDirty(){dirty=true;$('#dirty').textContent='未保存'}
 function render(){
-$('#count').textContent=notes.length;$('#cards').innerHTML=notes.map((n,i)=>`<article class="note ${n[3]?'good':''} ${active===i?'active':''}" data-note="${i}" tabindex="0" aria-label="批註 ${i+1} ${n[0]}"><div class="note-header"><span class="number">${String(i+1).padStart(2,'0')}</span><span>${n[3]?'佳句賞析':'優化建議'}</span><span class="tag">${esc(n[0])}</span><button class="edit" data-edit="${i}" aria-label="編輯批註 ${i+1}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15zM4 23h16"/></svg></button></div><blockquote class="quote">${esc(n[1])}</blockquote>${editing===i?`<textarea aria-label="批註內容">${esc(n[2])}</textarea><div class="edit-actions"><button data-cancel>取消</button><button class="primary" data-done="${i}">保存批註</button></div>`:`<p>${esc(n[2])}</p>${essayData.notes[i].unlocated?'<small class=unlocated>暫無對應位置</small>':''}`}</article>`).join('');
-$('.paper').innerHTML=essayData.pages.map((page,index)=>`<section class="source-page" aria-label="作文第 ${index+1} 頁"><small>第 ${index+1} 頁 / 共 ${essayData.pages.length} 頁</small><div class="source-image"><img src="${essayData.imageUrls?.[index] || `./assets/lin-junxi-${index+1}.jpg`}" alt="${essayData.student}作文第 ${index+1} 頁">${page.marks.map(mark=>mark.anchor?`<button class="anchor ${mark.className.includes('highlight')?'good':''} ${active===Number(mark.anchor.split('-')[1])?'active':''}" style="${mark.style}" data-anchor="${mark.anchor.split('-')[1]}" aria-label="查看批註 ${Number(mark.anchor.split('-')[1])+1}"></button>`:`<span class="typo-mark" style="${mark.style}" title="${esc(mark.label)}" aria-label="${esc(mark.label)}"></span>`).join('')}</div></section>`).join('');
-const cellMarkup=c=>{const ids=(c.ids||c.anchor||'').split(/[\s,]+/).map(x=>x.replace('annotation-',''));const chosen=ids.includes(String(active));return `<span class="${esc(c.cls.replace(/\bactive\b/g,'').trim())}${chosen?' active':''}" ${c.anchor?`data-anchor="${c.anchor.replace('annotation-','')}" data-note-ids="${ids.join(',')}" role="button" tabindex="0" aria-label="查看批註：${esc(c.text)}"`:''} ${c.title?`title="${esc(c.title)}"`:''} ${c.cls.includes('blank')?'aria-hidden="true"':''}>${esc(c.text)}</span>`};
-$('#text-view').innerHTML=`<div class="manuscript-document">${essayData.gridRows.map((rows,i)=>`<section class="manuscript-paragraph" aria-label="作文第 ${i+1} 段">${rows.map(row=>`<div class="manuscript-row"><div class="manuscript-group grid">${row.slice(0,20).map(cellMarkup).join('')}</div>${row.length>20?`<div class="manuscript-group overflow">${row.slice(20).map(cellMarkup).join('')}</div>`:''}</div>`).join('')}</section>`).join('')}</div>`;
+$('#count').textContent=notes.length;$('#cards').innerHTML=notes.map((n,i)=>{const teacher=n[0]===teacherCommentCategory;const label=esc(displayAnnotationCategory(n));return `<article class="note ${teacher?'teacher-comment':n[3]?'good':''} ${active===i?'active':''}" data-note="${i}" tabindex="0" aria-label="批註 ${i+1} ${label}"><div class="note-header"><span class="number">${String(i+1).padStart(2,'0')}</span><span>${teacher?label:n[3]?'佳句賞析':'優化建議'}</span>${teacher?'':`<span class="tag">${label}</span>`}<button class="edit" data-edit="${i}" aria-label="編輯批註 ${i+1}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15zM4 23h16"/></svg></button>${n[4]?`<button type="button" class="delete-comment" data-delete="${i}" aria-label="刪除老師評語">刪除</button>`:''}</div><blockquote class="quote">${esc(n[1])}</blockquote>${editing===i?`${teacher && isTeacherCommentReview?`<label class="teacher-title-field">標註名稱<input data-teacher-title maxlength="30" value="${label}"></label>`:''}<textarea aria-label="批註內容">${esc(n[2])}</textarea><div class="edit-actions"><button data-cancel>取消</button><button class="primary" data-done="${i}">保存批註</button></div>`:`<p>${esc(n[2])}</p>${essayData.notes[i]?.unlocated?'<small class=unlocated>暫無對應位置</small>':''}`}</article>`}).join('');
+$('.paper').innerHTML=essayData.pages.map((page,index)=>`<section class="source-page" aria-label="作文第 ${index+1} 頁"><small>第 ${index+1} 頁 / 共 ${essayData.pages.length} 頁</small><div class="source-image" ${teacherEditor?`data-comment-page="${index}"`:''}><img src="${essayData.imageUrls?.[index] || `./assets/lin-junxi-${index+1}.jpg`}" alt="${essayData.student}作文第 ${index+1} 頁">${page.marks.map(mark=>mark.anchor?`<button class="anchor ${mark.className.includes('highlight')?'good':''} ${active===Number(mark.anchor.split('-')[1])?'active':''}" style="${mark.style}" data-anchor="${mark.anchor.split('-')[1]}" aria-label="查看批註 ${Number(mark.anchor.split('-')[1])+1}"></button>`:`<span class="typo-mark" style="${mark.style}" title="${esc(mark.label)}" aria-label="${esc(mark.label)}"></span>`).join('')}${teacherEditor?.imageMarks(index).join('') || ''}</div></section>`).join('');
+let reviewRow = -1;
+const cellMarkup=(cell,column)=>{const c=teacherEditor?.textCell(cell,reviewRow,column) || cell;const ids=(c.ids||c.anchor||'').split(/[\s,]+/).map(x=>x.replace('annotation-',''));const chosen=ids.includes(String(active));return `<span class="${esc(c.cls.replace(/\bactive\b/g,'').trim())}${chosen?' active':''}" ${teacherEditor?`data-comment-row="${reviewRow}" data-comment-column="${column}"`:''} ${c.anchor?`data-anchor="${c.anchor.replace('annotation-','')}" data-note-ids="${ids.join(',')}" role="button" tabindex="0" aria-label="查看批註：${esc(c.text)}"`:''} ${c.title?`title="${esc(c.title)}"`:''} ${c.cls.includes('blank')?'aria-hidden="true"':''}>${esc(c.text)}</span>`};
+$('#text-view').innerHTML=`<div class="manuscript-document">${essayData.gridRows.map((rows,i)=>`<section class="manuscript-paragraph" aria-label="作文第 ${i+1} 段">${rows.map(row=>{reviewRow+=1;return `<div class="manuscript-row"><div class="manuscript-group grid">${row.slice(0,20).map(cellMarkup).join('')}</div>${row.length>20?`<div class="manuscript-group overflow">${row.slice(20).map((cell,column)=>cellMarkup(cell,column+20)).join('')}</div>`:''}</div>`}).join('')}</section>`).join('')}</div>`;
+$('.paper').querySelectorAll('.teacher-anchor').forEach(anchor => anchor.classList.toggle('active', Number(anchor.dataset.anchor) === active));
 document.querySelectorAll('.source-image img').forEach(img=>img.onload=lines);
 requestAnimationFrame(lines)}
-function lines(){const svg=$('.connections'),base=$('.workspace').getBoundingClientRect(),paper=$('.paper-scroll').getBoundingClientRect(),panel=$('.notes-scroll').getBoundingClientRect();svg.innerHTML='';if(!['image','text'].includes(mode)||currentTab!=='notes'||innerWidth<1200||$('.workspace').hidden)return;notes.forEach((n,i)=>{const anchor=findAnchor(i);if(!anchor)return;const a=anchor.getBoundingClientRect(),b=document.querySelector(`[data-note="${i}"]`).getBoundingClientRect();let ay=a.top+a.height/2,by=b.top+31;if(ay<paper.top||ay>paper.bottom||by<panel.top||by>panel.bottom)return;let x=a.right-base.left,y=ay-base.top,x2=b.left-base.left,y2=by-base.top;svg.innerHTML+=`<path class="${i===active?'active':''}" stroke="${n[3]?'#89ac6c':'#4998dc'}" ${n[3]?'':'stroke-dasharray="3 4"'} d="M${x},${y} C${x+95},${y} ${x2-90},${y2} ${x2},${y2}"/>`})}
+function lines(){const svg=$('.connections'),base=$('.workspace').getBoundingClientRect(),paper=$('.paper-scroll').getBoundingClientRect(),panel=$('.notes-scroll').getBoundingClientRect();svg.innerHTML='';if(!['image','text'].includes(mode)||currentTab!=='notes'||innerWidth<1200||$('.workspace').hidden)return;notes.forEach((n,i)=>{const anchor=findAnchor(i);if(!anchor)return;const a=anchor.getBoundingClientRect(),b=document.querySelector(`[data-note="${i}"]`).getBoundingClientRect();let ay=a.top+a.height/2,by=b.top+31;if(ay<paper.top||ay>paper.bottom||by<panel.top||by>panel.bottom)return;let x=a.right-base.left,y=ay-base.top,x2=b.left-base.left,y2=by-base.top;svg.innerHTML+=`<path class="${i===active?'active':''}" stroke="${n[0]===teacherCommentCategory?'#8756b7':n[3]?'#89ac6c':'#4998dc'}" ${n[3]?'':'stroke-dasharray="3 4"'} d="M${x},${y} C${x+95},${y} ${x2-90},${y2} ${x2},${y2}"/>`})}
 function findAnchor(i){const scope=mode==='text'?'#text-view':'.paper';return [...document.querySelectorAll(`${scope} [data-anchor]`)].find(el=>(el.dataset.noteIds||el.dataset.anchor).split(',').includes(String(i)))}
 function highlightCells(){document.querySelectorAll('#text-view [data-note-ids]').forEach(el=>el.classList.toggle('active',el.dataset.noteIds.split(',').includes(String(active))))}
 function select(i,from){if(editing>=0&&editing!==i){notify('請先保存或取消正在編輯的批註');return}active=i;document.querySelectorAll('[data-note]').forEach(el=>el.classList.toggle('active',+el.dataset.note===i));document.querySelectorAll('.anchor').forEach(el=>el.classList.toggle('active',+el.dataset.anchor===i));highlightCells();if(from==='anchor'){setTab('notes');document.querySelector(`[data-note="${i}"]`).scrollIntoView({block:'nearest',behavior:'smooth'});if(innerWidth<1200)setPane('marking')}else if(mode==='image'||mode==='text'){const anchor=findAnchor(i);if(anchor)anchor.scrollIntoView({block:'nearest',behavior:'smooth'});else notify('此批註暫無對應位置')}lines()}
-$('#cards').onclick=e=>{const edit=e.target.closest('[data-edit]'),done=e.target.closest('[data-done]');if(edit){if(editing>=0&&editing!==+edit.dataset.edit){notify('請先保存或取消正在編輯的批註');return}editing=+edit.dataset.edit;active=editing;render();$('#cards textarea').focus()}else if(done){const v=$('#cards textarea').value.trim();if(!v){notify('請輸入批註內容');return}notes[+done.dataset.done][2]=v;editing=-1;markDirty();render()}else if(e.target.closest('[data-cancel]')){editing=-1;render()}else if(!e.target.closest('textarea')&&e.target.closest('[data-note]'))select(+e.target.closest('[data-note]').dataset.note,'card')};
+$('#cards').onclick=e=>{const edit=e.target.closest('[data-edit]'),done=e.target.closest('[data-done]');const remove=e.target.closest('[data-delete]');if(remove){if(editing>=0){notify('請先保存或取消正在編輯的批註');return}if(confirm('刪除這則老師評語？')){notes.splice(Number(remove.dataset.delete),1);active=0;markDirty();render()}return}if(edit){if(editing>=0&&editing!==+edit.dataset.edit){notify('請先保存或取消正在編輯的批註');return}editing=+edit.dataset.edit;active=editing;render();$('#cards textarea').focus()}else if(done){const v=$('#cards textarea').value.trim();if(!v){notify('請輸入批註內容');return}const note=notes[Number(done.dataset.done)];note[2]=v;const titleInput=$('[data-teacher-title]');if(titleInput)note[5]=titleInput.value.trim() || teacherCommentLabel;editing=-1;markDirty();render()}else if(e.target.closest('[data-cancel]')){editing=-1;render()}else if(!e.target.closest('textarea')&&e.target.closest('[data-note]'))select(+e.target.closest('[data-note]').dataset.note,'card')};
 $('#cards').onkeydown=e=>{if(e.target.matches('[data-note]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(+e.target.dataset.note,'card')}};
 $('.paper-scroll').onkeydown=e=>{if(e.target.matches('[data-anchor]')&&e.target.classList.contains('paper-cell')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(+e.target.dataset.anchor,'anchor')}};
-$('.paper-scroll').onclick=e=>{let a=e.target.closest('[data-anchor]');if(a)select(+a.dataset.anchor,'anchor')};
+$('.paper-scroll').onclick=e=>{if(teacherEditor?.blocksOriginalClick())return;let a=e.target.closest('[data-anchor]');if(a)select(+a.dataset.anchor,'anchor')};
 function setMode(m){mode=m;$('.paper').hidden=m!=='image';$('#text-view').hidden=m!=='text';for(const name of ['image','text']){const button=$('#'+name+'-tab');button.classList.toggle('selected',m===name);button.setAttribute('aria-selected',String(m===name))}$('.counts').innerHTML='總字數 <b>497</b> 字 <i>｜</i> 疑似錯別字 <strong>17</strong> 字';$('.paper-scroll').scrollTop=0;highlightCells();lines()}
 $('#image-tab').onclick=()=>setMode('image');$('#text-tab').onclick=()=>setMode('text');
 $('#toggle-typos').onclick=()=>{const hidden=document.body.classList.toggle('typos-hidden');$('#toggle-typos').setAttribute('aria-pressed',String(!hidden));$('#toggle-typos').innerHTML='<i class="red"></i>疑似錯別字：'+(hidden?'關':'開')};
 function setTab(t){if(summaryEditing){notify('請先確認或取消正在編輯的總評');return}if(editing>=0&&t!=='notes'){notify('請先保存或取消正在編輯的批註');return}currentTab=t;$('#notes-panel').hidden=t!=='notes';$('#score-panel').hidden=t!=='score';$('#notes-tab').classList.toggle('active',t==='notes');$('#notes-tab').setAttribute('aria-selected',String(t==='notes'));$('#score-tab').setAttribute('aria-selected',String(t==='score'));$('#score-mode').hidden=t!=='score';$('#score-tab').classList.toggle('active',t==='score');lines()}
 $('#notes-tab').onclick=()=>setTab('notes');$('#score-tab').onclick=()=>setTab('score');
-$('#save').onclick=()=>{if(editing>=0){notify('請先保存正在編輯的批註');return}try{localStorage.setItem('essay-handwritten-lin-junxi-v1',JSON.stringify(notes));dirty=false;$('#dirty').textContent='';notify('修改已保存')}catch{notify('保存失敗，請重試')}};
+$('#save').onclick=()=>{if(editing>=0){notify('請先保存正在編輯的批註');return}try{localStorage.setItem(notesKey,JSON.stringify(notes));dirty=false;$('#dirty').textContent='';notify('修改已保存')}catch{notify('保存失敗，請重試')}};
 $('#collapse').onclick=()=>{document.body.classList.toggle('collapsed');$('#collapse').setAttribute('aria-label',document.body.classList.contains('collapsed')?'展開選單':'收合選單');requestAnimationFrame(lines)};
-function leave(){if((dirty||editing>=0||summaryEditing)&&!confirm('修改尚未保存，確定放棄並離開？'))return false;if(dirty||editing>=0||summaryEditing){try{notes=primaryReportContext?structuredClone(defaults):(JSON.parse(localStorage.getItem('essay-handwritten-lin-junxi-v1'))||structuredClone(defaults))}catch{notes=structuredClone(defaults)}dirty=false;editing=-1;$('#dirty').textContent='';render()}return true}
+function leave(){if((dirty||editing>=0||summaryEditing)&&!confirm('修改尚未保存，確定放棄並離開？'))return false;if(dirty||editing>=0||summaryEditing){notes=loadAnnotations();dirty=false;editing=-1;$('#dirty').textContent='';render()}return true}
 function showTaskPage(page){if(!leave())return;$('.workspace').hidden=page!=='detail';$('.heading').hidden=page!=='detail';$('.mobile-tabs').hidden=page!=='detail';$('#task-view').hidden=page!=='overview';$('#task-list').hidden=page!=='tasks';history.replaceState(null,'','#'+page);if(page==='detail')requestAnimationFrame(lines)}
 function task(){showTaskPage('overview')}
 function taskList(){showTaskPage('tasks')}
@@ -105,6 +146,16 @@ $('#cancel-print').onclick=closePrint;$('#close-print').onclick=closePrint;$('#p
 $('#do-print').onclick=()=>openPaperPreview();
 $('.preview .current').onclick=e=>{e.preventDefault();taskList()};
 if(location.hash==='#detail')openReport();else if(location.hash==='#overview')task();else taskList();
+if (isTeacherCommentReview) {
+  document.addEventListener('DOMContentLoaded', () => {
+    const showOnEntry = location.hash === '#detail';
+    if (showOnEntry) {
+      setTab('notes');
+      setPane('marking');
+    }
+    mountTeacherCommentDemand({ showOnEntry });
+  });
+}
 
 const aiParagraphs=["在中國眾多故事人物中，我最喜歡的是《三國演義》中的楊修。他才思敏捷，善於從細微之處察覺他人的心意。雖然他最終因恃才放曠而招致殺身之禍，我仍欣賞他的才智，也從他的遭遇中得到警惕。", "楊修擔任曹操的行軍主簿時，曾遇到一件與「雞肋」有關的事。曹操因見碗中雞肋，便以「雞肋」為夜間口令。楊修聽後，認為雞肋食之無味、棄之可惜，正像當時進退兩難的戰局，於是喚隨行軍士收拾行裝，準備回程。他能把一句口令與眼前的處境聯繫起來，顯出敏銳的觀察力和推斷能力。", "除了洞察局勢，楊修也擅長拆解文字。塞北送來一盒酥餅，曹操在盒上寫下「一盒酥」。楊修看見後，便拿匙子與眾人分吃，並將三字拆解為「一人一口酥」。這份機智讓我佩服，但他未經詢問便行動，也顯出過於自信的一面。", "花園門上題「活」字的故事，更讓我看見他的聰慧與張揚。眾人不解曹操的意思，楊修卻指出，門內添「活」便成了「闊」，是嫌園門太寬。改建後曹操果然滿意。楊修雖猜中了心意，卻也在眾人面前顯露自己能看穿曹操，沒有顧及對方的感受。", "楊修的悲劇使我明白，才智固然可貴，謙遜與審慎同樣重要。我欣賞他的敏銳，卻不願重蹈他恃才放曠的覆轍。往後學習和與人相處時，我希望自己既肯動腦思考，也懂得先聆聽、再表達，讓才智用得恰當。"];
 const aiWordCount=aiParagraphs.join('').replace(/[\s\p{P}\p{S}]/gu,'').length;

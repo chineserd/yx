@@ -270,3 +270,254 @@ body.primary-embedded .score-print-insights li{line-height:1.5;margin-bottom:5px
 body.primary-embedded .score-print-footer{display:none}
 @media(max-width:850px){body.primary-embedded #score-panel .score-dimension .dimension-header>label{flex-basis:108px}body.primary-embedded #score-panel .primary-rule-dimension .dimension-header>label{flex-basis:130px}}
 @media print{body.primary-embedded .report-sheet{padding:10.6mm 12.2mm 12mm!important}body.primary-embedded .report-sheet::after{right:12.2mm;bottom:6.3mm}}
+
+/* 老師評語沿用批註卡與原稿標記，紫色區分老師劃選的原文。 */
+.source-image .teacher-anchor,
+.teacher-selection-draft {
+  position: absolute;
+  border: 1px solid #8756b7;
+  background: #8756b72b;
+  border-radius: 3px;
+}
+.teacher-selection-draft { z-index: 4; pointer-events: none; }
+.source-image .teacher-anchor { z-index: 4; }
+.source-image .teacher-anchor.active { outline-color: #8756b7; background: #8756b733; }
+#text-view .paper-cell.teacher-cell {
+  background: #f1e8fa;
+  text-decoration: underline 2px #8756b7;
+  text-underline-offset: .22em;
+}
+#text-view .paper-cell.teacher-cell.active { outline: 1px solid #8756b7; z-index: 1; }
+.note.teacher-comment { color: #644184; background: #f4eefb; border-color: #d8c5ec; }
+.note.teacher-comment.active { border-color: #8756b7; }
+.teacher-comment .edit, .teacher-comment .delete-comment { color: #644184; }
+.teacher-comment .delete-comment { border: 0; background: transparent; padding: 2px 6px; }
+.teacher-comment-editor {
+  position: fixed;
+  z-index: 25;
+  margin: 0;
+  width: min(272px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 12px 13px;
+  border: 1px solid #e1d1f0;
+  border-radius: 14px;
+  background: #fff;
+  color: #503568;
+  box-shadow: 0 6px 20px #41305024;
+}
+.teacher-comment-header,
+.teacher-comment-header h2,
+.teacher-comment-name {
+  display: flex;
+  align-items: center;
+}
+.teacher-comment-header {
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.teacher-comment-header h2 {
+  flex: none;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+}
+.teacher-comment-icon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f2e8fa;
+  color: #8756b7;
+}
+.teacher-comment-header svg {
+  width: 14px;
+  height: 14px;
+}
+.teacher-comment-name {
+  min-width: 0;
+  max-width: 126px;
+  padding-left: 6px;
+  border: 1px solid #eadff3;
+  border-radius: 6px;
+  background: #fff;
+}
+.teacher-comment-name input {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 1px;
+  border: 0;
+  background: transparent;
+  color: #674382;
+  font: inherit;
+  font-size: 12px;
+}
+.teacher-comment-name input:focus {
+  outline: none;
+}
+.teacher-comment-name:focus-within {
+  outline: 2px solid #8756b7;
+  outline-offset: 1px;
+}
+.teacher-comment-name button {
+  display: grid;
+  flex: 0 0 24px;
+  height: 24px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #75509b;
+}
+.teacher-comment-body {
+  overflow: hidden;
+  border: 1px solid #8756b7;
+  border-radius: 8px;
+}
+.teacher-comment-body:focus-within {
+  box-shadow: 0 0 0 2px #eee2f9;
+}
+.teacher-title-field {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  color: #573b70;
+  font-size: 12px;
+}
+.teacher-title-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid #c9a8e4;
+  border-radius: 6px;
+  color: #303b4c;
+  background: #fff;
+  font: inherit;
+}
+.teacher-comment-quote {
+  padding: 8px 10px 9px;
+  border-bottom: 1px solid #e8daf3;
+  background: #f7f1fb;
+}
+.teacher-comment-quote span { color: #75509b; font-size: 11px; }
+.teacher-comment-quote blockquote {
+  margin: 2px 0 0;
+  max-height: 5em;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.teacher-comment-editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  padding: 9px 10px;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  resize: vertical;
+}
+.teacher-comment-editor textarea:focus { outline: none; }
+.teacher-comment-editor .edit-actions { gap: 8px; margin-top: 10px; }
+.teacher-comment-editor .edit-actions button { padding: 5px 10px; font-size: 11px; }
+.teacher-comment-editor .edit-actions [data-cancel-comment] { border-color: transparent; color: #70647a; }
+.teacher-comment-editor .primary { background: #8452ad; border-color: #8452ad; box-shadow: none; }
+
+/* 評審入口沿用後台「需求」徽標和說明浮卡。 */
+.sidebar > .teacher-demand-menu-row {
+  position: relative;
+  padding: 0;
+}
+.teacher-demand-menu-row #task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 48px 10px 12px;
+  border: 0;
+  border-right: 3px solid #fff;
+  border-radius: 0;
+  color: #fff;
+  text-align: left;
+  font-size: 12px;
+}
+.teacher-demand-menu-row #task span { white-space: nowrap; }
+button.teacher-demand-trigger,
+.marking > .tabs > button.teacher-demand-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 18px;
+  padding: 0 5px;
+  border: 1px solid #e53935;
+  border-radius: 4px;
+  background: #e53935;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.teacher-demand-trigger[aria-expanded="true"],
+.teacher-demand-trigger:hover {
+  box-shadow: 0 0 0 3px #e5393524;
+}
+.teacher-demand-menu-row .teacher-demand-trigger {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+}
+.collapsed .teacher-demand-menu-row .teacher-demand-trigger { display: none; }
+.collapsed .teacher-demand-menu-row #task { padding-right: 8px; }
+.teacher-demand-card {
+  position: fixed;
+  z-index: 24;
+  width: min(318px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 14px 15px;
+  border: 1px solid #d8e4f3;
+  border-left: 3px solid #3563ff;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 12px 30px #183c6a24;
+  color: #344054;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.teacher-demand-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.teacher-demand-card h2 { margin: 0; color: #1d3355; font-size: 13px; }
+.teacher-demand-card h3 { margin: 9px 0 3px; color: #344054; font-size: 12px; }
+.teacher-demand-card p,
+.teacher-demand-card ol { margin: 0; color: #526174; }
+.teacher-demand-card ol { padding-left: 19px; }
+.teacher-demand-card li + li { margin-top: 3px; }
+.teacher-demand-card-head button {
+  display: grid;
+  flex: 0 0 22px;
+  height: 22px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #718096;
+  font-size: 18px;
+  line-height: 1;
+}
+.teacher-demand-card-head button:hover { background: #f2f5fa; color: #344054; }
+@media (max-width: 760px) {
+  .teacher-demand-menu-row .teacher-demand-trigger { display: none; }
+  .teacher-demand-menu-row #task { padding-right: 8px; }
+}

@@ -2,7 +2,7 @@
   "meta": {
     "title": "中文路需求原型汇总",
     "subtitle": "Product Prototype Overview · 产品经理维护",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2026-12-28",
     "owner": "PM",
     "version": "1.0"
   },
@@ -97,13 +97,13 @@
         {
           "id": "LOCAL-essay-score-20261224",
           "status": "in-progress",
-          "title": "作文評分設置",
-          "folderName": "作文評分設置",
-          "localSource": "02 可开发-进入排期/中文科/作文評分設置",
+          "title": "小學版-作文評分設置",
+          "folderName": "小學版-作文評分設置",
+          "localSource": "02 可开发-进入排期/中文科/小學版-作文評分設置",
           "previewUrl": "./essay-score/",
           "businessCategory": "中文科",
           "createdAt": "2026-12-24",
-          "updatedAt": "2026-12-24"
+          "updatedAt": "2026-12-28"
         },
         {
           "id": "REQ-CHINESE-OPTIMIZATIONS",
@@ -119,13 +119,35 @@
         {
           "id": "LOCAL-recitation-20261215",
           "status": "in-progress",
-          "title": "朗诵比赛",
-          "folderName": "朗诵比赛",
-          "localSource": "02 可开发-进入排期/朗诵比赛",
+          "title": "朗誦比賽－APP 页面优化、后台音频批量上传與诵材预览",
+          "folderName": "朗誦比賽－APP 页面优化、后台音频批量上传與诵材预览",
+          "localSource": "02 可开发-进入排期/朗誦比賽－APP 页面优化、后台音频批量上传與诵材预览",
           "previewUrl": "./recitation/",
           "businessCategory": "普通话科",
-          "updatedAt": "2026-12-24",
+          "updatedAt": "2026-12-28",
           "createdAt": "2026-12-15"
+        },
+        {
+          "id": "LOCAL-b9308df5d432",
+          "status": "in-progress",
+          "title": "作文批改－自定義批註改名（預設「老師評語」）",
+          "folderName": "作文批改－自定義批註改名（預設「老師評語」）",
+          "localSource": "02 可开发-进入排期/中文科/作文批改－自定義批註改名（預設「老師評語」）",
+          "previewUrl": "./teacher-comments/",
+          "businessCategory": "中文科",
+          "updatedAt": "2026-12-28",
+          "createdAt": "2026-12-25"
+        },
+        {
+          "id": "LOCAL-4668da30e33e",
+          "status": "in-progress",
+          "title": "小學學情分析－僅顯示命題寫作",
+          "folderName": "小學學情分析－僅顯示命題寫作",
+          "localSource": "02 可开发-进入排期/中文科/小學學情分析－僅顯示命題寫作",
+          "previewUrl": "./primary-learning-analysis/",
+          "businessCategory": "中文科",
+          "updatedAt": "2026-12-28",
+          "createdAt": "2026-12-25"
         }
       ],
       "expanded": true,
@@ -143,55 +165,55 @@
         {
           "id": "LOCAL-8a99c8a5b6eb",
           "status": "in-progress",
-          "title": "作文-写后指导",
-          "folderName": "作文-写后指导",
-          "localSource": "03 评审中/中文科/作文-写后指导",
+          "title": "作文寫後指導－修改稿提交與二次批改",
+          "folderName": "作文寫後指導－修改稿提交與二次批改",
+          "localSource": "03 评审中/中文科/作文寫後指導－修改稿提交與二次批改",
           "previewUrl": "./essay-after/",
           "businessCategory": "中文科",
-          "updatedAt": "2026-12-16",
+          "updatedAt": "2026-12-28",
           "createdAt": "2026-09-03"
         },
         {
           "id": "LOCAL-teacher-leave-20261208",
           "status": "in-progress",
-          "title": "老师请假-后台-OMS",
-          "folderName": "老师请假-后台-OMS",
-          "localSource": "03 评审中/中文路/老师请假-后台-OMS",
+          "title": "教師請假－申請審核與課程調整",
+          "folderName": "教師請假－申請審核與課程調整",
+          "localSource": "03 评审中/中文路/教師請假－申請審核與課程調整",
           "previewUrl": "./teacher-leave/",
           "businessCategory": "中文路",
-          "updatedAt": "2026-12-15",
+          "updatedAt": "2026-12-28",
           "createdAt": "2026-12-08"
         },
         {
           "id": "LOCAL-a55f61db830b",
           "status": "in-progress",
-          "title": "分享赠堂-弹窗提醒",
-          "folderName": "分享赠堂-弹窗提醒",
-          "localSource": "03 评审中/分享赠堂-弹窗提醒",
+          "title": "分享贈堂－App 首頁彈窗與投放配置",
+          "folderName": "分享贈堂－App 首頁彈窗與投放配置",
+          "localSource": "03 评审中/分享贈堂－App 首頁彈窗與投放配置",
           "previewUrl": "./share-popup/",
           "businessCategory": "中文路",
-          "updatedAt": "2026-12-07",
+          "updatedAt": "2026-12-28",
           "createdAt": "2026-12-03"
         },
         {
           "id": "LOCAL-4146e5af8605",
           "status": "in-progress",
-          "title": "分享赠堂-统计文案与规则调整",
-          "folderName": "分享赠堂-统计文案与规则调整",
-          "localSource": "03 评审中/分享赠堂-统计文案与规则调整",
+          "title": "分享贈堂－贈課到帳統計與日期篩選",
+          "folderName": "分享贈堂－贈課到帳統計與日期篩選",
+          "localSource": "03 评审中/分享贈堂－贈課到帳統計與日期篩選",
           "previewUrl": "./share-gift-copy-rules/",
-          "updatedAt": "2026-12-07",
+          "updatedAt": "2026-12-28",
           "createdAt": "2026-12-07"
         },
         {
           "id": "LOCAL-e7d1efe5f6a0",
           "status": "in-progress",
-          "title": "分享邀请与渠道统计",
-          "folderName": "分享邀请与渠道统计",
-          "localSource": "03 评审中/分享邀请与渠道统计",
+          "title": "分享邀請－諮詢登記與渠道轉化統計",
+          "folderName": "分享邀請－諮詢登記與渠道轉化統計",
+          "localSource": "03 评审中/分享邀請－諮詢登記與渠道轉化統計",
           "previewUrl": "./invite-channels/",
           "businessCategory": "中文路",
-          "updatedAt": "2026-12-08",
+          "updatedAt": "2026-12-28",
           "createdAt": "2026-10-29"
         }
       ]

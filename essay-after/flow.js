@@ -106,7 +106,7 @@ function showPreviewView() {
   document.querySelectorAll('[data-preview-stage]').forEach(link=>link.removeAttribute('aria-current'));
   activeRoute = resolved || view;
   const titles = { prd: 'PRD', 'flow-diagram': '流程圖' };
-  document.title = `作文寫後指導｜${titles[view] || (view.startsWith('student-') ? '啟達平板學生端' : '歷史參考')}`;
+  document.title = `作文寫後指導－修改稿提交與二次批改｜${titles[view] || (view.startsWith('student-') ? '啟達平板學生端' : '歷史參考')}`;
   window.dispatchEvent(new CustomEvent('previewview', { detail: view }));
   const target = section && document.getElementById(section);
   if (target && target.closest('[data-view]')?.dataset.view === view) {

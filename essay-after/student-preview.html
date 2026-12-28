@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="作文寫後指導需求與流程圖" />
-    <title>作文寫後指導｜PRD</title>
+    <title>作文寫後指導－修改稿提交與二次批改｜PRD</title>
     <script src="./backend-entry-compat.js?v=20261109-unified-backend"></script>
     <link rel="stylesheet" href="styles.css?v=872febc01f" />
     <link rel="stylesheet" href="flow.css?v=20261203-edit-flow-2" />
@@ -27,7 +27,7 @@
   <style>.requirement-identity.requirement-identity{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;flex-shrink:0;gap:0;margin:0 12px 0 0;padding:0 0 0 11px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#334155;font:700 12px/18px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;white-space:nowrap;cursor:default;text-decoration:none}.requirement-identity::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:28px;border-radius:2px;background:#5478e8}.requirement-identity>.requirement-label{font:400 10px/14px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;letter-spacing:1px;color:#8793a5;cursor:default}.requirement-identity>.requirement-name{font:inherit;color:#334155;cursor:default}</style><style>.after-requirements{padding-left:20px}.after-requirements li+li{margin-top:10px}.after-requirements p{margin-top:3px}</style><script id="github-pages-prototype-redirect">if(location.hostname==="chineserd.github.io")location.replace("https://chineserd-prototypes.pages.dev"+location.pathname+location.search+location.hash);</script>
 </head>
   <body>
-<nav class="preview-nav" aria-label="需求預覽導航"><span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">作文寫後指導</span></span><a href="中文作文.html#/backend/publish-essay" data-view-link="backend">後台</a><a href="#/student-learning" data-view-link="student-tablet">學生-啟達平板端</a><a href="#/prd" data-view-link="prd">PRD</a><a href="#/flow-diagram" data-view-link="flow-diagram">流程圖</a><a class="history-link" href="../../../">歷史需求彙總頁</a></nav>
+<nav class="preview-nav" aria-label="需求預覽導航"><span class="requirement-identity"><span class="requirement-label">需求名稱</span><span class="requirement-name">作文寫後指導－修改稿提交與二次批改</span></span><a href="中文作文.html#/backend/publish-essay" data-view-link="backend">後台</a><a href="#/student-learning" data-view-link="student-tablet">學生-啟達平板端</a><a href="#/prd" data-view-link="prd">PRD</a><a href="#/flow-diagram" data-view-link="flow-diagram">流程圖</a><a class="history-link" href="../../../">歷史需求彙總頁</a></nav>
 <script>if(location.pathname.split('/').includes('essay-after'))document.querySelector('.preview-nav .history-link').href='../';</script>
 <main data-view="student-flow" class="student-flow-view" hidden aria-label="学生端流程"><iframe title="作文写前指导-前端流程" src="/__local/external-essay-prewriting-guide/#/" loading="lazy"></iframe><a class="student-flow-open" href="https://www.chineserd.com/essay-prewriting-guide/#/" target="_blank" rel="noopener noreferrer">在新页面打开学生端流程 ↗</a></main>
 <main data-view="student-empty" class="student-empty-view" hidden aria-label="學生端預覽"><p class="student-empty-copy">待補充</p></main>
@@ -493,7 +493,7 @@
     
 <main class="pad-guide" data-view="student-improved" hidden><div id="padApp"></div></main>
 <main class="document-view" data-title="PRD" data-view="prd" hidden>
-  <header class="doc-heading"><h1>作文寫後指導</h1><span>PRD · V0.7 · 更新日期 2026-12-08</span><span class="phase">待評審</span><p>教師在發佈作文任務時開啟寫後指導。學生完成初稿並收到批改後，逐條處理修改意見，形成修改後的文章。</p></header>
+  <header class="doc-heading"><h1>作文寫後指導－修改稿提交與二次批改</h1><span>PRD · V0.7 · 更新日期 2026-12-08</span><span class="phase">待評審</span><p>教師在發佈作文任務時開啟寫後指導。學生完成初稿並收到批改後，逐條處理修改意見，形成修改後的文章。</p></header>
   <section class="flow-section" id="ports"><h2>涉及端口 · 菜單 · 功能點</h2><ol>
     <li><b>教師後台｜發佈任務 → 任務設置 → 功能配置</b><p>按任務開啟「寫後指導（可選）」，與寫前指導並列。</p></li>
     <li><b>教師後台｜任務管理 → 命題作文 → 寫後作文／任務詳情</b><p>在任務列表、成績概覽及學生答題情況中查看寫後指導的開啟狀態與處理進度。</p></li>
@@ -543,7 +543,7 @@
 </main>
 <main class="after-flow-page" data-title="流程圖" data-view="flow-diagram" hidden>
   <div class="after-flow-heading">
-    <div><h1>作文寫後指導｜角色與菜單流程圖</h1><p>發佈任務與開關 → 初稿及批改 → 逐條處理意見 → 查看寫後結果</p></div>
+    <div><h1>作文寫後指導－修改稿提交與二次批改｜角色與菜單流程圖</h1><p>發佈任務與開關 → 初稿及批改 → 逐條處理意見 → 查看寫後結果</p></div>
     <div class="after-flow-controls" role="group" aria-label="流程圖檢視控制">
       <button type="button" data-flow-zoom="out" aria-label="縮小流程圖">−</button>
       <output id="afterFlowZoom" aria-live="polite">90%</output>
