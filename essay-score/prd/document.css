@@ -27,6 +27,11 @@ h1{font-size:18px}h2{font-size:16px;margin:25px 0 10px}h3{font-size:15px;margin:
 h2[id],h3[id],h4[id]{scroll-margin-top:70px}
 .version,.intro{color:#52647a;font-size:13px}
 p{margin:7px 0}ol,ul{margin:6px 0;padding-inline-start:22px}li+li{margin-top:4px}
+.review-checklist{margin-top:12px;padding:9px 12px;border:1px solid #e2e8f0;border-radius:6px}
+.review-checklist summary{color:#2157b8;font-weight:600;cursor:pointer}
+.review-checklist summary:focus-visible{outline:2px solid #3563ff;outline-offset:3px}
+.review-checklist ol{margin:8px 0 0}
+.review-checklist li+li{margin-top:6px}
 .contents li+li{margin:0}
 .score-sums dd{font-variant-numeric:tabular-nums}
 .score-sums{
@@ -86,3 +91,15 @@ thead,tfoot{background:#f3f6fb}tbody th{font-weight:600}
 .conversion-figure figcaption{margin-top:6px;font-size:13px;color:#52647a}
 
 .document .adjusted{color:#b42318;font-weight:650}
+
+.ratio-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border:1px solid #ddcda5;
+  border-left:4px solid #ad832f;
+  border-radius:8px;
+  background:#fff9eb;
+}
+.ratio-note h4{margin:0 0 6px}
+.ratio-note .ratio-formula{margin:10px 0}
+.ratio-result{margin:10px 0 0;padding-top:9px;border-top:1px solid #ddcda5}

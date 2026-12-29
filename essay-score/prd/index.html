@@ -35,7 +35,7 @@
     <main class="document">
       <div class="document-head">
         <h1>小學版-作文評分設置</h1>
-        <span class="version">PRD · V1.9 · 更新日期 2026-12-29</span>
+        <span class="version">PRD · V1.12 · 更新日期 2026-12-29</span>
       </div>
       <p class="intro">學校設定分數區間，作文報告顯示換算後成績。</p>
 
@@ -55,6 +55,19 @@
           <li>其他端、報告、匯出或統計要同步嗎？</li>
           <li>缺值、失敗、取消或刷新時如何處理？</li>
         </ul>
+        <details class="review-checklist">
+          <summary>完整走查清單（8 項）</summary>
+          <ol>
+            <li><strong>角色與入口</strong>　哪些角色可查看、編輯或保存評分設定？設定和報告是否只適用於對應學校？</li>
+            <li><strong>觸發與生效</strong>　校本設定保存後，首次批改和重算分別使用哪個版本？重算由何時或哪項操作觸發？</li>
+            <li><strong>預設與範圍</strong>　P2、P3–P4、P5–P6 是否分開套用設定？修改滿分後，分檔是否完整覆蓋 0 分至滿分？</li>
+            <li><strong>換算與展示</strong>　各維度是否在對應檔位換算並取整，再加總？P2 示例是否得到原始 66／100、校本 68／100，報告是否沿用原評級與評語？</li>
+            <li><strong>異常與邊界</strong>　系統能否區分有效的 0 分與缺值？區間無效、原始分與評級不符或重算失敗時，頁面顯示甚麼？</li>
+            <li><strong>保存與恢復</strong>　取消、切換年級和刷新後，各自保留哪一份設定？保存失敗後，已輸入的內容能否保留供重試？</li>
+            <li><strong>歷史資料與跨端</strong>　已發布成績沿用哪一版設定？舊版 App、其他端、報告、匯出及統計各自讀取原始分還是換算分？</li>
+            <li><strong>驗收與依據</strong>　能否用同一篇作文逐項核對原始分、校本分、總分，以及計算所用的原始標準和校本設定版本？</li>
+          </ol>
+        </details>
       </section>
 
       <section aria-labelledby="rules">
@@ -70,6 +83,18 @@
         <p>AI 按原有標準批改。系統將每個維度的原始得分換算到學校設定的對應區間，各維度分別四捨五入至整數，再相加得出作文總分。</p>
 
         <p>區間相同時沿用原分。校本區間只有一個分值時取該分。原始分數缺漏或與同版本的評級區間不符時，待核對後再顯示換算總分。</p>
+
+        <aside class="ratio-note" aria-labelledby="ratio-example">
+          <h4 id="ratio-example">另一種算法：按滿分比例換算</h4>
+          <p>若只按維度滿分換算，便可直接用原得分乘以新、舊滿分的比例。各維度分別四捨五入後，再計算總分。</p>
+          <p class="ratio-formula"><strong>新得分 ＝ 原得分 × 新滿分 ÷ 原滿分</strong></p>
+          <dl class="score-sums">
+            <dt>內容</dt><dd>32 × 40 ÷ 35 ≈ 36.57，取整得 <strong class="adjusted">37／40 分</strong></dd>
+            <dt>結構</dt><dd>12 × 20 ÷ 25 ＝ 9.6，取整得 <strong class="adjusted">10／20 分</strong></dd>
+            <dt>作文總分</dt><dd>37 ＋ 10 ＋ 9 ＋ 8 ＋ 5 ＝ <strong class="adjusted">69</strong>／100 分</dd>
+          </dl>
+          <p class="ratio-result">同一篇作文，按滿分比例試算得 <strong>69／100 分</strong>。現行報告採用下方示例中的區間換算，顯示 <strong>68／100 分</strong>。</p>
+        </aside>
 
         <h4>P2 作文分數換算示例</h4>
         <p>一篇 P2 作文原得 66／100 分。學校調整以下兩個維度的滿分，紅字表示調整後的設定或因此改變的分數。</p>
