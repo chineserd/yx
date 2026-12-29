@@ -2,7 +2,7 @@
 <html lang="zh-HK">
 <head>
 <meta name="robots" content="noindex, nofollow">
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>小學版-作文評分設置 · PRD</title>
   <link rel="stylesheet" href="./document.css">
@@ -25,7 +25,7 @@
           <a href="#rules">三、業務規則</a>
           <ol>
             <li><a href="#settings">3.1 依年級設定分數</a></li>
-            <li><a href="#conversion">3.2 同檔換算與批改示例</a></li>
+            <li><a href="#conversion">3.2 維度分數換算與總分計算</a></li>
             <li><a href="#report">3.3 報告展示與重算</a></li>
           </ol>
         </li>
@@ -35,7 +35,7 @@
     <main class="document">
       <div class="document-head">
         <h1>小學版-作文評分設置</h1>
-        <span class="version">PRD · V1.1 · 更新日期 2026-12-25</span>
+        <span class="version">PRD · V1.9 · 更新日期 2026-12-29</span>
       </div>
       <p class="intro">學校設定分數區間，作文報告顯示換算後成績。</p>
 
@@ -66,42 +66,126 @@
           <li>第一檔最高分與維度滿分同步，修改後按比例重新分檔。各維度的滿分相加就是作文滿分，區間有效才可保存。</li>
         </ul>
 
-        <h3 id="conversion">3.2 同檔換算與批改示例</h3>
-        <ol>
-          <li>AI 沿用原有標準和提示詞，產生各維度的分數、評級及評語。</li>
-          <li>系統按年級、維度和評級，把原始分數按在檔內的相對位置換算到校本同一檔。區間相同則沿用原分，校本檔只有一個分值則取該分。</li>
-          <li>各維度四捨五入至整數後相加。原始分數缺漏或與同版本的評級區間不符時，待核對後再顯示換算總分。</li>
-        </ol>
+        <h3 id="conversion">3.2 維度分數換算與總分計算</h3>
+        <p>AI 按原有標準批改。系統將每個維度的原始得分換算到學校設定的對應區間，各維度分別四捨五入至整數，再相加得出作文總分。</p>
 
-        <h4>P2 批改示例 · 《我幫家人做家務》</h4>
-        <p><strong>題目要求</strong>　寫出做家務的經過和家人的反應。</p>
-        <blockquote>星期六，我幫媽媽抹桌子。我先把碗拿到廚房，再用濕布把桌子抹乾淨。媽媽笑着說「謝謝你！」我很開心，下次還想幫忙。</blockquote>
-        <p><strong>AI 評語示例</strong>　家務經過和媽媽的反應交代清楚。可補寫桌面的變化，並在對話前加冒號。</p>
-        <p>學校把「內容」滿分調至 40 分。其餘四項沿用預設。</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="內容維度的原始及校本區間">
+        <p>區間相同時沿用原分。校本區間只有一個分值時取該分。原始分數缺漏或與同版本的評級區間不符時，待核對後再顯示換算總分。</p>
+
+        <h4>P2 作文分數換算示例</h4>
+        <p>一篇 P2 作文原得 66／100 分。學校調整以下兩個維度的滿分，紅字表示調整後的設定或因此改變的分數。</p>
+        <table aria-label="已調整維度的滿分對照">
+          <thead><tr><th scope="col">維度</th><th scope="col">調整前滿分</th><th scope="col">調整後滿分</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">內容</th><td>35 分</td><td class="adjusted">40 分</td></tr>
+            <tr><th scope="row">結構</th><td>25 分</td><td class="adjusted">20 分</td></tr>
+          </tbody>
+        </table>
+        <p>其餘三個維度沿用原設定。調整前後的作文滿分均為 100 分。</p>
+
+        <h4 id="content-conversion">1. 換算「內容」得分</h4>
+        <p>原得 32 分，適用原始區間 28–35 分，對應校本區間 <strong class="adjusted">30–40 分</strong>。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="P2 內容的區間及換算示例">
           <table>
-            <thead><tr><th scope="col">內容評級</th><th scope="col">原始區間</th><th scope="col">校本區間</th></tr></thead>
+            <thead><tr><th scope="col">原始區間</th><th scope="col">校本區間（已調整）</th><th scope="col">原始得分 → 換算得分</th></tr></thead>
             <tbody>
-              <tr><th scope="row">達標</th><td>28–35</td><td>30–40</td></tr>
-              <tr><th scope="row">部分達標</th><td>14–27</td><td>15–29</td></tr>
-              <tr><th scope="row">未達標</th><td>0–13</td><td>0–14</td></tr>
+              <tr class="example-band"><th scope="row">28–35（本例）</th><td class="adjusted">30–40</td><td>28 → <span class="adjusted">30</span>、32 → <span class="adjusted">36</span>、35 → <span class="adjusted">40</span></td></tr>
+              <tr><th scope="row">14–27</th><td class="adjusted">15–29</td><td>14 → <span class="adjusted">15</span>、27 → <span class="adjusted">29</span></td></tr>
+              <tr><th scope="row">0–13</th><td class="adjusted">0–14</td><td>0 → 0、13 → <span class="adjusted">14</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="formula">「內容」原得 <strong>32 分（達標）</strong>。按原檔內的 4／7 位置換算，30 ＋ 4 ÷ 7 × 10 ≈ 35.71，四捨五入為 <strong>36 分</strong>。</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="P2 作文各維度換算">
+        <div class="conversion-example">
+          <figure class="ruler-diagram" style="--position:57.142857%" aria-label="內容原始與校本分數刻度對照">
+            <figcaption>同一篇作文在區間內的位置</figcaption>
+            <div class="ruler-pair">
+              <div class="ruler">
+                <div class="ruler-title">調整前<small>高於起點 4 分</small></div>
+                <div class="ruler-track"><span class="ruler-fill"></span><b class="ruler-mark">32 分</b></div>
+                <div class="ruler-ends"><span>28 分</span><span>35 分</span></div>
+              </div>
+              <div class="ruler school">
+                <div class="ruler-title">調整後<small>高於起點 約 5.71 分</small></div>
+                <div class="ruler-track"><span class="ruler-fill"></span><b class="ruler-mark">約 35.71 分</b></div>
+                <div class="ruler-ends"><span>30 分</span><span>40 分</span></div>
+              </div>
+            </div>
+            <p class="ruler-caption">上下兩點對齊，表示得分在區間內的相對位置相同。</p>
+          </figure>
+          <div class="conversion-math">
+            <ol>
+              <li><strong>量出原始得分高於起點多少</strong><div class="rule-text">原始得分 − 原區間下限 ＝ 原始分差</div><div>32 − 28 ＝ 4 分</div></li>
+              <li><strong>比較兩把尺的跨度</strong><div class="rule-text">區間上限 − 區間下限 ＝ 跨度</div><div>原始：35 − 28 ＝ 7 分<br>校本：40 − 30 ＝ 10 分</div></li>
+              <li><strong>把分差換到新刻度</strong><div class="rule-text">原始分差 × 校本跨度 ÷ 原始跨度 ＝ 校本分差</div><div>4 × 10 ÷ 7 ≈ 5.71 分</div></li>
+              <li><strong>從校本起點算出得分</strong><div class="rule-text">校本區間下限 ＋ 校本分差 ＝ 換算得分</div><div>30 ＋ 4 × 10 ÷ 7 ≈ 35.71 分<br>四捨五入得 <strong class="adjusted">36 分</strong></div></li>
+            </ol>
+          </div>
+        </div>
+        <dl class="score-sums">
+          <dt>調整前內容成績</dt><dd>得 32 分，滿分 35 分</dd>
+          <dt>調整後內容成績</dt><dd>得 <strong class="adjusted">36 分</strong>，滿分 <strong class="adjusted">40 分</strong></dd>
+        </dl>
+
+        <h4 id="structure-conversion">2. 換算「結構」得分</h4>
+        <div class="conversion-example">
+          <figure class="ruler-diagram" style="--position:22.222222%" aria-label="結構原始與校本分數刻度對照">
+            <figcaption>同一篇作文在區間內的位置</figcaption>
+            <div class="ruler-pair">
+              <div class="ruler">
+                <div class="ruler-title">調整前<small>高於起點 2 分</small></div>
+                <div class="ruler-track"><span class="ruler-fill"></span><b class="ruler-mark">12 分</b></div>
+                <div class="ruler-ends"><span>10 分</span><span>19 分</span></div>
+              </div>
+              <div class="ruler school">
+                <div class="ruler-title">調整後<small>高於起點 約 1.56 分</small></div>
+                <div class="ruler-track"><span class="ruler-fill"></span><b class="ruler-mark">約 9.56 分</b></div>
+                <div class="ruler-ends"><span>8 分</span><span>15 分</span></div>
+              </div>
+            </div>
+            <p class="ruler-caption">上下兩點對齊，表示得分在區間內的相對位置相同。</p>
+          </figure>
+          <div class="conversion-math">
+            <ol>
+              <li><strong>量出原始得分高於起點多少</strong><div class="rule-text">原始得分 − 原區間下限 ＝ 原始分差</div><div>12 − 10 ＝ 2 分</div></li>
+              <li><strong>比較兩把尺的跨度</strong><div class="rule-text">區間上限 − 區間下限 ＝ 跨度</div><div>原始：19 − 10 ＝ 9 分<br>校本：15 − 8 ＝ 7 分</div></li>
+              <li><strong>把分差換到新刻度</strong><div class="rule-text">原始分差 × 校本跨度 ÷ 原始跨度 ＝ 校本分差</div><div>2 × 7 ÷ 9 ≈ 1.56 分</div></li>
+              <li><strong>從校本起點算出得分</strong><div class="rule-text">校本區間下限 ＋ 校本分差 ＝ 換算得分</div><div>8 ＋ 2 × 7 ÷ 9 ≈ 9.56 分<br>四捨五入得 <strong class="adjusted">10 分</strong></div></li>
+            </ol>
+          </div>
+        </div>
+        <dl class="score-sums">
+          <dt>調整前結構成績</dt><dd>得 12 分，滿分 25 分</dd>
+          <dt>調整後結構成績</dt><dd>得 <strong class="adjusted">10 分</strong>，滿分 <strong class="adjusted">20 分</strong></dd>
+        </dl>
+
+        <h4>3. 計算作文總分</h4>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="P2 各維度的調整狀態、得分及作文總分">
           <table>
-            <thead><tr><th scope="col">維度</th><th scope="col">AI 原始評級</th><th scope="col">原始得分／滿分</th><th scope="col">報告得分／滿分</th></tr></thead>
+            <thead><tr><th scope="col">維度</th><th scope="col">調整狀態</th><th scope="col">原始得分／滿分</th><th scope="col">報告得分／滿分</th></tr></thead>
             <tbody>
-              <tr><th scope="row">內容</th><td>達標</td><td>32／35</td><td><strong>36／40</strong></td></tr>
-              <tr><th scope="row">結構</th><td>達標</td><td>21／25</td><td>21／25</td></tr>
-              <tr><th scope="row">文句</th><td>達標</td><td>13／15</td><td>13／15</td></tr>
-              <tr><th scope="row">詞語運用</th><td>達標</td><td>12／15</td><td>12／15</td></tr>
-              <tr><th scope="row">標點字體</th><td>第二檔</td><td>8／10</td><td>8／10</td></tr>
+              <tr><th scope="row">內容</th><td class="adjusted">已調整</td><td>32／35</td><td><strong class="adjusted">36／40</strong></td></tr>
+              <tr><th scope="row">結構</th><td class="adjusted">已調整</td><td>12／25</td><td><strong class="adjusted">10／20</strong></td></tr>
+              <tr><th scope="row">文句</th><td>未調整</td><td>9／15</td><td>9／15</td></tr>
+              <tr><th scope="row">詞語運用</th><td>未調整</td><td>8／15</td><td>8／15</td></tr>
+              <tr><th scope="row">標點字體</th><td>未調整</td><td>5／10</td><td>5／10</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row" colspan="2">作文總分</th><td>86／100</td><td><strong>90／105</strong></td></tr></tfoot>
+            <tfoot><tr><th scope="row">作文總分</th><td>重新合計</td><td>66／100</td><td><strong class="adjusted">68</strong>／100</td></tr></tfoot>
           </table>
         </div>
+        <h4>作文得分　66 分 → <span class="adjusted">68 分</span></h4>
+        <dl class="score-sums">
+          <dt>調整前得分</dt>
+          <dd>32 ＋ 12 ＋ 9 ＋ 8 ＋ 5 ＝ 66 分</dd>
+          <dt>調整後得分</dt>
+          <dd><span class="adjusted">36</span> ＋ <span class="adjusted">10</span> ＋ 9 ＋ 8 ＋ 5 ＝ <strong class="adjusted">68 分</strong></dd>
+        </dl>
+        <h4>作文滿分　100 分 → 100 分</h4>
+        <dl class="score-sums">
+          <dt>調整前滿分</dt>
+          <dd>35 ＋ 25 ＋ 15 ＋ 15 ＋ 10 ＝ 100 分</dd>
+          <dt>調整後滿分</dt>
+          <dd><span class="adjusted">40</span> ＋ <span class="adjusted">20</span> ＋ 15 ＋ 15 ＋ 10 ＝ 100 分</dd>
+        </dl>
+        <p>「內容」多得 4 分，「結構」少得 2 分，作文得分合計增加 2 分。報告顯示 <strong class="adjusted">68</strong>／100 分。</p>
         <figure class="conversion-figure">
           <a href="./p2-score-conversion.png" target="_blank" rel="noopener" aria-label="放大 P2 分數換算截圖">
             <img src="./p2-score-conversion.png" width="1596" height="1734"
@@ -122,9 +206,9 @@
         <table class="acceptance-table">
           <thead><tr><th scope="col">項目</th></tr></thead>
           <tbody>
-            <tr><td>中文科後台｜設置 → 教學設定 → 作文評分設置。保存 P2 內容 40 分及示例區間，刷新後仍可見。其他年級組維持各自設定。（3.1）</td></tr>
+            <tr><td>中文科後台｜設置 → 教學設定 → 作文評分設置。保存 P2 內容滿分 40 分及示例區間、結構滿分 20 分及其自動分檔，刷新後仍可見。其他年級組維持各自設定。（3.1）</td></tr>
             <tr><td>中文科後台｜設置 → 教學設定 → 作文評分設置。區間無效時，提示錯誤並阻止保存。（3.1）</td></tr>
-            <tr><td>作文批改報告｜成績與評語。輸入本例原始結果後，內容為 36／40，總分為 90／105，沿用「達標」及原評語。（3.2、3.3）</td></tr>
+            <tr><td>作文批改報告｜成績與評語。套用本例設定後，內容由 32／35 換算為 36／40，結構由 12／25 換算為 10／20，其餘三個維度沿用原分。作文總分由 66／100 更新為 68／100。報告沿用原評級及評語。（3.2、3.3）</td></tr>
             <tr><td>作文批改報告｜成績重算。以已保存的批改結果和指定校本設定重算，可取得新的換算分。（3.3）</td></tr>
           </tbody>
         </table>
