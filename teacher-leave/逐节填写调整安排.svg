@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 446" width="380" height="446" role="img" aria-labelledby="title description">
+  <title id="title">教师泳道第 3 步 · 填写调整安排</title>
+  <desc id="description">整笔填写请假原因并上传沟通截图。逐节选择是否谈妥，已谈妥时登记双方约定，尚未谈妥时由学管与家长确认。改约填写新时间，顺延填写延后时间，代课保留原时段。提交后进入系统泳道第 4 步判定请假类型，第 5 步分派办理。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#506a84"/>
+    </marker>
+    <marker id="exception" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#b63c46"/>
+    </marker>
+    <style>
+      text { text-anchor: middle; font: 600 15px "PingFang SC","Microsoft YaHei",sans-serif; fill: #20364c; }
+      .detail { font-weight: 400; font-size: 14px; fill: #405770; }
+      .task { fill: #f8fafc; stroke: #b9c7d4; }
+      .manual { fill: #eaf7ef; stroke: #41825d; }
+      .decision { fill: #fff4d9; stroke: #a86e16; }
+      .line { fill: none; stroke: #506a84; stroke-width: 1.5; stroke-linejoin: round; }
+      .arrow { marker-end: url(#arrow); }
+      .unsettled { stroke: #b63c46; stroke-dasharray: 5 4; marker-end: url(#exception); }
+    </style>
+  </defs>
+  <rect width="380" height="446" fill="#fff"/>
+  <g class="line">
+    <path class="arrow" d="M190 54V73"/>
+    <path class="arrow" d="M91 111H90V162"/>
+    <path class="unsettled" d="M289 111H290V162"/>
+    <path d="M90 217V232H290V217"/>
+    <path class="arrow" d="M190 232V248"/>
+    <path class="arrow" d="M108 277H64V321"/>
+    <path class="arrow" d="M190 306V321"/>
+    <path class="arrow" d="M272 277H316V321"/>
+    <path d="M64 377V391H316V377M190 377V391"/>
+    <path class="arrow" d="M190 391V405"/>
+  </g>
+  <rect class="task" x="50" y="2" width="280" height="52" rx="6"/>
+  <text x="190" y="23">整笔申请填写一次</text>
+  <text class="detail" x="190" y="43">填写请假原因，上传沟通截图</text>
+  <path class="decision" d="M190 73 289 111 190 149 91 111Z"/>
+  <text x="190" y="106">这节课与家长</text>
+  <text x="190" y="126">谈妥了吗？</text>
+  <text x="54" y="145" style="fill:#346f50">已谈妥</text>
+  <text x="331" y="145" style="fill:#992d36">尚未谈妥</text>
+  <rect class="manual" x="6" y="163" width="168" height="54" rx="6"/>
+  <text x="90" y="185">登记双方约定</text>
+  <text class="detail" x="90" y="205">按约定填写</text>
+  <rect class="task" x="206" y="163" width="168" height="54" rx="6"/>
+  <text x="290" y="185">提交后交学管协商</text>
+  <text class="detail" x="290" y="205">确认前课表不变</text>
+  <path class="decision" d="M190 248 272 277 190 306 108 277Z"/>
+  <text x="190" y="282">选择调整方式</text>
+  <rect class="task" x="6" y="322" width="116" height="55" rx="6"/>
+  <text x="64" y="344">改约</text>
+  <text class="detail" x="64" y="364">填写新上课时间</text>
+  <rect class="task" x="132" y="322" width="116" height="55" rx="6"/>
+  <text x="190" y="344">顺延</text>
+  <text class="detail" x="190" y="364">填写延后时间</text>
+  <rect class="task" x="258" y="322" width="116" height="55" rx="6"/>
+  <text x="316" y="344">代课</text>
+  <text class="detail" x="316" y="364">保留原时段</text>
+  <rect x="83" y="406" width="214" height="36" rx="18" fill="#254866"/>
+  <text x="190" y="429" style="fill:#fff">核对全部课次后提交</text>
+</svg>
