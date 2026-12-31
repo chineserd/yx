@@ -62,7 +62,19 @@
       "displayNote": "（上线后移入 05）",
       "subtitle": "",
       "color": "blue",
-      "items": [],
+      "items": [
+        {
+          "id": "LOCAL-recitation-20261215",
+          "status": "in-progress",
+          "title": "朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
+          "folderName": "朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
+          "localSource": "01 完成-验收与上线/普通话科/朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
+          "previewUrl": "./recitation/",
+          "businessCategory": "普通话科",
+          "updatedAt": "2026-12-30",
+          "createdAt": "2026-12-15"
+        }
+      ],
       "expanded": true,
       "showEmpty": true
     },
@@ -73,17 +85,6 @@
       "subtitle": "",
       "color": "blue",
       "items": [
-        {
-          "id": "LOCAL-recitation-20261215",
-          "status": "in-progress",
-          "title": "朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
-          "folderName": "朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
-          "localSource": "02 可开发-进入排期/朗誦比賽－APP 页面优化、初赛音频上传與比赛诵材",
-          "previewUrl": "./recitation/",
-          "businessCategory": "普通话科",
-          "updatedAt": "2026-12-30",
-          "createdAt": "2026-12-15"
-        },
         {
           "id": "LOCAL-teacher-leave-20261208",
           "status": "in-progress",
@@ -150,6 +151,17 @@
           "businessCategory": "中文路",
           "updatedAt": "2026-12-28",
           "createdAt": "2026-10-29"
+        },
+        {
+          "id": "LOCAL-3b04182e2d9a",
+          "status": "in-progress",
+          "title": "HSK口语与写作App",
+          "folderName": "HSK口语与写作App",
+          "localSource": "03 评审中/HSK/HSK口语与写作App",
+          "previewUrl": "./hsk/",
+          "businessCategory": "HSK",
+          "updatedAt": "2026-12-30",
+          "createdAt": "2026-12-25"
         }
       ]
     },
