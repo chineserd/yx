@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 500 380 348" width="380" height="348" role="img" aria-labelledby="title description">
+  <title id="title">第 5 步 · 能联系家长但尚未谈妥</title>
+  <desc id="description">距原开课超过 24 小时，教师继续沟通，学管可以提前审核。进入 24 小时仍未谈妥，系统转给学管并提醒，已接手的课次保留处理中。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#506a84"/>
+    </marker>
+    <marker id="exception" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#b63c46"/>
+    </marker>
+    <style>
+      text { text-anchor: middle; font: 600 15px "PingFang SC","Microsoft YaHei",sans-serif; fill: #20364c; }
+      .detail { font-weight: 400; font-size: 14px; fill: #405770; }
+      .task { fill: #f8fafc; stroke: #b9c7d4; }
+      .manual { fill: #eaf7ef; stroke: #41825d; }
+      .decision { fill: #fff4d9; stroke: #a86e16; }
+      .line { fill: none; stroke: #506a84; stroke-width: 1.5; stroke-linejoin: round; }
+      .arrow { marker-end: url(#arrow); }
+      .unsettled { stroke: #b63c46; stroke-dasharray: 5 4; marker-end: url(#exception); }
+      .small { font-size:13px; font-weight:400 }
+      .yes { fill:#226a46; font-size:13px }
+      .no { fill:#a63742; font-size:13px }
+      .automatic { fill:#eaf3ff; stroke:#4176ae }
+    </style>
+  </defs>
+  <g id="teacher-contact-handoff" aria-label="有群尚未谈妥时的转办流程">
+    <rect x="3" y="506" width="374" height="338" rx="8" fill="#fafcff" stroke="#c5d5e8"/>
+    <text x="190" y="530" style="fill:#144b80">能联系家长，尚未谈妥</text>
+    <text class="small" x="190" y="550">提交后学管即可查看，保存跟进后接手</text>
+    <g class="line">
+      <path class="arrow" d="M101 593H94V637"/>
+      <path class="unsettled" d="M279 593H346V783"/>
+      <path class="arrow" d="M94 684V699"/>
+      <path class="arrow" d="M176 731H210"/>
+      <path class="unsettled" d="M94 762V783"/>
+    </g>
+    <path class="decision" d="M190 560 279 593 190 626 101 593Z"/>
+    <text x="190" y="590" style="font-size:14px">距原开课</text>
+    <text x="190" y="607" style="font-size:13px">超过 24 小时？</text>
+    <text class="yes" x="72" y="624">是</text>
+    <text class="no" x="307" y="617">否</text>
+    <text class="small" x="278" y="638">已在 24 小时内</text>
+    <text class="small" x="278" y="656">提交即转办</text>
+    <rect class="manual" x="13" y="638" width="162" height="46" rx="6"/>
+    <text x="94" y="658">教师跟进中</text>
+    <text class="small" x="94" y="675">学管可提前审核</text>
+    <path class="decision" d="M94 700 176 731 94 762 12 731Z"/>
+    <text class="small" x="94" y="728">开课前 24 小时</text>
+    <text class="small" x="94" y="745">已谈妥？</text>
+    <text class="yes" x="193" y="721">是</text>
+    <rect class="manual" x="211" y="705" width="122" height="52" rx="6"/>
+    <text x="272" y="726" style="font-size:14px">登记沟通结果</text>
+    <text class="small" x="272" y="746">按已谈妥处理</text>
+    <text class="no" x="151" y="777">否，仍未谈妥</text>
+    <rect class="automatic" x="14" y="784" width="351" height="50" rx="6"/>
+    <text x="190" y="805" style="fill:#154e91">转入「待学管处理」并提醒</text>
+    <text class="small" x="190" y="824">已接手的保留「处理中」，每节只提醒一次</text>
+  </g>
+</svg>
